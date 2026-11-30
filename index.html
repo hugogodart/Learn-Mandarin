@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Révision mandarin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Noto+Sans+SC:wght@400;600&family=Noto+Serif+SC:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study tool: calm, exact, a little ceremony on the card
+   IDEA the 田字格 practice sheet of Chinese school exercise books
+   PICTURE the review card: the word written large in red dashed 田字格 squares
+   COLOUR white paper, ink black, vermilion band and grid; tone colours on pinyin
+   TYPE Noto Serif SC for the big characters, Noto Sans + Noto Sans SC for the rest
+   LAYOUT laptop: card left, progress panel right; phone: card, grades, stats, bottom tab bar */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141110);--ink:light-dark(#1b1714,#f2ede7);--mut:light-dark(#6e655d,#a79e95);--line:light-dark(#e7e0d9,#332c27);--soft:light-dark(#f6f2ee,#1f1a17);--band:light-dark(#cf3519,#8e2512);--red:light-dark(#cf3519,#ff7457);--grid:light-dark(#ef9b8e,#7d3529);--ok:light-dark(#1f8a4c,#5bd08f);--warn:light-dark(#a86400,#f2ad4a);--t1:light-dark(#d62828,#ff7a7a);--t2:light-dark(#c96a00,#ffb04d);--t3:light-dark(#2b8a3e,#72dd8f);--t4:light-dark(#1d5fc4,#7cbcff);--t5:light-dark(#8a8178,#a39a91);--hz:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",sans-serif;--hzs:"Noto Serif SC","Songti SC","STSong","SimSun","Noto Serif CJK SC","Source Han Serif SC",serif;--ui:"Noto Sans","Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--ui);overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+p{margin:0}
+a{color:inherit}
+.top{background:var(--band);color:#fff}
+.topin{max-width:1180px;margin:0 auto;padding:12px max(4vw,16px);display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:19px;letter-spacing:-.01em;margin-right:auto}
+.seal{width:42px;height:42px;border:2px solid rgba(255,255,255,.9);display:grid;place-items:center;font:500 27px/1 var(--hzs);background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.55) 0 4px,transparent 4px 8px),repeating-linear-gradient(0deg,rgba(255,255,255,.55) 0 4px,transparent 4px 8px);background-size:100% 1px,1px 100%;background-position:center;background-repeat:no-repeat}
+.streak{font-weight:600;font-size:15px;white-space:nowrap}
+.tabs{display:flex;gap:2px;flex-wrap:wrap}
+.tabs a{color:#fff;text-decoration:none;padding:9px 14px;border-radius:999px;font-weight:600;font-size:15px;min-height:40px;display:inline-flex;align-items:center}
+.tabs a:hover{background:rgba(255,255,255,.14)}
+.tabs a.on{background:#fff;color:#a8290f}
+main{max-width:1180px;margin:0 auto;padding:26px max(4vw,16px) 110px}
+.vt{font-size:clamp(28px,4vw,38px);line-height:1.05;letter-spacing:-.02em;margin:0 0 18px;text-wrap:balance}
+.h3{font-size:20px;margin:30px 0 12px;letter-spacing:-.01em}
+.mut{color:var(--mut)}
+.warn{background:color-mix(in srgb,var(--warn) 14%,var(--bg));border:1px solid var(--warn);border-radius:12px;padding:12px 16px;margin-bottom:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:600;cursor:pointer;text-decoration:none;font-size:16px}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--ink)}
+.btn.wide{width:100%}
+.btn.danger{background:transparent;color:var(--t1);border-color:var(--t1)}
+.lnk{background:none;border:0;color:var(--mut);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px;padding:0 6px;font-size:15px}
+.lnk:hover{color:var(--ink)}
+.play{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:inline-grid;place-items:center;flex:none;vertical-align:middle}
+.play:hover{border-color:var(--red);color:var(--red)}
+.play svg{width:15px;height:15px;fill:currentColor;margin-left:2px}
+.play.big{width:110px;height:110px;border-width:2px;border-color:var(--grid)}
+.play.big svg{width:38px;height:38px;margin-left:6px}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--red) 65%,transparent);outline-offset:2px}
+input,select,textarea{border:1.5px solid var(--line);border-radius:10px;background:var(--bg);padding:10px 12px;font-size:16px;width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--ink);outline:none}
+textarea{font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;resize:vertical}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.center{justify-content:center}
+.mt{margin-top:24px}
+.badge{display:inline-block;font-size:13px;font-weight:600;padding:1px 10px;border-radius:999px;background:var(--soft);color:var(--mut);white-space:nowrap;vertical-align:middle}
+.badge.acq{background:color-mix(in srgb,var(--ok) 15%,var(--bg));color:var(--ok)}
+.badge.new{background:color-mix(in srgb,var(--red) 14%,var(--bg));color:var(--red)}
+.t1{color:var(--t1)}.t2{color:var(--t2)}.t3{color:var(--t3)}.t4{color:var(--t4)}.t5{color:var(--t5)}
+.hzs{font-family:var(--hz);font-size:1.15em}
+.rv{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}
+.card{border:1px solid var(--line);border-radius:20px;background:var(--bg);padding:clamp(18px,3vw,30px);display:flex;flex-direction:column;gap:16px;min-height:460px}
+.chead{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--mut);font-size:15px;flex-wrap:wrap}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar{height:4px;background:var(--soft);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--red);transition:width .3s}
+.face{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:8px 0}
+.back{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%}
+.in{animation:rise .28s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+.tzrow{display:flex;justify-content:center}
+.tz{--s:clamp(118px,30vw,176px);width:var(--s);height:var(--s);border:2px solid var(--grid);display:grid;place-items:center;font:500 calc(var(--s)*.7)/1 var(--hzs);color:var(--ink);background-image:repeating-linear-gradient(90deg,var(--grid) 0 6px,transparent 6px 12px),repeating-linear-gradient(0deg,var(--grid) 0 6px,transparent 6px 12px);background-size:100% 1px,1px 100%;background-position:center;background-repeat:no-repeat}
+.tz+.tz{margin-left:-2px}
+.len2 .tz{--s:clamp(100px,24vw,150px)}
+.len3 .tz{--s:clamp(66px,17vw,110px)}
+.back .tz{--s:clamp(78px,16vw,104px)}
+.prompt{font-size:clamp(26px,5vw,40px);font-weight:700;line-height:1.15;letter-spacing:-.02em;max-width:18ch;text-wrap:balance}
+.py{font-size:24px;font-weight:600;display:flex;align-items:center;gap:10px;justify-content:center;flex-wrap:wrap}
+.sens{font-size:20px}
+.ex{background:var(--soft);border-radius:14px;padding:12px 16px;text-align:left;width:100%;max-width:540px}
+.exz{font:500 22px/1.5 var(--hz);display:flex;gap:10px;align-items:center;justify-content:space-between}
+.exp{font-size:16px}
+.exf{color:var(--mut);font-size:15px}
+.tip{color:var(--mut);font-size:15px;max-width:540px}
+.fb{font-weight:600;padding:6px 14px;border-radius:999px;font-size:15px}
+.fb.ok{color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--bg))}
+.fb.tone{color:var(--warn);background:color-mix(in srgb,var(--warn) 14%,var(--bg))}
+.fb.ko{color:var(--t1);background:color-mix(in srgb,var(--t1) 10%,var(--bg));border-radius:12px}
+#ans{max-width:440px;text-align:center}
+.grades{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.g{border:1.5px solid var(--line);background:var(--bg);border-radius:14px;padding:8px 4px;min-height:58px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-weight:700;font-size:16px}
+.g small{font-weight:400;color:var(--mut);font-size:13px;white-space:nowrap}
+.g1{color:var(--t1);border-color:color-mix(in srgb,var(--t1) 45%,var(--line))}
+.g2{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 45%,var(--line))}
+.g3{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.g3 small{color:color-mix(in srgb,var(--bg) 75%,var(--ink))}
+.g4{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 45%,var(--line))}
+.g:hover{transform:translateY(-1px)}
+.keys{color:var(--mut);font-size:13px;text-align:center}
+@media(hover:none){.keys,.opt kbd{display:none}}
+.panel{border:1px solid var(--line);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:18px;background:var(--soft)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.stat b{display:block;font-size:36px;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat span{color:var(--mut);font-size:14px}
+.lab{font-size:14px;color:var(--mut);margin-bottom:8px}
+.heat{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:3px}
+.heat i{aspect-ratio:1;border-radius:3px;background:color-mix(in srgb,var(--ink) 8%,var(--bg))}
+.heat .l1{background:color-mix(in srgb,var(--red) 35%,var(--bg))}
+.heat .l2{background:color-mix(in srgb,var(--red) 65%,var(--bg))}
+.heat .l3{background:var(--red)}
+.heat .td{outline:2px solid var(--ink);outline-offset:1px}
+.done .face{gap:16px}
+.big{font-size:20px;font-weight:600}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;font-weight:600;font-size:15px}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.qcard{max-width:820px;min-height:0}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opt{min-height:62px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);padding:10px 14px;text-align:left;cursor:pointer;display:flex;gap:12px;align-items:center;font-size:17px}
+.opt:hover:not([disabled]){border-color:var(--ink)}
+.opt kbd{font:600 13px/1 var(--ui);color:var(--mut);border:1px solid var(--line);border-radius:6px;padding:4px 7px;flex:none}
+.opt.hz span{font:500 28px/1.2 var(--hz)}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--bg))}
+.opt.ko{border-color:var(--t1);background:color-mix(in srgb,var(--t1) 10%,var(--bg))}
+.opt[disabled]{cursor:default}
+.qfb{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px}
+.qfb p{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.qfb.ok b{color:var(--ok)}.qfb.ko b{color:var(--t1)}
+.score{font-size:clamp(52px,9vw,80px);font-weight:700;line-height:1;letter-spacing:-.03em}
+.miss{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}
+.texts{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.tcard{border:1px solid var(--line);border-radius:16px;padding:16px;text-align:left;background:var(--bg);cursor:pointer;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.tcard:hover{border-color:var(--ink)}
+.tcard b{font-size:18px}
+.tbar{margin-bottom:12px}
+.lines{display:flex;flex-direction:column;gap:2px;max-width:820px}
+.line{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:12px;border-radius:14px;align-items:start}
+.line.speaking{background:var(--soft)}
+.lz{font:500 clamp(22px,3.2vw,28px)/1.5 var(--hz)}
+.lz.sm{font-size:18px}
+.lp{font-size:16px}
+.lf{color:var(--mut);font-size:15px}
+.hidepy .lp{display:none}.hidefr .lf{display:none}
+.wtool{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:6px}
+.wtool input{flex:1 1 260px}
+.wtool .chips{margin:0}
+.wlist{border-top:1px solid var(--line);margin-top:10px}
+.wrow{display:grid;grid-template-columns:5.6em minmax(0,1fr) auto;gap:14px;padding:12px 4px;border-bottom:1px solid var(--line);align-items:center}
+.wh{font:500 30px/1.1 var(--hz)}
+.wpy{font-weight:600;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.wsens{color:var(--mut)}
+.acts{display:flex;gap:2px;align-items:center}
+.nlist{display:flex;flex-wrap:wrap;gap:8px}
+.nm{background:var(--soft);border-radius:10px;padding:6px 12px}
+.box{border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.box h3{margin:0;font-size:19px}
+.box summary{cursor:pointer;font-weight:700;font-size:17px;min-height:28px}
+details.box[open] summary{margin-bottom:6px}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.form label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mut)}
+.form .full{grid-column:1/-1}
+.rules{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.rule{border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.rhead{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.rule h3{margin:0;font-size:20px}
+.tones{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.tone{display:grid;grid-template-columns:3.2em minmax(0,1fr) auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:8px 10px}
+.tp{font-size:26px;font-weight:700}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.wide{grid-column:1/-1}
+.how ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px}
+.set{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;font-size:15px}
+.set input[type=number]{width:90px}
+.set input[type=checkbox]{width:22px;height:22px;accent-color:var(--red)}
+.set input[type=range]{width:150px;accent-color:var(--red);padding:0}
+.toast{position:fixed;left:50%;bottom:92px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:20;max-width:calc(100vw - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:900px){.rv{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:800px){.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);justify-content:space-around;padding:4px 2px calc(4px + env(safe-area-inset-bottom,0px));z-index:10;gap:0;flex-wrap:nowrap}.tabs a{color:var(--mut);font-size:13px;padding:10px 2px;border-radius:10px;flex:1;justify-content:center;min-height:48px}.tabs a:hover{background:none}.tabs a.on{background:var(--soft);color:var(--red)}.brand{font-size:17px}.seal{width:36px;height:36px;font-size:23px}}
+@media(max-width:560px){.wrow{grid-template-columns:4.2em minmax(0,1fr)}.acts{grid-column:1/-1;justify-content:flex-end;margin-top:-6px}.form{grid-template-columns:minmax(0,1fr)}.opts{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.g{font-size:15px}.card{min-height:420px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin">
+  <div class="brand"><span class="seal" aria-hidden="true">学</span><span>Révision mandarin</span></div>
+  <span class="streak" id="streak"></span>
+  <nav class="tabs" id="tabs" aria-label="Sections">
+    <a href="#reviser" data-tab="reviser">Réviser</a><a href="#quiz" data-tab="quiz">Quiz</a><a href="#lire" data-tab="lire">Lire</a><a href="#mots" data-tab="mots">Mots</a><a href="#regles" data-tab="regles">Règles</a><a href="#donnees" data-tab="donnees">Données</a>
+  </nav>
+</div></header>
+<main>
+  <p id="warn" class="warn" hidden>Ce navigateur ne garde pas tes données entre deux visites. Avant de fermer, copie ta sauvegarde complète (onglet Données).</p>
+  <section id="v-reviser" class="view"></section>
+  <section id="v-quiz" class="view" hidden></section>
+  <section id="v-lire" class="view" hidden></section>
+  <section id="v-mots" class="view" hidden>
+    <h2 class="vt">Mes mots</h2>
+    <div class="wtool">
+      <input id="wq" type="search" placeholder="Chercher : caractère, pinyin ou sens" autocomplete="off">
+      <div class="chips" id="wf"><button class="chip on" data-act="w-filter" data-f="tous">Tous</button><button class="chip" data-act="w-filter" data-f="cours">En cours</button><button class="chip" data-act="w-filter" data-f="acquis">Acquis</button></div>
+    </div>
+    <p class="mut" id="wcount"></p>
+    <div id="wlist" class="wlist"></div>
+    <details id="wform-d" class="box mt"><summary id="wform-s">Ajouter un mot</summary>
+      <form id="wform" class="form">
+        <label>Mot (caractères) *<input id="wf-h" required autocomplete="off"></label>
+        <label>Pinyin avec tons *<input id="wf-py" required autocomplete="off" placeholder="xuésheng ou xue2sheng5"></label>
+        <label class="full">Sens *<input id="wf-sens" required autocomplete="off"></label>
+        <label>Exemple<input id="wf-ex" autocomplete="off"></label>
+        <label>Pinyin de l'exemple<input id="wf-expy" autocomplete="off" placeholder="Wo3 shi4 xue2sheng5."></label>
+        <p class="full mut">Pour les tons, tu peux taper des chiffres après chaque syllabe (1 à 4, 5 = ton neutre) : ni3 hao3 devient nǐ hǎo.</p>
+        <label>Traduction de l'exemple<input id="wf-exfr" autocomplete="off"></label>
+        <label>Astuce<input id="wf-astuce" autocomplete="off"></label>
+        <label>Session<input id="wf-session" type="number" min="0" inputmode="numeric"></label>
+        <label>Statut<select id="wf-statut"><option value="en cours">En cours</option><option value="acquis">Acquis</option></select></label>
+        <div class="full row"><button class="btn" type="submit">Enregistrer</button><button class="btn ghost" type="button" data-act="w-cancel">Annuler</button></div>
+      </form>
+    </details>
+    <div id="names"></div>
+  </section>
+  <section id="v-regles" class="view" hidden></section>
+  <section id="v-donnees" class="view" hidden>
+    <h2 class="vt">Données et réglages</h2>
+    <div class="grid2">
+      <article class="box wide how"><h3>Comment ça marche</h3><ol>
+        <li><b>Avec Claude</b> : après chaque session, colle le récap (ou le fichier vocabulaire.md du projet) dans « Importer ».</li>
+        <li><b>Chaque jour</b> : fais tes cartes dans « Réviser », puis un quiz si tu as du temps.</li>
+        <li><b>Sans Claude</b> : copie le message de « Faire une session ailleurs » dans un autre chatbot, puis importe le récap qu'il te donne.</li>
+        <li><b>Autre appareil</b> : copie la sauvegarde complète ici, restaure-la là-bas.</li>
+      </ol></article>
+      <article class="box"><h3>Importer un récap ou vocabulaire.md</h3>
+        <p class="mut">Les mots déjà présents sont mis à jour, ta progression de révision est conservée.</p>
+        <textarea id="imp" rows="8" placeholder="Colle ici le récap de session ou tout le fichier vocabulaire.md"></textarea>
+        <div class="row"><button class="btn" data-act="imp-analyse">Analyser</button><label class="btn ghost">Choisir un fichier<input type="file" id="impf" accept=".md,.txt,text/markdown,text/plain" hidden></label></div>
+        <div id="impres" class="row"></div>
+      </article>
+      <article class="box"><h3>Exporter vocabulaire.md</h3>
+        <p class="mut">Ton suivi à jour, avec les mots passés en « acquis » grâce aux révisions.</p>
+        <textarea id="exp" rows="8" readonly></textarea>
+        <div class="row"><button class="btn" data-act="copy" data-src="exp">Copier</button><button class="btn ghost" data-act="dl" data-src="exp" data-name="vocabulaire.md">Télécharger</button></div>
+      </article>
+      <article class="box wide"><h3>Faire une session ailleurs</h3>
+        <p class="mut">Ce message contient tes consignes de tuteur et ton fichier de suivi. Colle-le dans n'importe quel chatbot (DeepSeek, version gratuite de Claude…), fais la session, puis importe le récap ci-dessus.</p>
+        <textarea id="prm" rows="7" readonly></textarea>
+        <div class="row"><button class="btn" data-act="copy" data-src="prm">Copier le message</button></div>
+      </article>
+      <article class="box"><h3>Sauvegarde complète</h3>
+        <p class="mut">Mots + progression de révision. À garder dans un fichier ou une note.</p>
+        <textarea id="bk" rows="4" readonly></textarea>
+        <div class="row"><button class="btn" data-act="copy" data-src="bk">Copier la sauvegarde</button><button class="btn ghost" data-act="dl" data-src="bk" data-name="mandarin-sauvegarde.json">Télécharger</button></div>
+        <details><summary class="lnk">Restaurer une sauvegarde</summary>
+          <div class="row mt"><textarea id="bkin" rows="4" placeholder="Colle ici une sauvegarde"></textarea><button class="btn" data-act="bk-restore">Restaurer</button><label class="btn ghost">Choisir un fichier<input type="file" id="bkf" accept=".json,application/json,text/plain" hidden></label></div>
+        </details>
+        <p class="mut">Si le téléchargement ne marche pas, utilise « Copier » et colle dans une note.</p>
+      </article>
+      <article class="box"><h3>Réglages</h3>
+        <label class="set">Nouveaux mots par jour<input id="s-new" type="number" min="0" max="50" data-set="newPerDay" inputmode="numeric"></label>
+        <label class="set">Pinyin visible au recto des cartes<input id="s-py" type="checkbox" data-set="pyFront"></label>
+        <label class="set">Cartes d'écoute (audio → mot)<input id="s-aud" type="checkbox" data-set="audioCards"></label>
+        <label class="set">Couleurs des tons<input id="s-col" type="checkbox" data-set="toneColors"></label>
+        <label class="set">Vitesse de la voix : <span id="rateval"></span><input id="s-rate" type="range" min="0.5" max="1.1" step="0.1" data-set="rate"></label>
+        <label class="set">Voix<select id="s-voice" data-set="voice"></select></label>
+        <p class="mut" id="vstat"></p>
+        <div class="row"><button class="btn danger" data-act="reset">Tout effacer</button></div>
+      </article>
+    </div>
+  </section>
+</main>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script type="text/markdown" id="seed">
+# Suivi du vocabulaire — Mandarin
+
+Dernière mise à jour : 2026-11-29 · Sessions faites : 1
+Mots acquis : 0 · Mots en cours : 9
+
+> Format lu par l'appli de révision (import/export). Garder les titres de sections et les en-têtes de colonnes.
+
+## Mots en cours
+
+| Mot | Pinyin | Sens | Exemple | Pinyin exemple | Traduction exemple | Astuce | Session |
+|---|---|---|---|---|---|---|---|
+| 我 | wǒ | je, moi | 我是学生。 | Wǒ shì xuésheng. | Je suis étudiant. | Contient 戈 (hallebarde) : « moi, celui qui tient l'arme » | 1 |
+| 你 | nǐ | tu, toi | 你好！ | Nǐ hǎo! | Bonjour ! | 亻 (personne) + 尔 : la personne en face | 1 |
+| 他 | tā | il, lui | 他是学生。 | Tā shì xuésheng. | Il est étudiant. | 亻 (personne) + 也 : « l'autre personne » | 1 |
+| 是 | shì | être (A = B) | 我是雨果。 | Wǒ shì Yǔguǒ. | Je suis Hugo. | 日 (soleil) en haut : « ce qui est vrai sous le soleil » | 1 |
+| 不 | bù | ne… pas | 我不是王明。 | Wǒ bú shì Wáng Míng. | Je ne suis pas Wang Ming. | Le trait du haut est une barrière : non | 1 |
+| 吗 | ma | ? (question oui/non) | 你是学生吗？ | Nǐ shì xuésheng ma? | Tu es étudiant ? | 口 (bouche) + 马 (cheval, mǎ) : la bouche qui dit « ma » | 1 |
+| 也 | yě | aussi | 我也是学生。 | Wǒ yě shì xuésheng. | Moi aussi, je suis étudiant. | On le retrouve dans 他 | 1 |
+| 好 | hǎo | bien, bon ; d'accord | 好！ | Hǎo! | D'accord ! | 女 (femme) + 子 (enfant) = c'est bien | 1 |
+| 学生 | xuésheng | étudiant, élève | 他不是学生。 | Tā bú shì xuésheng. | Il n'est pas étudiant. | 学 étudier + 生 vie : « celui qui vit pour étudier » | 1 |
+
+## Mots acquis
+
+| Mot | Pinyin | Sens | Exemple | Pinyin exemple | Traduction exemple | Astuce | Session |
+|---|---|---|---|---|---|---|---|
+
+## Mots à revoir
+
+- (rien pour l'instant)
+
+## Erreurs fréquentes
+
+- (rien pour l'instant)
+
+## Noms propres
+
+| Mot | Pinyin | Sens | Session |
+|---|---|---|---|
+| 雨果 | Yǔguǒ | Hugo (transcription officielle de Victor Hugo) | 1 |
+| 王明 | Wáng Míng | Wang Ming (personnage du texte) | 1 |
+| 马克 | Mǎkè | Marc | 1 |
+
+## Structures grammaticales
+
+| Structure | Explication | Exemple | Pinyin exemple | Traduction exemple | Session |
+|---|---|---|---|---|---|
+| Phrase + 吗？ | Question fermée (oui/non) : on ajoute 吗 à la fin, l'ordre des mots ne change pas. On répond en répétant le verbe : 是 (oui) / 不是 (non). | 你是学生吗？ | Nǐ shì xuésheng ma? | Tu es étudiant ? | 1 |
+
+## Règles de prononciation
+
+| Règle | Explication | Exemple | Pinyin exemple | Traduction exemple | Session |
+|---|---|---|---|---|---|
+| 3e ton + 3e ton | Quand deux 3e tons se suivent, le premier se prononce au 2e ton. | 你好 | nǐ hǎo → ní hǎo | Bonjour | 1 |
+| 不 devant un 4e ton | 不 (bù) passe au 2e ton devant un 4e ton. | 不是 | bù shì → bú shì | ne pas être | 1 |
+
+## Sessions
+
+| Session | Date | Thème | Notes |
+|---|---|---|---|
+| 1 | 2026-11-29 | Se présenter (你好！) | Les 4 tons, 9 mots, question avec 吗 |
+
+## Textes
+
+### Session 1 — 你好！
+
+| Chinois | Pinyin | Français |
+|---|---|---|
+| 王明：你好！ | Wáng Míng : Nǐ hǎo! | Wang Ming : Bonjour ! |
+| 雨果：你好！ | Yǔguǒ : Nǐ hǎo! | Hugo : Bonjour ! |
+| 王明：你是学生吗？ | Wáng Míng : Nǐ shì xuésheng ma? | Wang Ming : Tu es étudiant ? |
+| 雨果：是，我是学生。你也是学生吗？ | Yǔguǒ : Shì, wǒ shì xuésheng. Nǐ yě shì xuésheng ma? | Hugo : Oui, je suis étudiant. Toi aussi, tu es étudiant ? |
+| 王明：我也是学生。 | Wáng Míng : Wǒ yě shì xuésheng. | Wang Ming : Moi aussi, je suis étudiant. |
+| 雨果：他是学生吗？ | Yǔguǒ : Tā shì xuésheng ma? | Hugo : Lui, il est étudiant ? |
+| 王明：他不是学生。他是马克。 | Wáng Míng : Tā bú shì xuésheng. Tā shì Mǎkè. | Wang Ming : Il n'est pas étudiant. C'est Marc. |
+| 雨果：好！ | Yǔguǒ : Hǎo! | Hugo : D'accord ! |
+</script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='mandarin-revision-v1';
+const DIRS=['rec','prod','aud'];
+const CJK=/[\u3400-\u9fff\uf900-\ufaff]/;
+const hasCJK=s=>CJK.test(String(s||''));
+const today=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5)};
+const dstr=n=>new Date(n*864e5).toISOString().slice(0,10);
+const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ').trim();
+const toInt=s=>{const m=String(s??'').match(/\d+/);return m?+m[0]:0};
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const uniq=a=>[...new Set(a)];
+const plural=(n,w,p)=>n+' '+(n>1?(p||w+'s'):w);
+const PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>';
+const playBtn=(t,big)=>`<button class="play${big?' big':''}" data-say="${esc(t)}" aria-label="Écouter" title="Écouter">${PLAY}</button>`;
+
+let state=null,storageOk=true,cur='reviser',rs=null,qz=null,pending=null,voices=[];
+let lx={open:null,py:true,fr:false,init:false};
+let mx={q:'',f:'tous',edit:null};
+const S=()=>state.settings;
+
+/* ---------- pinyin ---------- */
+const TT={a:'āáǎà',e:'ēéěè',i:'īíǐì',o:'ōóǒò',u:'ūúǔù','ü':'ǖǘǚǜ'};
+const TONE={};for(const b in TT)[...TT[b]].forEach((c,k)=>{TONE[c]=[b,k+1]});
+const SYL=/^(zh|ch|sh|[bpmfdtnlgkhjqxrzcsyw])?(iang|iong|uang|ueng|üan|ian|iao|uai|uan|ang|eng|ing|ong|üe|ai|an|ao|ei|en|er|ia|ie|in|iu|ou|ua|ue|ui|un|uo|ün|a|e|i|o|u|ü)/;
+function sylls(py){
+  const ch=[...String(py||'').normalize('NFC')];
+  const base=ch.map(c=>{const l=c.toLowerCase();return TONE[l]?TONE[l][0]:(l==='v'?'ü':l)});
+  const out=[];let i=0;
+  while(i<ch.length){
+    if(!/[a-zü]/.test(base[i])){let j=i;while(j<ch.length&&!/[a-zü]/.test(base[j]))j++;out.push({t:ch.slice(i,j).join(''),syl:false});i=j;continue}
+    const m=base.slice(i).join('').match(SYL);let L=m?m[0].length:1;
+    if(m&&/n$|ng$/.test(m[2])&&/[aeiouü]/.test(base[i+L]||''))L--;
+    const seg=ch.slice(i,i+L);let tone=5;
+    for(const c of seg){const t=TONE[c.toLowerCase()];if(t){tone=t[1];break}}
+    out.push({t:seg.join(''),syl:true,tone,b:base.slice(i,i+L).join('')});i+=L;
+  }
+  return out;
+}
+const colorPy=py=>S().toneColors===false?esc(py):sylls(py).map(s=>s.syl?`<span class="t${s.tone}">${esc(s.t)}</span>`:esc(s.t)).join('');
+function colorHz(zh,py){
+  if(S().toneColors===false||!py)return esc(zh);
+  const ss=sylls(py).filter(s=>s.syl),ch=[...String(zh||'')];
+  if(ch.filter(hasCJK).length!==ss.length)return esc(zh);
+  let k=0;return ch.map(c=>hasCJK(c)?`<span class="t${ss[k++].tone}">${esc(c)}</span>`:esc(c)).join('');
+}
+function pyKey(input){
+  const s=String(input||'').toLowerCase().normalize('NFC').replace(/u:/g,'ü').replace(/v/g,'ü');
+  if(/[0-5]/.test(s)){const out=[];s.replace(/([a-zü]+)([0-5]?)/g,(_,b,t)=>{const p=sylls(b).filter(x=>x.syl).map(x=>({b:x.b,t:5}));if(p.length&&t)p[p.length-1].t=+t||5;out.push(...p);return''});return out}
+  return sylls(s).filter(x=>x.syl).map(x=>({b:x.b,t:x.tone}));
+}
+function checkAnswer(input,w){
+  const v=String(input||'').trim();if(!v)return null;
+  if(hasCJK(v))return v.replace(/[\s。！？.!?]/g,'')===w.h?'ok':'ko';
+  const a=pyKey(w.py),b=pyKey(v);
+  if(a.map(x=>x.b).join('')!==b.map(x=>x.b).join(''))return 'ko';
+  return a.length===b.length&&a.every((x,i)=>x.t===b[i].t)?'ok':'tone';
+}
+function markAt(s,i,t){const c=s[i],l=c.toLowerCase(),b=TONE[l]?TONE[l][0]:(l==='v'?'ü':l);if(!TT[b])return null;let m=TT[b][t-1];if(c!==l)m=m.toUpperCase();return s.slice(0,i)+m+s.slice(i+1)}
+function markPos(s){const l=s.toLowerCase();let i=l.search(/[ae]/);if(i>=0)return i;i=l.indexOf('ou');if(i>=0)return i;for(let k=l.length-1;k>=0;k--)if('iouüv'.includes(l[k]))return k;return -1}
+function numToMarks(s){
+  s=String(s||'');if(!/[a-zü][1-5]/i.test(s))return s;
+  return s.replace(/u:/gi,m=>m[0]==='U'?'Ü':'ü').replace(/([a-zA-ZüÜ]+)([1-5])/g,(m,l,t)=>{l=l.replace(/v/g,'ü').replace(/V/g,'Ü');if(t==='5')return l;const i=markPos(l);return i>=0?(markAt(l,i,+t)||l):l});
+}
+function toneVariants(py){
+  const s=String(py||'').normalize('NFC'),out=new Set(),pos=[];
+  for(let i=0;i<s.length;i++)if(TONE[s[i].toLowerCase()])pos.push(i);
+  if(pos.length){
+    for(const i of pos){const c=TONE[s[i].toLowerCase()][1];for(let t=1;t<=4;t++)if(t!==c){const v=markAt(s,i,t);if(v)out.add(v)}}
+    if(pos.length>1)out.add(pos.reduce((a,i)=>markAt(a,i,TONE[a[i].toLowerCase()][1]%4+1)||a,s));
+  }else{const i=markPos(s);if(i>=0)for(let t=1;t<=4;t++){const v=markAt(s,i,t);if(v)out.add(v)}}
+  out.delete(s);return shuffle([...out]);
+}
+
+/* ---------- markdown ---------- */
+function cells(line){let s=line.trim();if(s.startsWith('|'))s=s.slice(1);if(s.endsWith('|'))s=s.slice(0,-1);return s.split('|').map(c=>c.replace(/\*\*|\*|`|__/g,'').trim())}
+const isSep=l=>{const c=cells(l);return c.length>0&&c.every(x=>/^:?-+:?$/.test(x))};
+function kind(h){
+  if(!h)return '';
+  if(/revoir/.test(h))return 'revoir';
+  if(/erreur/.test(h))return 'erreurs';
+  if(/nom.*propre/.test(h))return 'names';
+  if(/texte|lecture|dialogue/.test(h))return 'texts';
+  if(/prononciation/.test(h))return 'pron';
+  if(/structure|grammaire/.test(h))return 'grammar';
+  if(/session/.test(h)&&!/mot/.test(h))return 'sessions';
+  if(/mot|vocabulaire/.test(h))return 'words';
+  return '';
+}
+function colKey(h,k){
+  if(k==='texts'){if(/chinois|hanzi|caract/.test(h))return 'zh';if(/pinyin/.test(h))return 'py';if(/francais|traduction|sens/.test(h))return 'fr';return ''}
+  if(k==='sessions'){if(/^(session|n|no|numero)$/.test(h))return 'n';if(/date/.test(h))return 'date';if(/theme|sujet/.test(h))return 'theme';if(/note|remarque|contenu/.test(h))return 'notes';return ''}
+  if(k==='grammar'||k==='pron'){if(/pinyin/.test(h))return 'exPy';if(/traduction|francais/.test(h))return 'exFr';if(/exemple/.test(h))return 'ex';if(/structure|regle|point|titre|^nom/.test(h))return 'titre';if(/explication|usage|sens|emploi/.test(h))return 'explication';if(/session/.test(h))return 'session';return ''}
+  if(/pinyin/.test(h)&&/exemple/.test(h))return 'exPy';
+  if(/exemple/.test(h)&&/traduction|francais|sens/.test(h))return 'exFr';
+  if(/exemple|phrase/.test(h))return 'ex';
+  if(/pinyin/.test(h))return 'py';
+  if(/^(mot|mots|caracteres?|hanzi|chinois|mot chinois|terme)$/.test(h))return 'h';
+  if(/sens|signification|traduction|francais|definition/.test(h))return 'sens';
+  if(/astuce|mnemo|decompos|composant/.test(h))return 'astuce';
+  if(/session/.test(h))return 'session';
+  if(/statut/.test(h))return 'statut';
+  return '';
+}
+const PLAIN_H=/^(nouveaux mots|mots? en cours|mots? acquis|mots? a revoir|erreurs? frequentes?|noms propres|structures? grammaticales?(?: vues?)?|grammaire|regles? de prononciation|prononciation|sessions|historique des sessions|textes?|vocabulaire)\s*(\([^)]*\))?\s*:?$/;
+const PRIM={words:'h',names:'h',texts:'zh',grammar:'titre',pron:'titre',sessions:'n'};
+function splitRow(line){const t=line.trim();if(!t)return null;if(t.startsWith('|')||(t.match(/\|/g)||[]).length>=2)return cells(t);if(line.includes('\t'))return line.split('\t').map(c=>c.replace(/\*\*|\*|`|__/g,'').trim());return null}
+function parseMd(md){
+  const L=String(md||'').replace(/\r/g,'').replace(/ /g,' ').split('\n');
+  const out={words:[],names:[],grammar:[],texts:[],sessions:[],revoir:null,erreurs:null};
+  let h2='',h3='';
+  const setH2=x=>{h2=norm(x);h3='';const k=kind(h2);if((k==='revoir'||k==='erreurs')&&!out[k])out[k]=[]};
+  for(let i=0;i<L.length;i++){
+    const line=L[i],tr=line.trim();let m;
+    if(!tr)continue;
+    if((m=tr.match(/^(#{1,6})\s+(.*)/))){const lv=m[1].length,x=m[2].trim();if(lv===1){h2='';h3=''}else if(lv===2)setH2(x);else h3=x;continue}
+    const row=splitRow(line);
+    if(!row||row.length<2){
+      if(PLAIN_H.test(norm(tr))){setH2(tr.replace(/\s*:$/,''));continue}
+      const k=kind(h2);
+      if(k==='revoir'||k==='erreurs'){const x=tr.replace(/^[-*•·]\s*/,'').trim();if(x&&!/^\(.*\)$/.test(x))out[k].push(x)}
+      else if(k==='texts'&&!/^[-*•>]/.test(tr))h3=tr.replace(/^#+\s*/,'');
+      continue;
+    }
+    if(isSep(line))continue;
+    let k=kind(h2);const head=row.map(norm);
+    if(!k){if(head.some(h=>/^(mot|mots|caracteres?|hanzi)$/.test(h))&&head.some(h=>/pinyin/.test(h)))k='words';else if(head.includes('chinois')&&head.some(h=>/francais|traduction/.test(h)))k='texts';else continue}
+    const hasSep=i+1<L.length&&isSep(L[i+1]);
+    const keys=head.map(h=>colKey(h,k));
+    if(PRIM[k]&&!keys.includes(PRIM[k])&&!hasSep)continue;
+    if(hasSep)i++;
+    const rows=[];
+    if((k==='revoir'||k==='erreurs')&&!hasSep&&!head.some(h=>/^(mot|pinyin|raison|erreur|correction)$/.test(h)))rows.push(row);
+    while(i+1<L.length){let j=i+1;while(j<L.length&&!L[j].trim())j++;if(j>=L.length)break;if(isSep(L[j])){i=j;continue}const r=splitRow(L[j]);if(!r||r.length<2)break;rows.push(r);i=j}
+    const objs=rows.map(r=>{const o={};keys.forEach((kk,j)=>{if(kk&&o[kk]==null&&r[j]!=null)o[kk]=r[j]});return o});
+    if(k==='words'){const st=/acquis/.test(h2)?'acquis':'en cours';for(const o of objs){if(!hasCJK(o.h))continue;out.words.push({h:o.h.replace(/\s/g,''),py:numToMarks(o.py),sens:o.sens||'',ex:o.ex||'',exPy:numToMarks(o.exPy),exFr:o.exFr||'',astuce:o.astuce||'',session:toInt(o.session),statut:o.statut?(/acquis/.test(norm(o.statut))?'acquis':'en cours'):st})}}
+    else if(k==='names'){for(const o of objs)if(hasCJK(o.h))out.names.push({h:o.h,py:numToMarks(o.py),sens:o.sens||'',session:toInt(o.session)})}
+    else if(k==='grammar'||k==='pron'){for(const o of objs)if(o.titre)out.grammar.push({type:k==='pron'?'prononciation':'grammaire',titre:o.titre,explication:o.explication||'',ex:o.ex||'',exPy:o.exPy||'',exFr:o.exFr||'',session:toInt(o.session)})}
+    else if(k==='texts'){const lines=objs.filter(o=>hasCJK(o.zh)).map(o=>({zh:o.zh,py:numToMarks(o.py),fr:o.fr||''}));const sm=h3.match(/session\s*(\d+)/i);if(lines.length)out.texts.push({titre:h3||'Texte',session:sm?+sm[1]:0,lines})}
+    else if(k==='sessions'){for(const o of objs){const n=toInt(o.n);if(n)out.sessions.push({n,date:o.date||'',theme:o.theme||'',notes:o.notes||''})}}
+    else if(k==='revoir'||k==='erreurs'){for(const r of rows){const x=r.filter(Boolean).join(' : ');if(x)out[k].push(x)}}
+  }
+  return out;
+}
+const WCOLS=['Mot','Pinyin','Sens','Exemple','Pinyin exemple','Traduction exemple','Astuce','Session'];
+const td=s=>String(s??'').replace(/\|/g,'/').replace(/\s*\n\s*/g,' ').trim();
+const tbl=(cols,rows)=>[`| ${cols.join(' | ')} |`,`|${cols.map(()=>'---').join('|')}|`,...rows.map(r=>`| ${r.map(td).join(' | ')} |`)].join('\n');
+const nSessions=()=>Math.max(0,...state.sessions.map(s=>s.n||0),...state.words.map(w=>w.session||0));
+function exportMd(){
+  const ws=state.words,acq=ws.filter(isAcq),enc=ws.filter(w=>!isAcq(w));
+  const wr=w=>[w.h,w.py,w.sens,w.ex,w.exPy,w.exFr,w.astuce,w.session||''];
+  const rv=[...state.revoir];
+  for(const w of ws){if(rv.some(l=>l.includes(w.h)))continue;if(DIRS.some(d=>{const c=state.cards[w.h+'|'+d];return c&&c.g===1}))rv.push(`${w.h} (${w.py}) : raté en révision`)}
+  const list=a=>a.length?a.map(l=>'- '+l).join('\n'):"- (rien pour l'instant)";
+  const G=state.grammar.filter(g=>g.type!=='prononciation'),P=state.grammar.filter(g=>g.type==='prononciation');
+  const gr=g=>[g.titre,g.explication,g.ex,g.exPy,g.exFr,g.session||''];
+  const GC=x=>[x,'Explication','Exemple','Pinyin exemple','Traduction exemple','Session'];
+  const out=['# Suivi du vocabulaire — Mandarin','',`Dernière mise à jour : ${dstr(today())} · Sessions faites : ${nSessions()}`,`Mots acquis : ${acq.length} · Mots en cours : ${enc.length}`,'',"> Format lu par l'appli de révision (import/export). Garder les titres de sections et les en-têtes de colonnes.",'',
+    '## Mots en cours','',tbl(WCOLS,enc.map(wr)),'','## Mots acquis','',tbl(WCOLS,acq.map(wr)),'',
+    '## Mots à revoir','',list(rv),'','## Erreurs fréquentes','',list(state.erreurs),'',
+    '## Noms propres','',tbl(['Mot','Pinyin','Sens','Session'],state.names.map(n=>[n.h,n.py,n.sens,n.session||''])),'',
+    '## Structures grammaticales','',tbl(GC('Structure'),G.map(gr)),'','## Règles de prononciation','',tbl(GC('Règle'),P.map(gr)),'',
+    '## Sessions','',tbl(['Session','Date','Thème','Notes'],state.sessions.map(s=>[s.n,s.date,s.theme,s.notes])),'','## Textes',''];
+  for(const t of [...state.texts].sort((a,b)=>(a.session||0)-(b.session||0)))out.push(`### ${t.titre}`,'',tbl(['Chinois','Pinyin','Français'],t.lines.map(l=>[l.zh,l.py,l.fr])),'');
+  return out.join('\n');
+}
+const PROMPT=`Tu es mon tuteur de mandarin. Ta méthode repose sur deux piliers :
+1. Les mots les plus fréquents d'abord (listes de fréquence type SUBTLEX-CH recoupées avec le HSK 3.0), en privilégiant les mots utiles pour la finance et le monde du travail.
+2. L'input compréhensible (Krashen) : j'apprends surtout en lisant des textes que je comprends à 90-98 % (niveau i+1).
+
+Mon profil : étudiant en finance, francophone, objectif employabilité. Mon niveau est dans le fichier de suivi ci-dessous (mots acquis et en cours). Écriture : caractères simplifiés + pinyin avec tons.
+
+Déroulé de la session :
+1. Révision rapide : 5 à 8 mots ou structures déjà vus, en priorité les « mots à revoir », sous forme de mini-questions.
+2. 5 à 10 nouveaux mots, par ordre de fréquence : caractères, pinyin, sens, phrase d'exemple, astuce ou décomposition du caractère.
+3. Un court texte qui n'utilise QUE des mots du fichier + les nouveaux mots du jour. Version avec pinyin et version sans.
+4. 3 questions de compréhension en chinois simple, auxquelles je réponds en chinois.
+5. Une structure grammaticale vue dans le texte : explication courte en français + 3 exemples.
+6. Production : je dois écrire 2 ou 3 phrases. Corrige avec bienveillance (phrase correcte + explication en une ligne), signale mes erreurs de ton, ne relève que l'important.
+
+Explique en français, sois concis, pas de longs cours théoriques.
+
+À la fin de la session, donne OBLIGATOIREMENT le récap en Markdown, avec exactement ces titres et ces colonnes (je l'importe dans mon appli) :
+
+## Nouveaux mots
+| Mot | Pinyin | Sens | Exemple | Pinyin exemple | Traduction exemple | Astuce | Session |
+|---|---|---|---|---|---|---|---|
+
+## Mots à revoir
+- 字 (pinyin) : raison
+
+## Structures grammaticales
+| Structure | Explication | Exemple | Pinyin exemple | Traduction exemple | Session |
+|---|---|---|---|---|---|
+
+## Sessions
+| Session | Date | Thème | Notes |
+|---|---|---|---|
+
+## Textes
+### Session {{N}} — titre du texte
+| Chinois | Pinyin | Français |
+|---|---|---|
+
+Voici mon fichier de suivi :
+
+{{MD}}
+
+Lance la session {{N}}.`;
+const buildPrompt=()=>{const n=String(nSessions()+1);return PROMPT.replace(/\{\{N\}\}/g,()=>n).replace('{{MD}}',()=>exportMd())};
+
+/* ---------- state ---------- */
+function blank(){return {v:1,words:[],names:[],grammar:[],texts:[],sessions:[],revoir:[],erreurs:[],cards:{},log:{},settings:{newPerDay:10,rate:0.8,voice:'',pyFront:false,audioCards:false,toneColors:true}}}
+function fix(d){const b=blank();for(const k of Object.keys(b))if(d[k]==null)d[k]=b[k];d.settings={...b.settings,...d.settings};return d}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){storageOk=false;$('#warn').hidden=false}}
+const findWord=h=>state.words.find(w=>w.h===h);
+const isAcq=w=>w.statut==='acquis'||['rec','prod'].every(d=>{const c=state.cards[w.h+'|'+d];return c&&c.iv>=21});
+function merge(p,dry){
+  const r={nw:0,up:0,gr:p.grammar.length,tx:p.texts.length,nm:p.names.length,se:p.sessions.length};
+  for(const pw of p.words){
+    const w=findWord(pw.h);if(w)r.up++;else r.nw++;
+    if(dry)continue;
+    if(!w)state.words.push({...pw});
+    else{for(const f of ['py','sens','ex','exPy','exFr','astuce'])if(pw[f])w[f]=pw[f];if(pw.session)w.session=pw.session;w.statut=pw.statut}
+  }
+  if(dry)return r;
+  for(const n of p.names){const o=state.names.find(x=>x.h===n.h);if(o)Object.assign(o,n);else state.names.push(n)}
+  for(const g of p.grammar){const o=state.grammar.find(x=>x.type===g.type&&norm(x.titre)===norm(g.titre));if(o)Object.assign(o,g);else state.grammar.push(g)}
+  for(const t of p.texts){const o=state.texts.find(x=>norm(x.titre)===norm(t.titre));if(o){o.lines=t.lines;o.session=t.session||o.session}else state.texts.push({id:'t'+Date.now().toString(36)+Math.random().toString(36).slice(2,7),...t})}
+  for(const s of p.sessions){const o=state.sessions.find(x=>x.n===s.n);if(o)Object.assign(o,s);else state.sessions.push(s)}
+  state.sessions.sort((a,b)=>a.n-b.n);
+  if(p.revoir){state.revoir=p.revoir;flagWords(p.revoir.join(' '))}
+  if(p.erreurs)state.erreurs=p.erreurs;
+  return r;
+}
+function flagWords(txt){const t=today();let n=0;for(const w of state.words){if(!txt.includes(w.h))continue;for(const d of DIRS){const c=state.cards[w.h+'|'+d];if(c&&c.reps>0&&c.due>t){c.due=t;n++}}}return n}
+function bump(k){const t=today();const L=state.log[t]||(state.log[t]={rev:0,new:0,quiz:0});L[k]=(L[k]||0)+1}
+function streak(){const act=d=>{const L=state.log[d];return !!L&&((L.rev||0)+(L.quiz||0))>0};let t=today();if(!act(t))t--;let n=0;while(act(t)){n++;t--}return n}
+
+/* ---------- spaced repetition ---------- */
+const activeDirs=()=>S().audioCards?DIRS:['rec','prod'];
+const newLeft=()=>Math.max(0,(S().newPerDay||0)-((state.log[today()]||{}).new||0));
+function dueKeys(){const t=today(),out=[];for(const w of state.words)for(const d of activeDirs()){const c=state.cards[w.h+'|'+d];if(c&&c.due<=t)out.push(w.h+'|'+d)}return shuffle(out).sort((a,b)=>state.cards[a].due-state.cards[b].due)}
+function newKeys(limit){
+  const t=today(),out=[];
+  const ws=state.words.map((w,i)=>[w,i]).sort((a,b)=>((a[0].session||0)-(b[0].session||0))||a[1]-b[1]).map(x=>x[0]);
+  for(const w of ws){
+    if(out.length>=limit)break;
+    const rec=state.cards[w.h+'|rec'];
+    if(!rec){out.push(w.h+'|rec');continue}
+    if(rec.reps>0&&rec.first<t)for(const d of activeDirs().slice(1))if(!state.cards[w.h+'|'+d]&&out.length<limit)out.push(w.h+'|'+d);
+  }
+  return out;
+}
+function buildQueue(){const due=dueKeys(),nw=newKeys(newLeft()),q=[];let i=0,j=0;while(i<due.length||j<nw.length){for(let k=0;k<3&&i<due.length;k++)q.push(due[i++]);if(j<nw.length)q.push(nw[j++])}rs={q,i:0,shown:false,done:0,fails:0,total:q.length,typed:'',auto:-1}}
+function schedule(c,g){
+  const t=today();
+  if(g===1){if(c.reps>0)c.lapses++;c.ease=Math.max(1.3,c.ease-0.2);c.iv=0;c.due=t;c.g=1;c.last=t;return true}
+  let iv;
+  if(!c.iv)iv=g===4?4:1;
+  else if(g===2){iv=Math.max(c.iv+1,Math.round(c.iv*1.2));c.ease=Math.max(1.3,c.ease-0.15)}
+  else if(g===3)iv=Math.max(c.iv+1,Math.round(c.iv*c.ease));
+  else{iv=Math.max(c.iv+2,Math.round(c.iv*c.ease*1.3));c.ease+=0.15}
+  c.iv=iv;c.due=t+iv;c.reps++;c.g=g;c.last=t;return false;
+}
+const fmtDays=n=>n<31?n+' j':n<365?Math.round(n/30)+' mois':(Math.round(n/36.5)/10).toString().replace('.',',')+' an';
+function preview(key,g){if(g===1)return '< 1 min';const c={...(state.cards[key]||{iv:0,ease:2.5,reps:0,lapses:0})};schedule(c,g);return fmtDays(c.iv)}
+function nextDue(){const t=today();let min=Infinity,n=0;for(const k in state.cards){const c=state.cards[k];if(!findWord(k.split('|')[0])||!activeDirs().includes(k.split('|')[1]))continue;if(c.due>t){if(c.due<min){min=c.due;n=1}else if(c.due===min)n++}}if(min===Infinity)return null;return {n,label:min===t+1?'demain':'le '+new Date(min*864e5).toLocaleDateString('fr-FR',{day:'numeric',month:'long',timeZone:'UTC'})}}
+
+/* ---------- audio ---------- */
+const hasTTS='speechSynthesis' in window;
+function loadVoices(){try{voices=speechSynthesis.getVoices().filter(v=>/^(zh|cmn)/i.test(v.lang))}catch(e){voices=[]}}
+function pickVoice(){const v=voices.find(x=>x.name===S().voice);if(v)return v;return voices.find(x=>/CN/i.test(x.lang)&&!/HK|yue/i.test(x.lang))||voices.find(x=>!/HK|yue/i.test(x.lang))||null}
+const cleanSay=t=>String(t||'').replace(/^[^：:\s]{1,8}[：:]\s*/,'');
+function mkU(t){const u=new SpeechSynthesisUtterance(cleanSay(t));u.lang='zh-CN';const v=pickVoice();if(v){u.voice=v;u.lang=v.lang}u.rate=S().rate||0.8;return u}
+function speak(t){if(!hasTTS){toast('Audio indisponible dans ce navigateur');return}try{speechSynthesis.cancel();speechSynthesis.speak(mkU(t))}catch(e){toast('Audio indisponible')}}
+function readAll(){const t=state.texts.find(x=>x.id===lx.open);if(!t||!hasTTS)return;try{speechSynthesis.cancel();t.lines.forEach((l,i)=>{const u=mkU(l.zh);u.onstart=()=>markLine(i);if(i===t.lines.length-1)u.onend=()=>markLine(-1);speechSynthesis.speak(u)})}catch(e){toast('Audio indisponible')}}
+const markLine=i=>$$('.line').forEach((el,k)=>el.classList.toggle('speaking',k===i));
+function stopAudio(){try{if(hasTTS)speechSynthesis.cancel()}catch(e){}markLine(-1)}
+
+/* ---------- UI helpers ---------- */
+let tt=0;
+function toast(m){const el=$('#toast');el.textContent=m;el.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('show'),2600)}
+function tz(h){const ch=[...String(h||'')].filter(hasCJK);const c=ch.length<=1?'len1':ch.length===2?'len2':'len3';return `<div class="tzrow ${c}">${ch.map(x=>`<span class="tz">${esc(x)}</span>`).join('')}</div>`}
+const exHtml=w=>w.ex?`<div class="ex"><p class="exz"><span>${colorHz(w.ex,w.exPy)}</span>${playBtn(w.ex)}</p>${w.exPy?`<p class="exp">${esc(w.exPy)}</p>`:''}${w.exFr?`<p class="exf">${esc(w.exFr)}</p>`:''}</div>`:'';
+function confirmBtn(btn,label,run){if(btn.dataset.c!=='1'){btn.dataset.c='1';const old=btn.textContent;btn.textContent=label;setTimeout(()=>{if(btn.isConnected){btn.dataset.c='';btn.textContent=old}},3000);return}run()}
+async function copyText(text,ta){try{await navigator.clipboard.writeText(text);toast('Copié');return}catch(e){}try{if(ta){ta.focus();ta.select();if(document.execCommand('copy')){toast('Copié');return}}}catch(e){}toast('Copie bloquée : sélectionne le texte et copie-le à la main')}
+let dlNS=null;const inViewer=!!(window.claude&&window.claude.use);
+if(inViewer){$$('[data-act=dl]').forEach(b=>{b.hidden=true});try{window.claude.use('downloads').then(ns=>{dlNS=ns;if(ns)$$('[data-act=dl]').forEach(b=>{b.hidden=false})}).catch(()=>{})}catch(e){}}
+function download(name,text){
+  if(dlNS){dlNS.save({filename:name,data:text}).then(r=>{if(r&&r.status==='saved')toast('Fichier enregistré')}).catch(e=>{const c=e&&e.code;toast(c==='declined'?'Téléchargement annulé':c==='host_unavailable'?'Enregistrement impossible dans cette appli : utilise Copier':'Téléchargement impossible ici : utilise Copier')});return}
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:name.endsWith('.json')?'application/json':'text/markdown'}));a.download=name;document.body.appendChild(a);a.click();a.remove();toast("Téléchargement lancé. S'il ne démarre pas, utilise Copier.")}catch(e){toast('Téléchargement bloqué : utilise Copier')}}
+function updStreak(){const n=streak();$('#streak').textContent=n?`Série : ${plural(n,'jour')}`:''}
+
+/* ---------- Réviser ---------- */
+function renderReview(){
+  if(!rs)buildQueue();
+  while(rs.q[rs.i]&&!findWord(rs.q[rs.i].split('|')[0]))rs.q.splice(rs.i,1);
+  const key=rs.q[rs.i];
+  $('#v-reviser').innerHTML=`<h2 class="vt">${key?'Révision du jour':(rs.total?'Révision terminée':'Rien à réviser')}</h2><div class="rv"><div>${key?cardHtml(key):doneHtml()}</div>${panelHtml()}</div>`;
+  if(key&&!rs.shown){
+    if(key.endsWith('|aud')&&rs.auto!==rs.i){rs.auto=rs.i;speak(key.split('|')[0])}
+    const a=$('#ans');if(a&&matchMedia('(hover: hover)').matches)a.focus({preventScroll:true});
+  }
+}
+function cardHtml(key){
+  const [h,d]=key.split('|'),w=findWord(h),isNew=!state.cards[key];
+  const ask={rec:'Que veut dire ce mot ?',prod:'Comment dit-on en chinois ?',aud:"Qu'est-ce que tu entends ?"}[d];
+  let front=d==='rec'?tz(w.h)+(S().pyFront?`<p class="py">${colorPy(w.py)}</p>`:''):d==='prod'?`<p class="prompt">${esc(w.sens)}</p>`:playBtn(w.h,true);
+  let mid='';
+  if(!rs.shown){if(d!=='rec')mid=`<input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ta réponse (facultatif) : 学生, xuésheng ou xue2sheng" value="${esc(rs.typed)}">`}
+  else{
+    const fb=d!=='rec'?checkAnswer(rs.typed,w):null;
+    const fbt={ok:'Juste !',tone:'Pinyin juste, mais ton(s) faux',ko:`Pas tout à fait : tu as écrit « ${esc(rs.typed)} »`};
+    mid=`<div class="back in">${d!=='rec'?tz(w.h):''}${fb?`<p class="fb ${fb}">${fbt[fb]}</p>`:''}<p class="py">${colorPy(w.py)} ${playBtn(w.h)}</p>${d!=='prod'?`<p class="sens">${esc(w.sens)}</p>`:''}${exHtml(w)}${w.astuce?`<p class="tip">Astuce : ${esc(w.astuce)}</p>`:''}</div>`;
+  }
+  const ctl=rs.shown?`<div class="grades">${['Raté','Difficile','Bien','Facile'].map((l,k)=>`<button class="g g${k+1}" data-act="grade" data-g="${k+1}"><span>${l}</span><small>${preview(key,k+1)}</small></button>`).join('')}</div><p class="keys">Clavier : 1, 2, 3 ou 4</p>`:`<button class="btn wide" data-act="reveal">Afficher la réponse</button><p class="keys">Clavier : Espace ou Entrée</p>`;
+  return `<article class="card"><div class="chead"><span>${esc(ask)} ${isNew?'<span class="badge new">Nouveau</span>':''}</span><span class="num">Reste ${rs.q.length-rs.i}</span></div><div class="bar"><i style="width:${Math.round(rs.i/rs.q.length*100)}%"></i></div><div class="face">${front}${mid}</div>${ctl}</article>`;
+}
+function doneHtml(){
+  const nx=nextDue(),waiting=state.words.some(w=>!state.cards[w.h+'|rec']);
+  let m='';
+  if(!state.words.length)m=`<p class="big">Aucun mot pour l'instant.</p><p>Colle ton fichier vocabulaire.md dans <a href="#donnees" data-tab="donnees">Données</a>.</p>`;
+  else{
+    m=`<p class="big">${rs.total?`Bien joué : ${plural(rs.done,'réponse')}, dont ${plural(rs.fails,'ratée')}.`:"Tout est à jour."}</p>`;
+    if(nx)m+=`<p>Prochaine révision : <b>${nx.label}</b>, ${plural(nx.n,'carte')}.</p>`;
+    if(waiting&&!newLeft())m+=`<p class="mut">Limite de ${S().newPerDay} nouveaux mots atteinte aujourd'hui (réglable dans Données).</p>`;
+  }
+  return `<article class="card done"><div class="face">${tz('好')}${m}<div class="row center"><a class="btn" href="#quiz" data-tab="quiz">Faire un quiz</a><a class="btn ghost" href="#lire" data-tab="lire">Relire un texte</a></div></div></article>`;
+}
+function panelHtml(){
+  const t=today(),acq=state.words.filter(isAcq).length,due=dueKeys().length,L=state.log[t]||{},n=streak();
+  let heat='';for(let d=t-27;d<=t;d++){const x=state.log[d]||{},c=(x.rev||0)+(x.quiz||0);heat+=`<i class="l${c===0?0:c<10?1:c<30?2:3}${d===t?' td':''}" title="${dstr(d)} : ${c}"></i>`}
+  return `<aside class="panel"><div class="stats"><div class="stat"><b>${n}</b><span>${n>1?'jours':'jour'} de suite</span></div><div class="stat"><b>${due}</b><span>${due>1?'cartes dues':'carte due'}</span></div><div class="stat"><b>${state.words.length-acq}</b><span>mots en cours</span></div><div class="stat"><b>${acq}</b><span>${acq>1?'mots acquis':'mot acquis'}</span></div></div><div><p class="lab">Activité des 4 dernières semaines</p><div class="heat">${heat}</div></div><p class="mut">Nouveaux mots aujourd'hui : ${L.new||0} / ${S().newPerDay}</p></aside>`;
+}
+function reveal(){if(!rs||!rs.q[rs.i]||rs.shown)return;const a=$('#ans');rs.typed=a?a.value:'';rs.shown=true;renderReview();if(voices.length||/Android|iPhone|iPad/i.test(navigator.userAgent))speak(rs.q[rs.i].split('|')[0])}
+function grade(g){
+  const key=rs.q[rs.i];if(!key||!rs.shown)return;
+  let c=state.cards[key];if(!c){c=state.cards[key]={iv:0,ease:2.5,reps:0,lapses:0,due:today(),first:today()};bump('new')}
+  if(schedule(c,g)){rs.q.splice(Math.min(rs.q.length,rs.i+4),0,key);rs.fails++}
+  bump('rev');rs.i++;rs.done++;rs.shown=false;rs.typed='';save();renderReview();updStreak();
+}
+
+/* ---------- Quiz ---------- */
+const QT={mix:'Mélange',sens:'Sens',hanzi:'Caractères',ton:'Tons',ecoute:'Écoute'};
+function startQuiz(type){
+  const ws=state.words.filter(w=>w.h&&w.sens&&w.py);qz={type,i:0,score:0,missed:[],qs:[]};if(!ws.length)return;
+  const base=ws.length>=4?['sens','hanzi','ton']:['ton'];const mixB=[...base];
+  if(ws.length>=4&&hasTTS){base.push('ecoute');if(voices.length)mixB.push('ecoute')}
+  const pool=shuffle([...ws]);
+  for(let k=0;k<10;k++){const w=pool[k%pool.length];let ty=type==='mix'?mixB[Math.floor(Math.random()*mixB.length)]:type;if(!base.includes(ty))ty=base[0];qz.qs.push(makeQ(w,ty,ws))}
+}
+function makeQ(w,ty,ws){
+  const o=ws.filter(x=>x.h!==w.h);let right,opts;
+  if(ty==='sens'){right=w.sens;opts=uniq(shuffle(o.map(x=>x.sens))).filter(s=>s!==right).slice(0,3)}
+  else if(ty==='ton'){right=w.py;opts=toneVariants(w.py).slice(0,3);if(!opts.length&&o.length)return makeQ(w,'sens',ws)}
+  else{right=w.h;opts=uniq(shuffle(o.map(x=>x.h))).slice(0,3)}
+  const all=shuffle([right,...opts]);return {h:w.h,ty,opts:all,ans:all.indexOf(right),pick:null};
+}
+function renderQuiz(){
+  const v=$('#v-quiz');if(!qz)startQuiz('mix');
+  const chips=`<div class="chips">${Object.entries(QT).map(([k,l])=>`<button class="chip${qz.type===k?' on':''}" data-act="quiz-type" data-t="${k}">${l}</button>`).join('')}</div>`;
+  if(!qz.qs.length){v.innerHTML=`<h2 class="vt">Quiz</h2><p>Ajoute d'abord des mots dans l'onglet <a href="#donnees" data-tab="donnees">Données</a>.</p>`;return}
+  if(qz.i>=qz.qs.length){
+    const miss=uniq(qz.missed).map(findWord).filter(Boolean);
+    v.innerHTML=`<h2 class="vt">Quiz</h2>${chips}<article class="card qcard"><div class="face"><p class="score">${qz.score} / ${qz.qs.length}</p><p class="big">${miss.length?plural(miss.length,'mot')+' à retravailler':'Sans faute.'}</p>${miss.length?`<ul class="miss">${miss.map(w=>`<li><span class="hzs">${esc(w.h)}</span> ${colorPy(w.py)} : ${esc(w.sens)}</li>`).join('')}</ul>`:''}<div class="row center">${miss.length?'<button class="btn" data-act="quiz-requeue">Remettre ces mots en révision</button>':''}<button class="btn ghost" data-act="quiz-new">Nouveau quiz</button></div></div></article>`;
+    return;
+  }
+  const q=qz.qs[qz.i],w=findWord(q.h)||{h:q.h,py:'',sens:''},done=q.pick!=null;
+  const ask={sens:'Que veut dire ce mot ?',hanzi:'Quel est le mot chinois ?',ton:'Quelle est la bonne prononciation ?',ecoute:'Quel mot entends-tu ?'}[q.ty];
+  const prompt=q.ty==='sens'?tz(w.h):q.ty==='hanzi'?`<p class="prompt">${esc(w.sens)}</p>`:q.ty==='ton'?tz(w.h)+`<p class="sens">${esc(w.sens)}</p>`:playBtn(w.h,true);
+  const opts=q.opts.map((o,i)=>{let c='opt'+(q.ty==='hanzi'||q.ty==='ecoute'?' hz':'');if(done){if(i===q.ans)c+=' ok';else if(i===q.pick)c+=' ko'}return `<button class="${c}" data-act="quiz-pick" data-i="${i}"${done?' disabled':''}><kbd>${i+1}</kbd><span>${esc(o)}</span></button>`}).join('');
+  const ok=q.pick===q.ans;
+  const fb=done?`<div class="qfb ${ok?'ok':'ko'}"><p><b>${ok?'Juste !':'Raté.'}</b> <span class="hzs">${esc(w.h)}</span> ${colorPy(w.py)} : ${esc(w.sens)} ${playBtn(w.h)}</p><button class="btn" data-act="quiz-next">${qz.i+1<qz.qs.length?'Suivant':'Voir le score'}</button></div>`:'';
+  v.innerHTML=`<h2 class="vt">Quiz</h2>${chips}<article class="card qcard"><div class="chead"><span>${ask}</span><span class="num">${qz.i+1} / ${qz.qs.length} · ${plural(qz.score,'juste')}</span></div><div class="bar"><i style="width:${qz.i/qz.qs.length*100}%"></i></div><div class="face">${prompt}</div><div class="opts">${opts}</div>${fb}</article>`;
+  if(!done&&q.ty==='ecoute'&&qz.auto!==qz.i){qz.auto=qz.i;speak(w.h)}
+}
+function pick(i){const q=qz.qs[qz.i];if(!q||q.pick!=null)return;q.pick=i;if(i===q.ans)qz.score++;else qz.missed.push(q.h);bump('quiz');save();renderQuiz();updStreak();speak(q.h)}
+
+/* ---------- Lire ---------- */
+const dispTitle=t=>t.titre.replace(/^session\s*\d+\s*[—–:-]\s*/i,'')||t.titre;
+function renderRead(){
+  const v=$('#v-lire'),T=[...state.texts].sort((a,b)=>(b.session||0)-(a.session||0));
+  if(!lx.init){lx.init=true;if(T.length)lx.open=T[0].id}
+  const t=state.texts.find(x=>x.id===lx.open);
+  if(t){
+    v.innerHTML=`<p><button class="lnk" data-act="text-back">← Tous les textes</button></p><h2 class="vt">${esc(dispTitle(t))}</h2><p class="mut" style="margin:-10px 0 14px">${t.session?'Session '+t.session+' · ':''}${plural(t.lines.length,'ligne')}</p><div class="row tbar"><button class="chip${lx.py?' on':''}" data-act="tog-py">Pinyin</button><button class="chip${lx.fr?' on':''}" data-act="tog-fr">Français</button><button class="btn" data-act="read-all">Tout écouter</button><button class="btn ghost" data-act="stop">Stop</button></div><div class="lines${lx.py?'':' hidepy'}${lx.fr?'':' hidefr'}">${t.lines.map(l=>`<div class="line">${playBtn(l.zh)}<div><p class="lz">${colorHz(l.zh,l.py)}</p><p class="lp">${esc(l.py)}</p><p class="lf">${esc(l.fr)}</p></div></div>`).join('')}</div><p class="mut mt">Relis le texte plusieurs fois dans les jours qui suivent. Masque le pinyin pour te tester.</p>`;
+    return;
+  }
+  v.innerHTML=`<h2 class="vt">Textes</h2>${T.length?`<div class="texts">${T.map(t=>`<button class="tcard" data-act="text-open" data-id="${esc(t.id)}"><span class="badge">${t.session?'Session '+t.session:'Texte'}</span><b>${esc(dispTitle(t))}</b><span class="lz sm">${esc((t.lines[0]||{}).zh||'')}</span><span class="mut">${plural(t.lines.length,'ligne')}</span></button>`).join('')}</div>`:"<p>Aucun texte pour l'instant.</p>"}
+  <details class="box mt"><summary>Ajouter un texte</summary><form id="tform" class="form"><label>Titre *<input id="tf-t" required autocomplete="off"></label><label>Session<input id="tf-s" type="number" min="0" inputmode="numeric"></label><label class="full">Une ligne par phrase : chinois | pinyin | français<textarea id="tf-l" rows="6" required placeholder="你好！ | Nǐ hǎo! | Bonjour !"></textarea></label><div class="full row"><button class="btn" type="submit">Ajouter le texte</button></div></form></details>`;
+}
+function addText(){
+  const title=$('#tf-t').value.trim(),s=toInt($('#tf-s').value);
+  const lines=$('#tf-l').value.split('\n').map(l=>l.split('|').map(x=>x.trim())).filter(p=>hasCJK(p[0])).map(p=>({zh:p[0],py:numToMarks(p[1]),fr:p[2]||''}));
+  if(!title||!lines.length){toast('Il faut un titre et au moins une ligne en chinois');return}
+  const t={id:'t'+Date.now().toString(36),titre:s?`Session ${s} — ${title}`:title,session:s,lines};
+  state.texts.push(t);save();lx.open=t.id;renderRead();toast('Texte ajouté');
+}
+
+/* ---------- Mots ---------- */
+function renderWords(){
+  const q=norm(mx.q),raw=mx.q.trim(),all=state.words;
+  const list=all.filter(w=>{const a=isAcq(w);if(mx.f==='cours'&&a)return false;if(mx.f==='acquis'&&!a)return false;if(!q)return true;return w.h.includes(raw)||norm(w.py).replace(/\s/g,'').includes(q.replace(/\s/g,''))||norm(w.sens).includes(q)});
+  $('#wcount').textContent=`${plural(list.length,'mot')} sur ${all.length}`;
+  $$('#wf .chip').forEach(c=>c.classList.toggle('on',c.dataset.f===mx.f));
+  $('#wlist').innerHTML=list.length?list.map(w=>{const a=isAcq(w);return `<div class="wrow"><span class="wh">${colorHz(w.h,w.py)}</span><div><p class="wpy">${colorPy(w.py)} <span class="badge${a?' acq':''}">${a?'acquis':'en cours'}</span>${w.session?` <span class="badge">session ${w.session}</span>`:''}</p><p class="wsens">${esc(w.sens)}</p></div><div class="acts">${playBtn(w.h)}<button class="lnk" data-act="w-edit" data-h="${esc(w.h)}">Modifier</button><button class="lnk" data-act="w-del" data-h="${esc(w.h)}">Supprimer</button></div></div>`}).join(''):'<p class="mut" style="padding:14px 4px">Aucun mot ne correspond.</p>';
+  $('#names').innerHTML=state.names.length?`<h3 class="h3">Noms propres</h3><p class="mut" style="margin-bottom:10px">Pas révisés en cartes, juste pour mémoire.</p><div class="nlist">${state.names.map(n=>`<span class="nm"><span class="hzs">${esc(n.h)}</span> ${colorPy(n.py)} : ${esc(n.sens)}</span>`).join('')}</div>`:'';
+}
+const WF={h:'h',py:'py',sens:'sens',ex:'ex',expy:'exPy',exfr:'exFr',astuce:'astuce',session:'session',statut:'statut'};
+function editWord(h){const w=findWord(h);if(!w)return;mx.edit=h;for(const k in WF)$('#wf-'+k).value=(k==='session'?(w.session||''):k==='statut'?(w.statut||'en cours'):(w[WF[k]]||''));$('#wform-s').textContent=`Modifier « ${w.h} »`;const d=$('#wform-d');d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'})}
+function resetForm(){mx.edit=null;$('#wform').reset();$('#wform-s').textContent='Ajouter un mot'}
+function saveWord(){
+  const g=k=>$('#wf-'+k).value.trim();const h=g('h').replace(/\s/g,'');
+  if(!hasCJK(h)){toast('Le mot doit être écrit en caractères chinois');return}
+  const data={h,py:numToMarks(g('py')),sens:g('sens'),ex:g('ex'),exPy:numToMarks(g('expy')),exFr:g('exfr'),astuce:g('astuce'),session:toInt(g('session')),statut:$('#wf-statut').value};
+  if(mx.edit){
+    const w=findWord(mx.edit);if(!w){resetForm();return}
+    if(h!==mx.edit&&findWord(h)){toast('Ce mot existe déjà');return}
+    if(h!==mx.edit)for(const d of DIRS){const k=mx.edit+'|'+d;if(state.cards[k]){state.cards[h+'|'+d]=state.cards[k];delete state.cards[k]}}
+    Object.assign(w,data);toast('Mot modifié');
+  }else{if(findWord(h)){toast('Ce mot existe déjà : modifie-le dans la liste');return}state.words.push(data);toast('Mot ajouté')}
+  save();rs=null;resetForm();$('#wform-d').open=false;renderWords();
+}
+function delWord(h){state.words=state.words.filter(w=>w.h!==h);for(const d of DIRS)delete state.cards[h+'|'+d];save();rs=null;renderWords();toast('Mot supprimé')}
+
+/* ---------- Règles ---------- */
+function renderRules(){
+  const G=state.grammar.filter(g=>g.type!=='prononciation'),P=state.grammar.filter(g=>g.type==='prononciation');
+  const card=g=>`<article class="rule"><div class="rhead"><h3>${esc(g.titre)}</h3>${g.session?`<span class="badge">session ${g.session}</span>`:''}</div><p>${esc(g.explication)}</p>${exHtml(g)}</article>`;
+  const TN=[[1,'mā','妈','haut et plat, comme une note tenue'],[2,'má','麻','montant, comme « hein ? »'],[3,'mǎ','马','descend bas puis remonte'],[4,'mà','骂','descend sec, comme « Non ! »'],[5,'ma','吗','neutre : court et léger']];
+  $('#v-regles').innerHTML=`<h2 class="vt">Grammaire et prononciation</h2>${G.length?`<h3 class="h3">Structures</h3><div class="rules">${G.map(card).join('')}</div>`:''}${P.length?`<h3 class="h3">Prononciation</h3><div class="rules">${P.map(card).join('')}</div>`:''}<h3 class="h3">Les tons</h3><div class="tones">${TN.map(([t,p,z,d])=>`<div class="tone"><span class="tp t${t}">${p}</span><span>${d}</span>${playBtn(z)}</div>`).join('')}</div>`;
+}
+
+/* ---------- Données ---------- */
+function renderData(){
+  $('#exp').value=exportMd();$('#prm').value=buildPrompt();$('#bk').value=JSON.stringify(state);
+  const s=S();$('#s-new').value=s.newPerDay;$('#s-rate').value=s.rate;$('#rateval').textContent=(+s.rate).toFixed(1).replace('.',',');$('#s-py').checked=!!s.pyFront;$('#s-aud').checked=!!s.audioCards;$('#s-col').checked=s.toneColors!==false;renderVoice();
+}
+function renderVoice(){
+  const v=pickVoice();
+  $('#s-voice').innerHTML='<option value="">Automatique</option>'+voices.map(x=>`<option value="${esc(x.name)}"${x.name===S().voice?' selected':''}>${esc(x.name)} (${esc(x.lang)})</option>`).join('');
+  $('#vstat').textContent=!hasTTS?'Ce navigateur ne propose pas de synthèse vocale.':voices.length?`Voix utilisée : ${v?v.name:'voix par défaut'}.`:"Aucune voix chinoise détectée pour l'instant. Si l'audio reste muet, installe une voix chinoise dans les réglages de synthèse vocale de ton système.";
+}
+function analyse(){
+  const txt=$('#imp').value,out=$('#impres');pending=null;
+  if(!txt.trim()){out.innerHTML='';return}
+  const p=parseMd(txt),r=merge(p,true),parts=[];
+  if(p.words.length)parts.push(`${plural(p.words.length,'mot')} (${r.nw} ${r.nw>1?'nouveaux':'nouveau'}, ${r.up} ${r.up>1?'mis à jour':'mis à jour'})`);
+  if(r.gr)parts.push(plural(r.gr,'règle'));if(r.tx)parts.push(plural(r.tx,'texte'));if(r.nm)parts.push(plural(r.nm,'nom propre','noms propres'));if(r.se)parts.push(plural(r.se,'session'));if(p.revoir&&p.revoir.length)parts.push(plural(p.revoir.length,'mot à revoir','mots à revoir'));
+  if(!parts.length){out.innerHTML='<p class="fb ko">Rien de reconnu. Le texte doit contenir des sections comme « Nouveaux mots » ou « Mots en cours » suivies de tableaux avec les colonnes Mot, Pinyin, Sens…</p>';return}
+  pending=p;out.innerHTML=`<p>Trouvé : ${esc(parts.join(', '))}.</p><button class="btn" data-act="imp-apply">Importer</button>`;
+}
+function applyImport(){if(!pending)return;const r=merge(pending);save();pending=null;$('#imp').value='';$('#impres').innerHTML='';rs=null;qz=null;lx.init=false;lx.open=null;toast(`Import fait : ${r.nw} ${r.nw>1?'nouveaux mots':'nouveau mot'}, ${r.up} mis à jour`);renderData();updStreak()}
+function restore(){
+  let d;try{d=JSON.parse($('#bkin').value)}catch(e){toast('Sauvegarde illisible');return}
+  if(!d||!Array.isArray(d.words)||typeof d.cards!=='object'){toast('Ce texte ne ressemble pas à une sauvegarde');return}
+  state=fix(d);save();rs=null;qz=null;lx={open:null,py:true,fr:false,init:false};$('#bkin').value='';toast('Sauvegarde restaurée');renderData();updStreak();
+}
+
+/* ---------- navigation & events ---------- */
+const VIEWS={reviser:renderReview,quiz:renderQuiz,lire:renderRead,mots:renderWords,regles:renderRules,donnees:renderData};
+const hashTab=()=>{const h=(location.hash||'').slice(1);return VIEWS[h]?h:'reviser'};
+function show(tab){if(!VIEWS[tab])tab='reviser';if(tab!==cur)stopAudio();cur=tab;$$('.view').forEach(v=>{v.hidden=v.id!=='v-'+tab});$$('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.tab===tab));VIEWS[tab]();updStreak()}
+function go(tab){show(tab);window.scrollTo(0,0);try{if(location.hash.slice(1)!==tab)location.hash=tab}catch(e){}}
+window.addEventListener('hashchange',()=>{const t=hashTab();if(t!==cur){show(t);window.scrollTo(0,0)}});
+document.addEventListener('click',e=>{
+  const say=e.target.closest('[data-say]');if(say){e.preventDefault();speak(say.dataset.say);return}
+  const tb=e.target.closest('[data-tab]');if(tb){e.preventDefault();go(tb.dataset.tab);return}
+  const b=e.target.closest('[data-act]');if(!b)return;
+  const a=b.dataset.act;
+  if(a==='reveal')reveal();
+  else if(a==='grade')grade(+b.dataset.g);
+  else if(a==='quiz-type'){startQuiz(b.dataset.t);renderQuiz()}
+  else if(a==='quiz-pick')pick(+b.dataset.i);
+  else if(a==='quiz-next'){qz.i++;renderQuiz()}
+  else if(a==='quiz-new'){startQuiz(qz?qz.type:'mix');renderQuiz()}
+  else if(a==='quiz-requeue'){const n=flagWords(uniq(qz.missed).join(' '));save();rs=null;toast(n?`${plural(n,'carte')} remise${n>1?'s':''} en révision aujourd'hui`:'Ces mots sont déjà dans ta révision du jour ou pas encore vus')}
+  else if(a==='text-open'){lx.open=b.dataset.id;renderRead();window.scrollTo(0,0)}
+  else if(a==='text-back'){stopAudio();lx.open=null;renderRead()}
+  else if(a==='tog-py'){lx.py=!lx.py;renderRead()}
+  else if(a==='tog-fr'){lx.fr=!lx.fr;renderRead()}
+  else if(a==='read-all')readAll();
+  else if(a==='stop')stopAudio();
+  else if(a==='w-filter'){mx.f=b.dataset.f;renderWords()}
+  else if(a==='w-edit')editWord(b.dataset.h);
+  else if(a==='w-del')confirmBtn(b,'Confirmer',()=>delWord(b.dataset.h));
+  else if(a==='w-cancel'){resetForm();$('#wform-d').open=false}
+  else if(a==='imp-analyse')analyse();
+  else if(a==='imp-apply')applyImport();
+  else if(a==='copy'){const ta=$('#'+b.dataset.src);copyText(ta.value,ta)}
+  else if(a==='dl')download(b.dataset.name,$('#'+b.dataset.src).value);
+  else if(a==='bk-restore')restore();
+  else if(a==='reset')confirmBtn(b,'Confirmer : tout effacer',()=>{state=blank();save();rs=null;qz=null;lx={open:null,py:true,fr:false,init:false};toast('Tout est effacé');renderData();updStreak()});
+});
+document.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  const tg=e.target,typing=/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName);
+  if(!typing&&/^(BUTTON|A|SUMMARY)$/.test(tg.tagName)&&(e.key==='Enter'||e.key===' '))return;
+  if(cur==='reviser'&&rs){
+    if(typing){if(tg.id==='ans'&&e.key==='Enter'){e.preventDefault();reveal()}return}
+    if(!rs.shown&&(e.key===' '||e.key==='Enter')&&rs.q[rs.i]){e.preventDefault();reveal()}
+    else if(rs.shown&&/^[1-4]$/.test(e.key)){e.preventDefault();grade(+e.key)}
+  }else if(cur==='quiz'&&qz&&!typing){
+    const q=qz.qs[qz.i];if(!q)return;
+    if(q.pick==null&&/^[1-4]$/.test(e.key)&&+e.key<=q.opts.length)pick(+e.key-1);
+    else if(q.pick!=null&&(e.key==='Enter'||e.key===' ')){e.preventDefault();qz.i++;renderQuiz()}
+  }
+});
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.dataset.set){const k=t.dataset.set;let v=t.type==='checkbox'?t.checked:(t.type==='number'||t.type==='range')?+t.value:t.value;if(k==='newPerDay')v=Math.max(0,Math.min(50,Math.round(v)||0));S()[k]=v;save();if(k==='newPerDay'||k==='audioCards')rs=null;if(k==='voice')renderVoice();toast('Réglage enregistré');return}
+  if(t.id==='impf'||t.id==='bkf'){const f=t.files&&t.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$(t.id==='impf'?'#imp':'#bkin').value=String(r.result||'');if(t.id==='impf')analyse()};r.readAsText(f);t.value=''}
+});
+document.addEventListener('input',e=>{if(e.target.id==='wq'){mx.q=e.target.value;renderWords()}else if(e.target.id==='s-rate')$('#rateval').textContent=(+e.target.value).toFixed(1).replace('.',',')});
+document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='wform')saveWord();else if(e.target.id==='tform')addText()});
+if(hasTTS){loadVoices();try{speechSynthesis.addEventListener('voiceschanged',()=>{loadVoices();if(cur==='donnees'&&state)renderVoice()})}catch(e){}}
+
+/* ---------- start ---------- */
+function start(data){
+  let st=data&&Array.isArray(data.words)?data:null;
+  if(!st){try{const raw=localStorage.getItem(KEY);if(raw)st=JSON.parse(raw)}catch(e){storageOk=false}}
+  if(st&&Array.isArray(st.words))state=fix(st);
+  else{state=blank();merge(parseMd($('#seed').textContent));save()}
+  try{localStorage.setItem(KEY+'-t','1');localStorage.removeItem(KEY+'-t')}catch(e){storageOk=false}
+  if(!storageOk)$('#warn').hidden=false;
+  try{window.claude&&window.claude.hot&&window.claude.hot.snapshot&&window.claude.hot.snapshot(()=>state)}catch(e){}
+  show(hashTab());
+}
+window.__mandarin={parseMd,exportMd,sylls,toneVariants,checkAnswer,merge,numToMarks,get state(){return state}};
+const H=window.claude&&window.claude.hot;
+if(H&&H.ready)H.ready(start);else start((H&&H.data)||{});
+}
+</script>
+</body>
+</html>
