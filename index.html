@@ -302,7 +302,8 @@ rt{font:500 .44em/1 var(--ui);letter-spacing:0;padding:0 1px}
         <label class="set">Vitesse de la voix : <span id="rateval"></span><input id="s-rate" type="range" min="0.5" max="1.1" step="0.1" data-set="rate"></label>
         <label class="set">Voix<select id="s-voice" data-set="voice"></select></label>
         <p class="mut" id="vstat"></p>
-        <div class="row"><button class="btn danger" data-act="reset">Tout effacer</button></div>
+        <div class="row"><button class="btn" data-act="simple">Mode simple</button><button class="btn danger" data-act="reset">Tout effacer</button></div>
+        <p class="mut sm">Mode simple : 5 nouveaux mots par jour, pinyin visible sur les cartes, sans cartes en contexte ni d'écoute.</p>
       </article>
     </div>
   </section>
@@ -313,7 +314,7 @@ rt{font:500 .44em/1 var(--ui);letter-spacing:0;padding:0 1px}
 <script type="text/markdown" id="seed">
 # Suivi du vocabulaire — Mandarin
 
-Dernière mise à jour : 2026-11-29 · Sessions faites : 1
+Dernière mise à jour : 2026-12-01 · Sessions faites : 1
 Mots acquis : 0 · Mots en cours : 9
 
 > Format lu par l'appli de révision (import/export). Garder les titres de sections et les en-têtes de colonnes.
@@ -322,15 +323,15 @@ Mots acquis : 0 · Mots en cours : 9
 
 | Mot | Pinyin | Sens | Exemple | Pinyin exemple | Traduction exemple | Astuce | Session |
 |---|---|---|---|---|---|---|---|
-| 我 | wǒ | je, moi | 我是学生。 | Wǒ shì xuésheng. | Je suis étudiant. | Contient 戈 (hallebarde) : « moi, celui qui tient l'arme » | 1 |
-| 你 | nǐ | tu, toi | 你好！ | Nǐ hǎo! | Bonjour ! | 亻 (personne) + 尔 : la personne en face | 1 |
-| 他 | tā | il, lui | 他是学生。 | Tā shì xuésheng. | Il est étudiant. | 亻 (personne) + 也 : « l'autre personne » | 1 |
-| 是 | shì | être (A = B) | 我是雨果。 | Wǒ shì Yǔguǒ. | Je suis Hugo. | 日 (soleil) en haut : « ce qui est vrai sous le soleil » | 1 |
-| 不 | bù | ne… pas | 我不是王明。 | Wǒ bú shì Wáng Míng. | Je ne suis pas Wang Ming. | Le trait du haut est une barrière : non | 1 |
-| 吗 | ma | ? (question oui/non) | 你是学生吗？ | Nǐ shì xuésheng ma? | Tu es étudiant ? | 口 (bouche) + 马 (cheval, mǎ) : la bouche qui dit « ma » | 1 |
-| 也 | yě | aussi | 我也是学生。 | Wǒ yě shì xuésheng. | Moi aussi, je suis étudiant. | On le retrouve dans 他 | 1 |
-| 好 | hǎo | bien, bon ; d'accord | 好！ | Hǎo! | D'accord ! | 女 (femme) + 子 (enfant) = c'est bien | 1 |
-| 学生 | xuésheng | étudiant, élève | 他不是学生。 | Tā bú shì xuésheng. | Il n'est pas étudiant. | 学 étudier + 生 vie : « celui qui vit pour étudier » | 1 |
+| 我 | wǒ | je, moi | 我是学生。 | Wǒ shì xuésheng. | Je suis étudiant. | 扌 (main) + 戈 (hallebarde) : une main qui brandit une arme et crie « C'est MOI ! ». À l'origine, 我 était justement le dessin d'une arme. | 1 |
+| 你 | nǐ | tu, toi | 你好！ | Nǐ hǎo! | Bonjour ! | 亻 (personne) + 尔 (« toi » en chinois ancien) : la personne à qui je dis « toi ». | 1 |
+| 他 | tā | il, lui | 他是学生。 | Tā shì xuésheng. | Il est étudiant. | 亻 (personne) + 也 (aussi) : à part toi et moi, il y a AUSSI une autre personne : LUI. | 1 |
+| 是 | shì | être (A = B) | 我是雨果。 | Wǒ shì Yǔguǒ. | Je suis Hugo. | 日 (soleil) au-dessus d'une forme de 正 (correct) : ce qui reste correct en plein soleil, c'EST vrai. À l'origine 是 voulait dire « juste » ; on dit encore 是 pour « oui, c'est ça ». | 1 |
+| 不 | bù | ne… pas | 我不是王明。 | Wǒ bú shì Wáng Míng. | Je ne suis pas Wang Ming. | Image inventée (l'étymologie est incertaine) : le trait du haut est un plafond, et dessous une pousse bute contre lui : elle ne peut PAS monter. | 1 |
+| 吗 | ma | ? (question oui/non) | 你是学生吗？ | Nǐ shì xuésheng ma? | Tu es étudiant ? | 口 (bouche) = mot parlé, 马 (mǎ, cheval) = le son. La bouche qui fait « ma ? » pose une question. Beaucoup de caractères marchent ainsi : une clé pour le sens + un composant pour le son. | 1 |
+| 也 | yě | aussi | 我也是学生。 | Wǒ yě shì xuésheng. | Moi aussi, je suis étudiant. | Image inventée : le grand trait final en crochet ressemble à un hameçon. Tu pêches un poisson, puis un deuxième AUSSI. | 1 |
+| 好 | hǎo | bien, bon ; d'accord | 好！ | Hǎo! | D'accord ! | 女 (femme) + 子 (enfant) : une mère qui serre son enfant dans ses bras, l'image traditionnelle de ce qui est bon. Tout va BIEN. | 1 |
+| 学生 | xuésheng | étudiant, élève | 他不是学生。 | Tā bú shì xuésheng. | Il n'est pas étudiant. | 学 : un enfant (子) sous le toit de l'école (冖) = étudier. 生 : une pousse qui sort de terre = naître, vivre. L'étudiant, c'est celui qui grandit en étudiant. | 1 |
 
 ## Mots acquis
 
@@ -555,21 +556,24 @@ function exportMd(){
   for(const t of [...state.texts].sort((a,b)=>(a.session||0)-(b.session||0)))out.push(`### ${t.titre}`,'',tbl(['Chinois','Pinyin','Français'],t.lines.map(l=>[l.zh,l.py,l.fr])),'');
   return out.join('\n');
 }
-const PROMPT=`Tu es mon tuteur de mandarin. Ta méthode repose sur deux piliers :
-1. Les mots les plus fréquents d'abord (listes de fréquence type SUBTLEX-CH recoupées avec le HSK 3.0), en privilégiant les mots utiles pour la finance et le monde du travail.
-2. L'input compréhensible (Krashen) : j'apprends surtout en lisant des textes que je comprends à 90-98 % (niveau i+1).
+const PROMPT=`Tu es mon tuteur de mandarin. Je suis débutant, francophone, étudiant en finance ; mon objectif est l'employabilité. Je trouve l'apprentissage difficile : garde chaque session SIMPLE et COURTE (15 minutes maximum).
 
-Mon profil : étudiant en finance, francophone, objectif employabilité. Mon niveau est dans le fichier de suivi ci-dessous (mots acquis et en cours). Écriture : caractères simplifiés + pinyin avec tons.
+Méthode :
+- Les mots les plus fréquents d'abord (HSK 3.0, ordre de fréquence).
+- Beaucoup de répétition : les textes réutilisent sans cesse les mots que je connais déjà.
+- Le son et le sens d'abord ; pour les caractères, je dois juste les reconnaître (pinyin à côté).
+- Pas de cours de grammaire : au maximum une remarque d'une ligne quand une structure nouvelle apparaît.
 
-Déroulé de la session :
-1. Révision rapide : 5 à 8 mots ou structures déjà vus, en priorité les « mots à revoir », sous forme de mini-questions.
-2. 5 à 10 nouveaux mots, par ordre de fréquence : caractères, pinyin, sens, phrase d'exemple, astuce ou décomposition du caractère.
-3. Un court texte qui n'utilise QUE des mots du fichier + les nouveaux mots du jour. Version avec pinyin et version sans.
-4. 3 questions de compréhension en chinois simple, auxquelles je réponds en chinois.
-5. Une structure grammaticale vue dans le texte : explication courte en français + 3 exemples.
-6. Production : je dois écrire 2 ou 3 phrases. Corrige avec bienveillance (phrase correcte + explication en une ligne), signale mes erreurs de ton, ne relève que l'important.
+Déroulé d'une session :
+1. Révision : 3 à 5 mots déjà vus, en priorité les « mots à revoir », sous forme de mini-questions simples.
+2. 3 à 5 nouveaux mots MAXIMUM, pris dans l'ordre de la liste « Prochains mots » ci-dessous. Pour chaque mot : caractères, pinyin, sens, une phrase d'exemple très simple, et une astuce. L'astuce donne les composants du caractère avec leur sens, une petite scène visuelle qui relie ces composants au sens du mot, et le composant qui donne le son s'il y en a un. Si l'étymologie est incertaine, dis-le et propose une image inventée.
+3. Un texte très court (4 à 6 phrases) qui n'utilise QUE des mots de mon fichier + les nouveaux mots. Version avec pinyin, puis sans.
+4. 2 questions très simples sur le texte ; je réponds en chinois ou en pinyin.
+5. Je dis ou j'écris 2 phrases avec les nouveaux mots. Corrige seulement l'essentiel (phrase correcte + une ligne d'explication) et signale mes erreurs de ton.
 
-Explique en français, sois concis, pas de longs cours théoriques.
+Si je te dis que c'est trop, fais une session de consolidation : aucun nouveau mot, seulement des textes courts avec mes mots.
+
+Explique en français, sois bref et encourageant.
 
 À la fin de la session, donne OBLIGATOIREMENT le récap en Markdown, avec exactement ces titres et ces colonnes (je l'importe dans mon appli) :
 
@@ -580,10 +584,6 @@ Explique en français, sois concis, pas de longs cours théoriques.
 ## Mots à revoir
 - 字 (pinyin) : raison
 
-## Structures grammaticales
-| Structure | Explication | Exemple | Pinyin exemple | Traduction exemple | Session |
-|---|---|---|---|---|---|
-
 ## Sessions
 | Session | Date | Thème | Notes |
 |---|---|---|---|
@@ -593,12 +593,14 @@ Explique en français, sois concis, pas de longs cours théoriques.
 | Chinois | Pinyin | Français |
 |---|---|---|
 
+Prochains mots à introduire (HSK 1, par fréquence) : {{NEXT}}
+
 Voici mon fichier de suivi :
 
 {{MD}}
 
 Lance la session {{N}}.`;
-const buildPrompt=()=>{const n=String(nSessions()+1);return PROMPT.replace(/\{\{N\}\}/g,()=>n).replace('{{MD}}',()=>exportMd())};
+const buildPrompt=()=>{const n=String(nSessions()+1);const W=new Set(state.words.map(w=>w.h));const nx=(HSK['1']||[]).filter(r=>!W.has(r[0])).slice(0,15).map(r=>`${r[0]} (${r[1]})`).join(', ')||'à toi de choisir, par fréquence';return PROMPT.replace(/\{\{N\}\}/g,()=>n).replace('{{NEXT}}',()=>nx).replace('{{MD}}',()=>exportMd())};
 
 /* ---------- state ---------- */
 function blank(){return {v:1,words:[],names:[],grammar:[],texts:[],sessions:[],revoir:[],erreurs:[],cards:{},log:{},settings:{newPerDay:10,rate:0.8,voice:'',pyFront:false,audioCards:false,ctxCards:true,toneColors:true}}}
@@ -967,6 +969,7 @@ document.addEventListener('click',e=>{
   else if(a==='copy'){const ta=$('#'+b.dataset.src);copyText(ta.value,ta)}
   else if(a==='dl')download(b.dataset.name,$('#'+b.dataset.src).value);
   else if(a==='bk-restore')restore();
+  else if(a==='simple'){Object.assign(S(),{newPerDay:5,pyFront:true,ctxCards:false,audioCards:false});save();rs=null;renderData();toast('Mode simple activé')}
   else if(a==='reset')confirmBtn(b,'Confirmer : tout effacer',()=>{state=blank();save();rs=null;qz=null;lx={open:null,pm:'auto',fr:false,init:false};toast('Tout est effacé');renderData();updStreak()});
 });
 document.addEventListener('keydown',e=>{
