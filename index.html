@@ -245,6 +245,27 @@ mark.hl{background:color-mix(in srgb,var(--red) 16%,var(--bg));color:inherit;box
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @media(max-width:900px){.rv{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:800px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.nexts{text-align:left;width:100%;max-width:520px;border-top:1px solid var(--line);padding-top:14px;margin-top:4px}
+.nexts ol{padding-left:22px;display:flex;flex-direction:column;gap:8px;font-size:16px}
+.nexts a{color:var(--ink)}
+.lnk.inl{min-height:0;padding:0;font-size:inherit;color:var(--ink);vertical-align:baseline;text-align:left}
+.olead{max-width:720px;margin:-6px 0 16px}
+.ocard{min-height:0;max-width:820px}
+.oq{display:flex;gap:14px;align-items:flex-start;justify-content:space-between}
+.oqt{font-size:clamp(22px,3.4vw,30px);font-weight:700;line-height:1.2;letter-spacing:-.01em;text-wrap:balance}
+.orec{display:flex;gap:14px;align-items:center}
+.recb svg{width:18px;height:18px;fill:currentColor}
+.recb.on{background:var(--red);border-color:var(--red);color:#fff;animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px color-mix(in srgb,var(--red) 18%,transparent)}}
+.ota{font:17px/1.55 var(--ui);min-height:150px}
+#or-fb:empty{display:none}
+.ofb{background:var(--soft);border-radius:14px;padding:14px 16px}
+.ofb ul{padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.ofb ul ul{margin-top:6px;gap:4px}
+.ohist{display:flex;flex-direction:column;gap:6px}
+.ohist summary{cursor:pointer;padding:8px 0;line-height:1.5}
+.oans{background:var(--soft);border-radius:12px;padding:10px 14px;margin:4px 0 8px}
+#v-parler .box h3{font-size:18px}
 @media(max-width:700px){.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);justify-content:space-around;padding:4px 2px calc(4px + env(safe-area-inset-bottom,0px));z-index:10;gap:0;flex-wrap:nowrap}.tabs a{color:var(--mut);font-size:13px;padding:10px 2px;border-radius:10px;flex:1;justify-content:center;min-height:48px}.tabs a:hover{background:none}.tabs a.on{background:var(--soft);color:var(--red)}.brand{font-size:17px}.seal{width:36px;height:36px;font-size:23px}}
 @media(max-width:560px){.wrow{grid-template-columns:4.2em minmax(0,1fr)}.acts{grid-column:1/-1;justify-content:flex-end;margin-top:-6px}.form{grid-template-columns:minmax(0,1fr)}.opts{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.g{font-size:15px}.card{min-height:420px}}
 @media(max-width:560px){.wrow.lat{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}.lsel{font-size:15px;padding:5px 30px 5px 12px}.brand{gap:8px}}
@@ -256,7 +277,7 @@ mark.hl{background:color-mix(in srgb,var(--red) 16%,var(--bg));color:inherit;box
   <div class="brand"><span class="seal" id="seal" aria-hidden="true">Ä</span><span>Révision</span><select id="langsel" class="lsel" aria-label="Langue"><option value="de">Allemand</option><option value="en">Anglais</option><option value="zh">Mandarin</option></select></div>
   <span class="streak" id="streak"></span>
   <nav class="tabs" id="tabs" aria-label="Sections">
-    <a href="#reviser" data-tab="reviser">Réviser</a><a href="#quiz" data-tab="quiz">Quiz</a><a href="#lire" data-tab="lire">Lire</a><a href="#mots" data-tab="mots">Mots</a><a href="#regles" data-tab="regles">Règles</a><a href="#donnees" data-tab="donnees">Données</a>
+    <a href="#reviser" data-tab="reviser">Réviser</a><a href="#quiz" data-tab="quiz">Quiz</a><a href="#lire" data-tab="lire">Lire</a><a href="#parler" data-tab="parler" id="tab-parler" hidden>Parler</a><a href="#mots" data-tab="mots">Mots</a><a href="#regles" data-tab="regles">Règles</a><a href="#donnees" data-tab="donnees">Données</a>
   </nav>
 </div></header>
 <main>
@@ -264,6 +285,7 @@ mark.hl{background:color-mix(in srgb,var(--red) 16%,var(--bg));color:inherit;box
   <section id="v-reviser" class="view"></section>
   <section id="v-quiz" class="view" hidden></section>
   <section id="v-lire" class="view" hidden></section>
+  <section id="v-parler" class="view" hidden></section>
   <section id="v-mots" class="view" hidden>
     <h2 class="vt">Mon vocabulaire</h2>
     <div class="wtool">
@@ -601,13 +623,13 @@ function toneVariants(py){
 const LANGS={
   de:{code:'de',name:'Allemand',inName:'en allemand',key:'revision-de-v1',tts:'de-DE',vre:/^de/i,seal:'Ä',
       cols:['Mot','Pluriel','Sens','Exemple','Traduction exemple','Astuce','Session'],tcols:['Allemand','Français'],
-      ph:'der Student, sein…',wordLabel:'Mot * (avec der / die / das pour un nom)',pyLabel:'Pluriel (pour un nom)',pyPh:'die Studenten',unit:'mots',enc:'mots en cours',acq:'mots acquis',nw:'Nouveaux mots'},
+      ph:'der Student, sein…',wordLabel:'Mot * (avec der / die / das pour un nom)',pyLabel:'Pluriel (pour un nom)',pyPh:'die Studenten',unit:'mots',enc:'mots en cours',acq:'mots acquis',nw:'Nouveaux mots',cmd:'Allemand'},
   en:{code:'en',name:'Anglais',inName:'en anglais',key:'revision-en-v1',tts:'en-GB',vre:/^en/i,seal:'Aa',
       cols:['Expression','Sens','Exemple','Traduction exemple','Astuce','Session'],tcols:['Anglais','Français'],
-      ph:'to be interested in…',wordLabel:'Expression *',pyLabel:'',pyPh:'',unit:'expressions',enc:'expressions en cours',acq:'expressions acquises',nw:'Nouvelles expressions'},
+      ph:'to be interested in…',wordLabel:'Expression *',pyLabel:'',pyPh:'',unit:'expressions',enc:'expressions en cours',acq:'expressions acquises',nw:'Nouvelles expressions',cmd:'Anglais'},
   zh:{code:'zh',name:'Mandarin',inName:'en chinois',key:'mandarin-revision-v1',tts:'zh-CN',vre:/^(zh|cmn)/i,seal:'学',
       cols:['Mot','Pinyin','Sens','Exemple','Pinyin exemple','Traduction exemple','Astuce','Session'],tcols:['Chinois','Pinyin','Français'],
-      ph:'学生, xuésheng ou xue2sheng',wordLabel:'Mot (caractères) *',pyLabel:'Pinyin avec tons *',pyPh:'xuésheng ou xue2sheng5',unit:'mots',enc:'mots en cours',acq:'mots acquis',nw:'Nouveaux mots'}
+      ph:'学生, xuésheng ou xue2sheng',wordLabel:'Mot (caractères) *',pyLabel:'Pinyin avec tons *',pyPh:'xuésheng ou xue2sheng5',unit:'mots',enc:'mots en cours',acq:'mots acquis',nw:'Nouveaux mots',cmd:'Session'}
 };
 const LKEY='revision-lang';
 let LG=LANGS.de;
@@ -815,18 +837,21 @@ Voici mon fichier de suivi :
 Lance la session {{N}}.`,
 en:`Tu es mon coach d'anglais professionnel. Je suis francophone, étudiant en master de finance, niveau B1-B2 : je comprends et j'écris correctement, mais mon point faible est l'ORAL. Objectif : être à l'aise en entretien de stage et au travail (risques, contrôle, audit, marchés).
 
-Si nous utilisons le mode vocal, parle-moi en anglais, à vitesse normale mais clairement articulée.
+Nous parlons de préférence en mode vocal : parle-moi en anglais, à vitesse normale et en articulant. Tu ne reçois que la transcription de ce que je dis : si un mot semble mal reconnu, signale-le comme un possible problème de prononciation (th, h, i court ou long, accent tonique), sans l'affirmer.
 
 Déroulé d'une session (20 minutes) :
-1. Conversation (8 minutes) : pose-moi des questions ouvertes sur un thème (mes études, un stage, l'actualité économique, un dossier que je présente). Laisse-moi parler, relance-moi, ne me corrige PAS pendant la conversation.
-2. Corrections : mes 3 à 5 erreurs les plus importantes ou répétées (phrase correcte + pourquoi en une ligne), et ma prononciation si tu as pu en juger.
-3. 4 à 6 expressions utiles que j'aurais pu employer, chacune avec un exemple.
-4. Jeu de rôle (5 minutes) : un entretien de stage en finance ; pose-moi 3 questions, puis donne-moi un retour bref.
-5. Vérifie si je refais les « erreurs fréquentes » de mon fichier de suivi.
+1. Échauffement : une question facile sur ma journée ou mes études.
+2. 4 à 6 questions ouvertes, UNE à la fois, sur un thème (entretien de stage, études et stages, actualité économique, présentation d'un dossier). Je réponds en 45 secondes à 1 min 30. Après CHAQUE réponse, un retour court en français :
+   - ma phrase la plus fautive, corrigée ;
+   - au plus 2 autres erreurs, en une ligne chacune ;
+   - une expression plus naturelle que j'aurais pu utiliser.
+   Demande-moi ensuite de redire la version corrigée, puis passe à la question suivante.
+3. Évaluation finale : une note sur 5 pour l'aisance, la grammaire, le vocabulaire, la clarté et la structure, avec une phrase de justification pour chacune, et mon point prioritaire pour la prochaine fois.
+4. Vérifie si je refais mes « erreurs fréquentes » (dans le fichier ci-dessous).
 
-Explique en français quand tu corriges, sois bref et encourageant.
+Sois bref et encourageant ; ne relève que l'important.
 
-À la fin, ÉCRIS OBLIGATOIREMENT le récap en Markdown (même si nous avons parlé en vocal), avec exactement ces titres et ces colonnes (je l'importe dans mon appli) :
+À la fin, ÉCRIS OBLIGATOIREMENT le récap en Markdown (même si nous avons parlé en vocal), avec exactement ces titres et ces colonnes (je l'importe dans mon appli). Dans la colonne Notes des sessions, mets mes 4 notes sur 5.
 
 ## Nouvelles expressions
 | Expression | Sens | Exemple | Traduction exemple | Astuce | Session |
@@ -858,7 +883,7 @@ function nextList(){
 const buildPrompt=()=>{const n=String(nSessions()+1);return PROMPTS[LG.code].replace(/\{\{N\}\}/g,()=>n).replace('{{NEXT}}',()=>nextList()||'à toi de choisir, par fréquence').replace('{{MD}}',()=>exportMd())};
 
 /* ---------- state ---------- */
-function blank(){return {v:1,words:[],names:[],grammar:[],texts:[],sessions:[],revoir:[],erreurs:[],cards:{},log:{},settings:{newPerDay:10,rate:0.8,voice:'',pyFront:false,audioCards:false,ctxCards:true,toneColors:true}}}
+function blank(){return {v:1,words:[],names:[],grammar:[],texts:[],sessions:[],revoir:[],erreurs:[],oral:[],oralFix:'',cards:{},log:{},settings:{newPerDay:10,rate:0.8,voice:'',pyFront:false,audioCards:false,ctxCards:true,toneColors:true}}}
 function fix(d){const b=blank();for(const k of Object.keys(b))if(d[k]==null)d[k]=b[k];d.settings={...b.settings,...d.settings};return d}
 function save(){try{localStorage.setItem(LG.key,JSON.stringify(state))}catch(e){storageOk=false;$('#warn').hidden=false}}
 const findWord=h=>state.words.find(w=>w.h===h);
@@ -883,7 +908,7 @@ function merge(p,dry){
 }
 function flagWords(txt){const t=today();let n=0;for(const w of state.words){if(!txt.includes(isZh()?w.h:baseOf(w.h)))continue;for(const d of DIRS){const c=state.cards[w.h+'|'+d];if(c&&c.reps>0&&c.due>t){c.due=t;n++}}}return n}
 function bump(k){const t=today();const L=state.log[t]||(state.log[t]={rev:0,new:0,quiz:0});L[k]=(L[k]||0)+1}
-function streak(){const act=d=>{const L=state.log[d];return !!L&&((L.rev||0)+(L.quiz||0))>0};let t=today();if(!act(t))t--;let n=0;while(act(t)){n++;t--}return n}
+function streak(){const act=d=>{const L=state.log[d];return !!L&&((L.rev||0)+(L.quiz||0)+(L.oral||0))>0};let t=today();if(!act(t))t--;let n=0;while(act(t)){n++;t--}return n}
 
 /* ---------- spaced repetition ---------- */
 function ctxOk(w){
@@ -989,6 +1014,218 @@ function listen(target,el){
   r.onerror=e=>{got=true;const m=e.error==='not-allowed'||e.error==='service-not-allowed'?'Accès au micro refusé : autorise-le dans les réglages du navigateur.':e.error==='no-speech'?'Je n\'ai rien entendu. Réessaie.':'Reconnaissance vocale impossible ici.';el.innerHTML=`<p class="mut sm">${m}</p>`};
   r.onend=()=>{if(recActive===r)recActive=null;if(!got)el.innerHTML='<p class="mut sm">Je n\'ai rien entendu. Réessaie.</p>'};
   try{r.start()}catch(e){el.innerHTML='<p class="mut sm">Reconnaissance vocale impossible ici.</p>'}
+}
+
+/* ---------- Parler (oral en anglais) ---------- */
+const ORAL={
+  entretien:{label:'Entretien',tip:"Pour les questions « Tell me about a time… », suis la méthode STAR : la situation, ta mission, ce que tu as fait, le résultat. Vise 1 minute à 1 min 30.",qs:[
+    'Tell me about yourself.',
+    'Why do you want to work in finance?',
+    'Why are you interested in this internship?',
+    'What are your main strengths? Give an example.',
+    'What is your biggest weakness, and what are you doing about it?',
+    'Tell me about a time you worked in a team. What was your role?',
+    'Tell me about a mistake you made and what you learned from it.',
+    'How do you handle pressure and tight deadlines?',
+    'Where do you see yourself in five years?',
+    'Why should we hire you rather than another candidate?',
+    'Do you have any questions for us?']},
+  etudes:{label:'Études et stages',tip:"Donne du concret : un cours, un outil, un chiffre, une tâche précise.",qs:[
+    'What are you studying at the moment, and why did you choose it?',
+    'Which course do you find the most useful, and why?',
+    'Tell me about your last internship or job. What did you do day to day?',
+    'How do you use Excel or AI tools in your studies or work?',
+    'Explain what an audit is to someone who knows nothing about finance.',
+    'What is the most difficult thing you have learned this year?',
+    'Describe a group project you worked on. How did you organise the work?',
+    'Why would you like to work abroad?']},
+  marches:{label:'Marchés et économie',tip:"Commence par ton idée principale, donne une raison et un exemple chiffré, puis conclus en une phrase.",qs:[
+    'What is happening in the economy right now? Pick one topic and explain it.',
+    'Explain why central banks raise or cut interest rates.',
+    'Explain inflation to a friend who does not study economics.',
+    'Which company would you invest in today, and why?',
+    'What are the main risks for a bank today?',
+    'How could artificial intelligence change jobs in finance?',
+    'A stock fell 20% in one month. What could explain it?',
+    'Is Europe a good place to build a career in finance? Why?']},
+  quotidien:{label:'Vie quotidienne',tip:"Parle comme à un collègue autour d'un café : des phrases simples et naturelles suffisent.",qs:[
+    'Introduce yourself to a professional at a networking event.',
+    'What did you do last weekend?',
+    'Describe your city to someone who has never been there.',
+    'What do you do to relax after a busy week?',
+    'Tell me about a book, a podcast or a series you liked recently.',
+    'What are your plans for the next holidays?',
+    'Describe your typical day as a student.']}
+};
+let ox={theme:'entretien',qi:0,custom:'',text:'',rec:null,recOn:false,t0:0,sec:0,base:'',src:'',tA:0,tB:0,ti:0,ct:0,fb:''};
+const curQ=()=>{const th=ORAL[ox.theme];return ox.custom||th.qs[ox.qi%th.qs.length]};
+const fmtSec=s=>{s=Math.round(s||0);return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`};
+function orAbort(){const r=ox.rec;ox.rec=null;if(r){try{r.abort()}catch(e){}}if(ox.recOn){ox.recOn=false;ox.sec+=(Date.now()-ox.t0)/1000}clearInterval(ox.ti);clearTimeout(ox.ct)}
+function orReset(){orAbort();Object.assign(ox,{text:'',sec:0,base:'',src:'',tA:0,tB:0,fb:''})}
+function orRecBtn(){const b=$('#or-recb');if(b){b.classList.toggle('on',ox.recOn);b.querySelector('span').textContent=ox.recOn?'Arrêter':ox.sec?'Continuer':'Parler'}const t=$('#or-time');if(t)t.textContent=fmtSec(ox.sec+(ox.recOn?(Date.now()-ox.t0)/1000:0))}
+function orStart(){
+  if(!SR){toast('Micro de l\'appli indisponible : dicte avec le micro du clavier');return}
+  if(recActive){try{recActive.abort()}catch(e){}recActive=null}
+  stopAudio();
+  let r;try{r=new SR()}catch(e){toast('Reconnaissance vocale indisponible ici');return}
+  const ta=$('#or-a');ox.base=(ta?ta.value:ox.text).trim();
+  r.lang=LG.tts;r.continuous=true;r.interimResults=true;r.maxAlternatives=1;
+  r.onresult=e=>{let s='';for(let i=0;i<e.results.length;i++)s+=e.results[i][0].transcript+(e.results[i].isFinal?' ':'');ox.text=[ox.base,s.replace(/\s+/g,' ').trim()].filter(Boolean).join(' ');const t=$('#or-a');if(t)t.value=ox.text};
+  r.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed')toast('Micro refusé : autorise-le, ou dicte avec le micro du clavier');else if(e.error!=='no-speech'&&e.error!=='aborted')toast('Reconnaissance interrompue : touche Continuer')};
+  r.onend=()=>{if(ox.rec===r)orEnd()};
+  ox.rec=r;ox.recOn=true;ox.t0=Date.now();ox.src='mic';
+  try{r.start()}catch(e){ox.rec=null;ox.recOn=false;toast('Reconnaissance vocale impossible ici');return}
+  clearInterval(ox.ti);ox.ti=setInterval(orRecBtn,500);orRecBtn();
+}
+function orEnd(){if(ox.recOn){ox.sec+=(Date.now()-ox.t0)/1000;ox.recOn=false}ox.rec=null;clearInterval(ox.ti);const t=$('#or-a');if(t)ox.text=t.value;orRecBtn()}
+function orStop(){if(ox.recOn){ox.sec+=(Date.now()-ox.t0)/1000;ox.recOn=false}clearInterval(ox.ti);orRecBtn();const r=ox.rec;if(!r)return;try{r.stop()}catch(e){}setTimeout(()=>{if(ox.rec===r)orEnd()},1500)}
+const FILLERS=['basically','actually','you know','i mean','kind of','sort of','um','uh','erm','euh'],HESIT=new Set(['um','uh','erm','euh']);
+const STOPW=new Set("the a an and or but so to of in on at for with from by as is are was were be been being am i i'm you he she it it's we they me my your his her its our their them us this that these those there here what which who when where why how not no do does did don't didn't have has had will would can could should may might must just also then than if because about into over more most some any all one two get got think things thing lot like".split(' '));
+const EN_RULES=[
+  [/\b(?:i am|i'm|i’m) agree\b/i,'I agree (agree est un verbe)'],
+  [/\binterested by\b/i,'interested in'],
+  [/\b(?:i have|i've|i’ve) \d+ years\b/i,"I'm 22 (years old)"],
+  [/\bdepends? of\b/i,'depend on'],
+  [/\bit depend\b/i,'it depends (on)'],
+  [/\bresponsible of\b/i,'responsible for'],
+  [/\bdiscuss(?:ed|ing)? about\b/i,'discuss (sans about)'],
+  [/\bexplain me\b/i,'explain to me'],
+  [/\bin the same time\b/i,'at the same time'],
+  [/\binformations\b/i,'information (indénombrable : pas de s)'],
+  [/\badvices\b/i,'advice (indénombrable : pas de s)'],
+  [/\bfeedbacks\b/i,'feedback (indénombrable : pas de s)'],
+  [/\bpeoples\b/i,'people'],
+  [/\bpeople (?:is|was|has)\b/i,'people are / were / have (pluriel)'],
+  [/\b(?:an? )(?:information|advice)\b/i,'some information, a piece of advice (indénombrable)'],
+  [/\bmore (?:easy|cheap|big|fast|good|bad|hard|small|high|low|strong|large)\b/i,'comparatif court : easier, cheaper, bigger, better…'],
+  [/\bmore (?:better|easier|bigger|cheaper|faster|higher|lower|worse)\b/i,'better, easier… (sans more)'],
+  [/\bthe most (?:big|good|bad|easy|cheap|high|low)\b/i,'the biggest, the best, the easiest…'],
+  [/\bsince (?:\d+|one|two|three|four|five|six|several|many|a few) (?:years?|months?|weeks?|days?)\b/i,'for 2 years (since + une date : since 2023)'],
+  [/\b(?:i am|i'm|i’m|we are|we're|we’re|they are|they're|they’re|you are|you're|you’re) (?:working|studying|living|learning) (?:\w+ )?since\b/i,'I have been studying since… (present perfect avec since)'],
+  [/\b(?:the )?actual (?:situation|context|crisis|price|prices|rate|rates|job|position|market|economy|trend|level)\b/i,'current (actual = réel, faux ami)'],
+  [/\bactually\b/i,'vérifie le sens : actually = en fait ; « actuellement » se dit currently'],
+  [/\beventually\b/i,'vérifie le sens : eventually = finalement ; « éventuellement » se dit possibly'],
+  [/\bformations?\b/i,'training, course ou degree (formation = faux ami)'],
+  [/\b(?:my|an?|first|last|previous) stage (?:at|in|with|of)\b/i,'internship (stage = faux ami)'],
+  [/\bpropose (?:you|me|him|her|them|us)\b/i,'suggest / offer (propose = faux ami ici)'],
+  [/\bmake (?:a |some )?sports?\b/i,'do sport'],
+  [/\bassist(?:ed)? (?:to|at)\b/i,'attend (assister à = attend)'],
+  [/\bin (?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b/i,'on Monday'],
+  [/\b(?:didn't|did not|don't|do not|doesn't|does not) (?:went|did|had|was|saw|made|took|goes|has|works)\b/i,"après do / did : verbe à l'infinitif (I didn't go)"],
+  [/\b(?:can|could|should|must|will|would|might) to\b/i,'modal + verbe sans to : I can work'],
+  [/\bwants? that (?:you|he|she|they|we|i)\b/i,'want you to… (pas want that)'],
+  [/\b(?:if|when) (?:i|we|you|they|he|she) will\b/i,'if / when + présent : when I graduate (pas will)'],
+  [/\b(?:i have|i've|i’ve) (?:went|did|saw|took|wrote|ate)\b/i,'participe passé : I have gone, done, seen…'],
+  [/\b(?:we|they|you) am\b|\b(?:he|she|it) are\b|\b(?:i|we|they) is\b/i,'accord de be : I am, he is, they are']
+];
+const AUXQ=/\b(?:does|did|do|doesn't|didn't|can|could|should|would|will|may|might|must|let|make|help|that)\s+$/i;
+function errPattern(er){
+  const m=String(er).match(/[«"“]\s*([^»"”]+?)\s*[»"”]/);
+  let p=(m?m[1]:String(er).split(/→|->|=|:/)[0]).replace(/\([^)]*\)/g,'').trim();
+  if(p.length<3||p.split(/\s+/).length>6||!/^[A-Za-z]/.test(p))return null;
+  p=p.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/['’]/g,"['’]").replace(/\d+/g,'\\d+').replace(/\s+/g,'\\s+');
+  try{return new RegExp('\\b'+p+'\\b','i')}catch(e){return null}
+}
+function enHits(txt){
+  const out=[],seen=new Set();
+  const add=(m,msg)=>{const k=m.toLowerCase().replace(/’/g,"'");if(seen.has(k))return;seen.add(k);out.push({m,msg})};
+  for(const [re,msg] of EN_RULES){const m=txt.match(re);if(m)add(m[0],msg)}
+  const re=/\b(he|she) (have|don't|do not|go|work|want|need|think|like|study|make|say|know)\b/gi;let m;
+  while((m=re.exec(txt))){if(!AUXQ.test(txt.slice(Math.max(0,m.index-12),m.index))){add(m[0],"3e personne du présent : he has, she works, he doesn't…");break}}
+  for(const er of state.erreurs){const p=errPattern(er);if(!p)continue;const mm=txt.match(p);if(mm&&!seen.has(mm[0].toLowerCase().replace(/’/g,"'")))add(mm[0],'noté dans tes erreurs fréquentes : '+er)}
+  return out;
+}
+function oralFeedback(e){
+  const txt=e.a,low=' '+txt.toLowerCase().replace(/’/g,"'")+' ',L=[];
+  if(e.wpm){const [c,m]=e.wpm<90?['kow','lent : tu cherches tes mots. Vise 110 à 150.']:e.wpm<110?['midw','un peu lent, normal au début. Vise 110 à 150.']:e.wpm<=165?['okw','bon rythme.']:['midw','rapide : ralentis et articule.'];L.push(`<li><b>Débit</b> : <span class="${c}">${e.wpm} mots par minute</span>${e.est?' (estimé)':''}, ${m}</li>`)}
+  L.push(`<li><b>Longueur</b> : ${e.n} mots${e.sec?`, ${fmtSec(e.sec)}`:''}. ${e.n<40?'Trop court : ajoute une raison et un exemple.':e.n>230?'Long : en entretien, vise 1 à 2 minutes.':'Bonne longueur.'}</li>`);
+  const fil=FILLERS.map(f=>[f,(low.match(new RegExp("[^a-z']"+f.replace(/ /g,'\\s+')+"(?=[^a-z'])",'g'))||[]).length]).filter(([f,n])=>n>=(HESIT.has(f)?1:2));
+  if(fil.length)L.push(`<li><b>Mots de remplissage</b> : ${fil.map(([f,n])=>`« ${f} » ×${n}`).join(', ')}. Remplace-les par une courte pause : ça fait plus posé.</li>`);
+  const cnt={};for(const w of (low.match(/[a-z][a-z'-]*/g)||[]))if(w.length>=3&&!STOPW.has(w))cnt[w]=(cnt[w]||0)+1;
+  const th=Math.max(3,Math.ceil(e.n/35)),rep=Object.entries(cnt).filter(x=>x[1]>=th).sort((a,b)=>b[1]-a[1]).slice(0,3);
+  if(rep.length)L.push(`<li><b>Répétitions</b> : ${rep.map(([w,n])=>`« ${esc(w)} » ×${n}`).join(', ')}.${rep.some(x=>x[0]==='very')?' Pour « very » : really, extremely, highly, quite.':' Si ce n\'est pas le sujet lui-même, varie avec un synonyme ou un pronom.'}</li>`);
+  const H=enHits(txt);
+  L.push(H.length?`<li><b>À corriger</b><ul>${H.map(h=>`<li>« ${esc(h.m)} » → ${esc(h.msg)}</li>`).join('')}</ul></li>`:`<li><b>Erreurs classiques</b> : aucune de celles que l'appli sait repérer. Fais corriger le reste avec le message ci-dessous.</li>`);
+  return `<div class="ofb in"><p class="lab">Premier retour automatique</p><ul>${L.join('')}</ul></div>`;
+}
+function orCheck(){
+  if(ox.recOn)orStop();
+  if(ox.rec){clearTimeout(ox.ct);ox.ct=setTimeout(orCheck,700);return}
+  const ta=$('#or-a'),txt=(ta?ta.value:ox.text).replace(/\s+/g,' ').trim();ox.text=txt;
+  const words=txt.match(/[A-Za-z][A-Za-z'’-]*/g)||[];
+  if(words.length<8){ox.fb='<p class="fb ko">Trop court pour être analysé : parle au moins 20 secondes.</p>';const f=$('#or-fb');if(f)f.innerHTML=ox.fb;return}
+  let sec=ox.sec,est=false;if(sec<3&&ox.tB-ox.tA>4000){sec=(ox.tB-ox.tA)/1000;est=true}
+  let wpm=sec>=10?Math.round(words.length*60/sec):0;if(est&&(wpm<50||wpm>220))wpm=0;
+  const e={d:today(),ts:Date.now(),q:curQ(),a:txt,n:words.length,sec:Math.round(sec),wpm,est};
+  const last=state.oral[state.oral.length-1];
+  if(last&&last.q===e.q&&last.d===e.d&&e.ts-last.ts<20*6e4)state.oral[state.oral.length-1]=e;else{state.oral.push(e);bump('oral')}
+  state.oral=state.oral.slice(-60);save();updStreak();
+  ox.fb=oralFeedback(e);renderOral();
+  const f=$('#or-fb');if(f&&f.scrollIntoView)f.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function oralPrompt(){
+  const T=state.oral.filter(x=>x.d===today()).slice(-5),many=T.length>1;
+  const ans=T.map((x,i)=>`${many?`Question ${i+1}`:'Question'} : ${x.q}\n${many?'Ma réponse':'Ma réponse'} (transcription automatique, ${x.n} mots${x.sec?`, ${fmtSec(x.sec)}`:''}) :\n« ${x.a} »`).join('\n\n');
+  const errs=state.erreurs.length?`Mes erreurs fréquentes déjà repérées : ${state.erreurs.join(' ; ')}\n\n`:'';
+  return `Tu es mon coach d'oral en anglais professionnel. Je suis francophone, étudiant en master de finance, niveau B1-B2 ; mon point faible est l'oral. Voici ${many?'mes réponses orales':'ma réponse orale'} à des questions d'entretien ou de conversation. C'est une transcription automatique : si un mot semble mal reconnu ou ne va pas dans la phrase, signale-le comme un possible problème de prononciation (sans l'affirmer).
+
+${errs}${ans}
+
+Pour ${many?'chaque réponse':'ma réponse'}, en français et brièvement :
+1. Une note sur 5 pour l'aisance, la grammaire, le vocabulaire, la clarté et la structure, avec une phrase de justification par critère.
+2. Mes 3 erreurs les plus importantes : ce que j'ai dit → la bonne version, et pourquoi en une ligne.
+3. Une version améliorée de ma réponse, en anglais naturel de niveau B2+, qui garde mes idées : 120 mots maximum, une phrase par ligne (je vais la répéter à voix haute).
+4. 2 ou 3 expressions utiles pour ce type de question, avec un exemple.
+
+Termine par mon point prioritaire à travailler, puis par ce récap en Markdown, avec exactement ces titres et ces colonnes (je l'importe dans mon appli) :
+
+## Nouvelles expressions
+| Expression | Sens | Exemple | Traduction exemple | Astuce | Session |
+|---|---|---|---|---|---|
+
+## Erreurs fréquentes
+- erreur → correction`;
+}
+function splitSent(t){
+  return String(t||'').split(/\n+/).map(l=>l.replace(/^\s*(?:[-*•·]|\d+[.)])\s*/,'').replace(/^["“”«»\s]+|["“”«»\s]+$/g,'').trim()).filter(Boolean)
+    .flatMap(l=>l.replace(/([.!?]+["”’)]?)\s+(?=\S)/g,'$1\n').split('\n')).map(s=>s.replace(/^["“”«»\s]+/,'').replace(/(^|[^.!?])["“”«»]+\s*$/,'$1').replace(/([.!?])["“”«»]+\s*$/,'$1').trim()).filter(s=>/[A-Za-z]/.test(s)).slice(0,30);
+}
+function keepOral(){
+  const L=splitSent(state.oralFix);if(!L.length){toast('Colle d\'abord la version améliorée');return}
+  const last=state.oral[state.oral.length-1],q=(last&&last.q)||'version corrigée';
+  const titre='Oral : '+(q.length>48?q.slice(0,46).trim()+'…':q);
+  const same=state.texts.find(t=>t.lines.map(l=>l.zh).join('\n')===L.join('\n'));
+  if(same){toast('Déjà dans Lire');return}
+  state.texts.push({id:'t'+Date.now().toString(36),titre,session:0,lines:L.map(s=>({zh:s,py:'',fr:''}))});save();lx.init=false;toast('Ajouté dans Lire');
+}
+function renderOral(){
+  const v=$('#v-parler');if(LG.code!=='en'){v.innerHTML='';return}
+  const th=ORAL[ox.theme],q=curQ(),T=state.oral.filter(x=>x.d===today());
+  const chips=Object.entries(ORAL).map(([k,o])=>`<button class="chip${!ox.custom&&ox.theme===k?' on':''}" data-act="or-theme" data-t="${k}">${esc(o.label)}</button>`).join('');
+  const rec=SR?`<div class="orec"><button class="btn recb${ox.recOn?' on':''}" id="or-recb" data-act="or-rec">${MIC}<span>${ox.recOn?'Arrêter':ox.sec?'Continuer':'Parler'}</span></button><span class="num mut" id="or-time">${fmtSec(ox.sec)}</span></div>`:'';
+  const ph=SR?"Ta réponse s'écrit ici pendant que tu parles. Tu peux aussi dicter avec le micro du clavier.":'Touche ce champ, puis le micro du clavier pour dicter ta réponse.';
+  const fixL=splitSent(state.oralFix),hist=state.oral.slice(-8).reverse(),W=state.oral.filter(x=>x.wpm).slice(-5).map(x=>x.wpm);
+  v.innerHTML=`<h2 class="vt">Parler</h2>
+<p class="mut olead">Réponds à voix haute, entre 45 secondes et 1 min 30. L'appli te donne un premier retour tout de suite ; pour une vraie correction, copie le message plus bas dans Claude ou un autre chatbot.</p>
+<div class="chips">${chips}</div>
+<article class="card ocard">
+  <div class="chead"><span>${ox.custom?'Ta question':`Question ${ox.qi%th.qs.length+1} sur ${th.qs.length}`}</span><button class="lnk" data-act="or-next">${ox.custom?'Revenir aux questions':'Autre question'}</button></div>
+  <div class="oq"><p class="oqt">${esc(q)}</p>${playBtn(q)}</div>
+  ${ox.custom?'':`<p class="tip">${esc(th.tip)}</p>`}
+  ${rec}
+  <textarea id="or-a" class="ota" rows="6" placeholder="${esc(ph)}">${esc(ox.text)}</textarea>
+  <p class="mut sm">Ne corrige pas la transcription : un mot mal reconnu signale souvent un son à travailler (th, h, i court ou long).</p>
+  <div class="row"><button class="btn" data-act="or-check">Analyser ma réponse</button><button class="btn ghost" data-act="or-clear">Effacer</button></div>
+  <div id="or-fb">${ox.fb}</div>
+</article>
+<details class="box mt"><summary>Utiliser ma propre question</summary><div class="row"><input id="or-cq" autocomplete="off" placeholder="Ex. : Why do you want to join our risk team?" value="${esc(ox.custom)}"><button class="btn" data-act="or-cq">Utiliser</button></div><p class="mut sm">Pratique pour préparer un vrai entretien : reprends les questions probables de l'offre.</p></details>
+${T.length?`<article class="box mt"><h3>Faire corriger ${T.length>1?`tes ${Math.min(T.length,5)} dernières réponses du jour`:'ta réponse'}</h3><p class="mut">Copie ce message dans Claude (ton projet de tuteur ou la version gratuite), ChatGPT ou DeepSeek. Tu recevras une note par critère, tes erreurs, une version améliorée et un récap à importer dans Données.</p><textarea id="or-prm" rows="6" readonly>${esc(oralPrompt())}</textarea><div class="row"><button class="btn" data-act="copy" data-src="or-prm">Copier le message</button></div></article>`:''}
+<article class="box mt"><h3>Répéter la version corrigée</h3><p class="mut">Colle la version améliorée que le chatbot t'a donnée, puis répète-la phrase par phrase : écoute, puis parle. Vise 90 % à chaque phrase.</p>
+<textarea id="or-fix" rows="4" placeholder="Colle ici la version améliorée">${esc(state.oralFix)}</textarea>
+<div class="row"><button class="btn" data-act="or-fix">Préparer</button>${fixL.length?'<button class="btn ghost" data-act="or-keep">Garder dans Lire</button>':''}</div>
+${fixL.length?`<div class="lines">${fixL.map((s,i)=>`<div class="line"><div class="lbtn">${playBtn(s)}${micBtn('or'+i)}</div><div><p class="lz lat">${esc(s)}</p><div class="spres" id="sp-or${i}"></div></div></div>`).join('')}</div>`:''}
+</article>
+${hist.length?`<article class="box mt"><h3>Mes dernières réponses</h3>${W.length?`<p class="mut">Débit moyen sur tes ${plural(W.length,'dernière réponse','dernières réponses')} : <b>${Math.round(W.reduce((a,b)=>a+b,0)/W.length)} mots par minute</b>. Repère : 110 à 150 en entretien.</p>`:''}<div class="ohist">${hist.map(x=>`<details><summary><span class="badge">${dstr(x.d)}</span> ${esc(x.q)} <span class="mut sm">· ${x.n} mots${x.wpm?` · ${x.wpm} mots/min`:''}</span></summary><p class="oans">${esc(x.a)}</p></details>`).join('')}</div></article>`:''}`;
 }
 
 /* ---------- UI helpers ---------- */
@@ -1113,15 +1350,26 @@ function doneHtml(){
   else{
     m=`<p class="big">${rs.total?`Bien joué : ${plural(rs.done,'réponse')}, dont ${plural(rs.fails,'ratée')}.`:"Tout est à jour."}</p>`;
     if(nx)m+=`<p>Prochaine révision : <b>${nx.label}</b>, ${plural(nx.n,'carte')}.</p>`;
-    if(waiting&&!newLeft())m+=`<p class="mut">Limite de ${S().newPerDay} nouveaux mots atteinte aujourd'hui (réglable dans Données).</p>`;
+    if(waiting&&!newLeft())m+=`<p class="mut">Limite de ${S().newPerDay} ${LG.nw.toLowerCase()} atteinte aujourd'hui (réglable dans Données).</p>`;
   }
   const pic=isZh()?tz('好'):`<p class="wbig">${LG.code==='de'?'Gut gemacht!':'Well done!'}</p>`;
-  return `<article class="card done"><div class="face">${pic}${m}<div class="row center"><a class="btn" href="#quiz" data-tab="quiz">Faire un quiz</a><a class="btn ghost" href="#lire" data-tab="lire">Relire un texte</a></div></div></article>`;
+  return `<article class="card done"><div class="face">${pic}${m}<div class="row center"><a class="btn" href="#quiz" data-tab="quiz">Faire un quiz</a><a class="btn ghost" href="#lire" data-tab="lire">Relire un texte</a></div>${state.words.length?nextStepsHtml():''}</div></article>`;
+}
+function nextStepsHtml(){
+  const waiting=state.words.filter(w=>!state.cards[w.h+'|rec']).length,n=nSessions()+1,lim=S().newPerDay||0,li=[];
+  if(state.texts.length)li.push(`<li><a href="#lire" data-tab="lire">Relis le dernier texte</a> à voix haute${SR?', avec le micro':''}.</li>`);
+  if(LG.code==='en')li.push(`<li><a href="#parler" data-tab="parler">Entraîne-toi à l'oral</a> : réponds à une question d'entretien, puis fais-toi corriger.</li>`);
+  if(waiting>lim)li.push(`<li>Il te reste ${plural(waiting,isZh()||LG.code==='de'?'mot':'expression')} à découvrir en cartes (${lim} par jour) : termine-les avant la session suivante, pour ne pas empiler.</li>`);
+  else{
+    li.push(`<li>Pour ${LG.code==='en'?'de nouvelles expressions':'de nouveaux mots'} : fais la session ${n}. Avec ton tuteur Claude, tape « ${LG.cmd} » ; sans Claude, <button class="lnk inl" data-act="copy-prm">copie le message de la session ${n}</button> et colle-le dans un autre chatbot.</li>`);
+    li.push(`<li>À la fin, colle le récap dans <a href="#donnees" data-tab="donnees">Données, Importer</a>${waiting>1?` (les ${plural(waiting,LG.code==='en'?'expression':'mot')} encore en attente passeront d'abord)`:waiting?` (${LG.code==='en'?"l'expression":'le mot'} encore en attente passera d'abord)`:''}.</li>`);
+  }
+  return `<div class="nexts"><p class="lab">La suite</p><ol>${li.join('')}</ol></div>`;
 }
 function meterBox(label,x){if(!x.n)return '';return `<div><p class="lab">${esc(label)}</p><div class="meter" role="img" aria-label="${x.s} mots vus sur ${x.n}"><i class="a" style="width:${x.a/x.n*100}%"></i><i class="s" style="width:${(x.s-x.a)/x.n*100}%"></i></div><p class="mut sm" style="margin-top:4px">${x.s} / ${x.n} mots vus, dont ${x.a} acquis</p></div>`}
 function panelHtml(){
   const t=today(),acq=state.words.filter(isAcq).length,due=dueKeys().length,L=state.log[t]||{},n=streak(),u=LG.unit;
-  let heat='';for(let d=t-27;d<=t;d++){const x=state.log[d]||{},c=(x.rev||0)+(x.quiz||0);heat+=`<i class="l${c===0?0:c<10?1:c<30?2:3}${d===t?' td':''}" title="${dstr(d)} : ${c}"></i>`}
+  let heat='';for(let d=t-27;d<=t;d++){const x=state.log[d]||{},c=(x.rev||0)+(x.quiz||0)+(x.oral||0)*5;heat+=`<i class="l${c===0?0:c<10?1:c<30?2:3}${d===t?' td':''}" title="${dstr(d)} : ${c}"></i>`}
   const meters=isZh()?meterBox('HSK 3.0, niveau 1',hskStats('1'))+meterBox('HSK 3.0, niveau 2',hskStats('2')):LG.code==='de'?meterBox(`Socle de ${CORE.length} mots fréquents`,coreStats()):'';
   return `<aside class="panel"><div class="stats"><div class="stat"><b>${n}</b><span>${n>1?'jours':'jour'} de suite</span></div><div class="stat"><b>${due}</b><span>${due>1?'cartes dues':'carte due'}</span></div><div class="stat"><b>${state.words.length-acq}</b><span>${LG.enc}</span></div><div class="stat"><b>${acq}</b><span>${LG.acq}</span></div></div>${meters}<div><p class="lab">Activité des 4 dernières semaines</p><div class="heat">${heat}</div></div><p class="mut sm">${LG.nw} aujourd'hui : ${L.new||0} / ${S().newPerDay}</p></aside>`;
 }
@@ -1312,7 +1560,7 @@ function renderData(){
   const zh=isZh();
   $('#exp').value=exportMd();$('#prm').value=buildPrompt();$('#bk').value=backupAll();
   $('#dl-exp').dataset.name=`vocabulaire-${LG.code}.md`;
-  $('#prm-hint').textContent=LG.code==='en'?"Ce message transforme n'importe quel chatbot en coach d'oral. Le mieux : le mode vocal (Claude ou ChatGPT sur téléphone), puis demande le récap écrit à la fin et importe-le ci-dessus.":"Ce message contient tes consignes de tuteur et ton fichier de suivi. Colle-le dans n'importe quel chatbot (DeepSeek, version gratuite de Claude…), fais la session, puis importe le récap ci-dessus.";
+  $('#prm-hint').textContent=LG.code==='en'?"Ce message transforme n'importe quel chatbot en coach d'oral. Le mieux : le mode vocal (Claude ou ChatGPT sur téléphone), puis demande le récap écrit à la fin et importe-le ci-dessus. Pour t'entraîner seul sur une question, utilise l'onglet Parler.":"Ce message contient tes consignes de tuteur et ton fichier de suivi. Colle-le dans n'importe quel chatbot (DeepSeek, version gratuite de Claude…), fais la session, puis importe le récap ci-dessus.";
   $$('.zh-only').forEach(e=>{e.hidden=!zh});
   $('#lang-now').textContent=LG.name.toLowerCase();
   const s=S();$('#s-new').value=s.newPerDay;$('#s-rate').value=s.rate;$('#rateval').textContent=(+s.rate).toFixed(1).replace('.',',');$('#s-py').checked=!!s.pyFront;$('#s-aud').checked=!!s.audioCards;$('#s-ctx').checked=s.ctxCards!==false;$('#s-col').checked=s.toneColors!==false;renderVoice();
@@ -1351,6 +1599,7 @@ function setLang(code){
   if(!LANGS[code])code='de';
   if(state)save();
   if(recActive){try{recActive.abort()}catch(e){}recActive=null}
+  orReset();
   LG=LANGS[code];
   let st=null;try{const raw=localStorage.getItem(LG.key);if(raw)st=JSON.parse(raw)}catch(e){storageOk=false}
   if(st&&Array.isArray(st.words))state=fix(st);
@@ -1358,21 +1607,22 @@ function setLang(code){
   try{localStorage.setItem(LKEY,code)}catch(e){}
   rs=null;qz=null;pending=null;lx={open:null,pm:'auto',fr:false,init:false};mx={q:'',f:'tous',edit:null};
   loadVoices();
-  $('#seal').textContent=LG.seal;$('#langsel').value=LG.code;document.title='Révision '+LG.name.toLowerCase();
+  $('#seal').textContent=LG.seal;$('#langsel').value=LG.code;$('#tab-parler').hidden=LG.code!=='en';document.title='Révision '+LG.name.toLowerCase();
   $('#imp').value='';$('#impres').innerHTML='';
 }
 
 /* ---------- navigation & events ---------- */
-const VIEWS={reviser:renderReview,quiz:renderQuiz,lire:renderRead,mots:renderWords,regles:renderRules,donnees:renderData};
+const VIEWS={reviser:renderReview,quiz:renderQuiz,lire:renderRead,parler:renderOral,mots:renderWords,regles:renderRules,donnees:renderData};
 const hashTab=()=>{const h=(location.hash||'').slice(1);return VIEWS[h]?h:'reviser'};
-function show(tab){if(!VIEWS[tab])tab='reviser';if(tab!==cur)stopAudio();hidePeek();cur=tab;$$('.view').forEach(v=>{v.hidden=v.id!=='v-'+tab});$$('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.tab===tab));VIEWS[tab]();updStreak()}
+function show(tab){if(!VIEWS[tab]||(tab==='parler'&&LG.code!=='en'))tab='reviser';if(tab!==cur){stopAudio();if(cur==='parler')orAbort()}hidePeek();cur=tab;$$('.view').forEach(v=>{v.hidden=v.id!=='v-'+tab});$$('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.tab===tab));VIEWS[tab]();updStreak()}
 function go(tab){show(tab);window.scrollTo(0,0);try{if(location.hash.slice(1)!==tab)location.hash=tab}catch(e){}}
 window.addEventListener('hashchange',()=>{const t=hashTab();if(t!==cur){show(t);window.scrollTo(0,0)}});
 document.addEventListener('click',e=>{
   const pk=$('#peek');if(pk&&!pk.hidden&&!e.target.closest('#peek')&&!e.target.closest('[data-tap]'))hidePeek();
   const say=e.target.closest('[data-say]');if(say){e.preventDefault();speak(say.dataset.say);return}
   const mic=e.target.closest('[data-mic]');if(mic){e.preventDefault();const id=mic.dataset.mic;
-    if(id==='ex'){const k=rs&&rs.q[rs.i];const w=k&&findWord(k.split('|')[0]);if(w)listen(w.ex,$('#sp-ex'))}
+    if(id.startsWith('or')){const s=splitSent(state.oralFix)[+id.slice(2)];if(s)listen(s,$('#sp-'+id))}
+    else if(id==='ex'){const k=rs&&rs.q[rs.i];const w=k&&findWord(k.split('|')[0]);if(w)listen(w.ex,$('#sp-ex'))}
     else{const t=state.texts.find(x=>x.id===lx.open);const l=t&&t.lines[+id];if(l)listen(l.zh,$('#sp-'+id))}
     return}
   const tap=e.target.closest('[data-tap]');if(tap){showPeek(tap.dataset.tap,tap.dataset.py);speak(tap.dataset.tap);return}
@@ -1397,6 +1647,15 @@ document.addEventListener('click',e=>{
   else if(a==='w-edit')editWord(b.dataset.h);
   else if(a==='w-del')confirmBtn(b,'Confirmer',()=>delWord(b.dataset.h));
   else if(a==='w-cancel'){resetForm();$('#wform-d').open=false}
+  else if(a==='or-theme'){ox.theme=b.dataset.t;ox.qi=0;ox.custom='';orReset();renderOral()}
+  else if(a==='or-next'){if(ox.custom)ox.custom='';else ox.qi++;orReset();renderOral()}
+  else if(a==='or-rec'){if(ox.recOn)orStop();else orStart()}
+  else if(a==='or-check')orCheck();
+  else if(a==='or-clear'){orReset();renderOral()}
+  else if(a==='or-cq'){const q=$('#or-cq').value.trim();if(!q){toast('Écris d\'abord ta question');return}ox.custom=q;orReset();renderOral();window.scrollTo(0,0)}
+  else if(a==='or-fix'){state.oralFix=$('#or-fix').value.trim();save();renderOral();if(!splitSent(state.oralFix).length)toast('Colle d\'abord la version améliorée');else{const l=$('#v-parler .lines');if(l&&l.scrollIntoView)l.scrollIntoView({behavior:'smooth',block:'start'})}}
+  else if(a==='or-keep')keepOral();
+  else if(a==='copy-prm')copyText(buildPrompt());
   else if(a==='imp-analyse')analyse();
   else if(a==='imp-apply')applyImport();
   else if(a==='copy'){const ta=$('#'+b.dataset.src);copyText(ta.value,ta)}
@@ -1426,7 +1685,7 @@ document.addEventListener('change',e=>{
   if(t.dataset.set){const k=t.dataset.set;let v=t.type==='checkbox'?t.checked:(t.type==='number'||t.type==='range')?+t.value:t.value;if(k==='newPerDay')v=Math.max(0,Math.min(50,Math.round(v)||0));S()[k]=v;save();if(k==='newPerDay'||k==='audioCards'||k==='ctxCards')rs=null;if(k==='voice')renderVoice();toast('Réglage enregistré');return}
   if(t.id==='impf'||t.id==='bkf'){const f=t.files&&t.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$(t.id==='impf'?'#imp':'#bkin').value=String(r.result||'');if(t.id==='impf')analyse()};r.readAsText(f);t.value=''}
 });
-document.addEventListener('input',e=>{if(e.target.id==='wq'){mx.q=e.target.value;renderWords()}else if(e.target.id==='s-rate')$('#rateval').textContent=(+e.target.value).toFixed(1).replace('.',',')});
+document.addEventListener('input',e=>{if(e.target.id==='or-a'){ox.text=e.target.value;if(!ox.recOn){const n=Date.now();if(!ox.tA)ox.tA=n;ox.tB=n;if(!ox.src)ox.src='kbd'}}else if(e.target.id==='wq'){mx.q=e.target.value;renderWords()}else if(e.target.id==='s-rate')$('#rateval').textContent=(+e.target.value).toFixed(1).replace('.',',')});
 document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='wform')saveWord();else if(e.target.id==='tform')addText()});
 if(hasTTS){try{speechSynthesis.addEventListener('voiceschanged',()=>{loadVoices();if(cur==='donnees'&&state)renderVoice()})}catch(e){}}
 
@@ -1443,7 +1702,7 @@ function start(data){
   try{if(navigator.storage&&navigator.storage.persist&&!inViewer)navigator.storage.persist().catch(()=>{})}catch(e){}
   show(hashTab());
 }
-window.__rev={parseMd,exportMd,sylls,toneVariants,checkAnswer,merge,numToMarks,schedule,rubyHtml,latinHtml,latinIndex,coreStats,coreNext,hskStats,makeEarQ,dueKeys,newKeys,startQuiz,setLang,backupAll,scoreHtml,lcsMask,ctxOk,formsOf,get state(){return state},get qz(){return qz},get lang(){return LG.code}};
+window.__rev={parseMd,exportMd,sylls,toneVariants,checkAnswer,merge,numToMarks,schedule,rubyHtml,latinHtml,latinIndex,coreStats,coreNext,hskStats,makeEarQ,dueKeys,newKeys,startQuiz,setLang,backupAll,scoreHtml,enHits,oralFeedback,oralPrompt,splitSent,errPattern,nextStepsHtml,lcsMask,ctxOk,formsOf,get state(){return state},get qz(){return qz},get lang(){return LG.code}};
 const H=window.claude&&window.claude.hot;
 if(H&&H.ready)H.ready(start);else start((H&&H.data)||{});
 }
