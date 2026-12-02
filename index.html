@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Révision mandarin</title>
+<title>Révision langues</title>
 <meta name="theme-color" content="#cf3519">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Mandarin">
+<meta name="apple-mobile-web-app-title" content="Langues">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -22,7 +22,7 @@
    COLOUR white paper, ink black, vermilion band and grid; tone colours on pinyin
    TYPE Noto Serif SC for the big characters, Noto Sans + Noto Sans SC for the rest
    LAYOUT laptop: card left, progress panel right; phone: card, grades, stats, bottom tab bar */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141110);--ink:light-dark(#1b1714,#f2ede7);--mut:light-dark(#6e655d,#a79e95);--line:light-dark(#e7e0d9,#332c27);--soft:light-dark(#f6f2ee,#1f1a17);--band:light-dark(#cf3519,#8e2512);--red:light-dark(#cf3519,#ff7457);--grid:light-dark(#ef9b8e,#7d3529);--ok:light-dark(#1f8a4c,#5bd08f);--warn:light-dark(#a86400,#f2ad4a);--t1:light-dark(#d62828,#ff7a7a);--t2:light-dark(#c96a00,#ffb04d);--t3:light-dark(#2b8a3e,#72dd8f);--t4:light-dark(#1d5fc4,#7cbcff);--t5:light-dark(#8a8178,#a39a91);--hz:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",sans-serif;--hzs:"Noto Serif SC","Songti SC","STSong","SimSun","Noto Serif CJK SC","Source Han Serif SC",serif;--ui:"Noto Sans","Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141110);--ink:light-dark(#1b1714,#f2ede7);--mut:light-dark(#6e655d,#a79e95);--line:light-dark(#e7e0d9,#332c27);--soft:light-dark(#f6f2ee,#1f1a17);--band:light-dark(#cf3519,#8e2512);--red:light-dark(#cf3519,#ff7457);--grid:light-dark(#ef9b8e,#7d3529);--ok:light-dark(#1f8a4c,#5bd08f);--warn:light-dark(#a86400,#f2ad4a);--t1:light-dark(#d62828,#ff7a7a);--t2:light-dark(#c96a00,#ffb04d);--t3:light-dark(#2b8a3e,#72dd8f);--t4:light-dark(#1d5fc4,#7cbcff);--t5:light-dark(#8a8178,#a39a91);--gm:light-dark(#1d5fc4,#7cbcff);--gf:light-dark(#c2255c,#ff8fb4);--gn:light-dark(#2b8a3e,#72dd8f);--hz:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",sans-serif;--hzs:"Noto Serif SC","Songti SC","STSong","SimSun","Noto Serif CJK SC","Source Han Serif SC",serif;--ui:"Noto Sans","Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -210,18 +210,50 @@ rt{font:500 .44em/1 var(--ui);letter-spacing:0;padding:0 1px}
 .hskn>span{background:var(--soft);border-radius:10px;padding:8px 12px;display:flex;flex-direction:column}
 .hskn b{font:500 22px/1.2 var(--hz)}
 .opt small{color:var(--mut);font-size:13px;margin-left:auto;white-space:nowrap}
+.g-m{color:var(--gm)}.g-f{color:var(--gf)}.g-n{color:var(--gn)}
+.lsel{appearance:none;-webkit-appearance:none;width:auto;background:rgba(255,255,255,.16) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23fff' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 12px center/12px 8px;color:#fff;border:1.5px solid rgba(255,255,255,.65);border-radius:999px;padding:6px 34px 6px 14px;font-weight:700;font-size:16px;min-height:40px;cursor:pointer}
+.lsel:focus{border-color:#fff}
+.lsel option{color:#1b1714;background:#fff}
+.wbig{font-size:clamp(32px,6.5vw,54px);font-weight:700;letter-spacing:-.02em;line-height:1.1;text-wrap:balance;max-width:18ch;overflow-wrap:anywhere}
+.wh.lat{font:700 20px/1.25 var(--ui);overflow-wrap:anywhere}
+.wrow.lat{grid-template-columns:minmax(0,1.1fr) minmax(0,1.5fr) auto}
+.lz.lat{font:500 clamp(19px,2.6vw,23px)/1.6 var(--ui)}
+.lz.sm.lat{font-size:16px}
+.sent.lat{font:600 clamp(22px,4vw,30px)/1.45 var(--ui);max-width:24ch}
+.exz.lat{font:500 19px/1.5 var(--ui)}
+mark.hl{background:color-mix(in srgb,var(--red) 16%,var(--bg));color:inherit;box-shadow:inset 0 -3px 0 var(--red);border-radius:4px;padding:0 3px}
+.pz.lat{font:700 26px/1.2 var(--ui);overflow-wrap:anywhere}
+.hskn b.lat{font:700 18px/1.3 var(--ui)}
+.mic{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:inline-grid;place-items:center;flex:none}
+.mic:hover{border-color:var(--ok);color:var(--ok)}
+.mic svg{width:18px;height:18px;fill:currentColor}
+.lbtn{display:flex;flex-direction:column;gap:6px}
+.microw{display:flex;align-items:center;gap:10px;justify-content:center}
+.spres:empty{display:none}
+.spres{margin-top:6px}
+.sp{font-size:17px;line-height:1.5}
+.okw{color:var(--ok)}.kow{color:var(--t1);text-decoration:underline dotted;text-underline-offset:3px}.midw{color:var(--warn)}
+.listening{color:var(--ok)}
+.opts.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.opts.three .opt{justify-content:center;font-size:22px;font-weight:700}
+.guide{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px}
+.gi{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.gi b{font-size:18px;margin-right:4px}
+.gi small{display:block;color:var(--mut);font-size:14px}
+.errs{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
 .toast{position:fixed;left:50%;bottom:92px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:20;max-width:calc(100vw - 32px);text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @media(max-width:900px){.rv{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:800px){.grid2{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);justify-content:space-around;padding:4px 2px calc(4px + env(safe-area-inset-bottom,0px));z-index:10;gap:0;flex-wrap:nowrap}.tabs a{color:var(--mut);font-size:13px;padding:10px 2px;border-radius:10px;flex:1;justify-content:center;min-height:48px}.tabs a:hover{background:none}.tabs a.on{background:var(--soft);color:var(--red)}.brand{font-size:17px}.seal{width:36px;height:36px;font-size:23px}}
 @media(max-width:560px){.wrow{grid-template-columns:4.2em minmax(0,1fr)}.acts{grid-column:1/-1;justify-content:flex-end;margin-top:-6px}.form{grid-template-columns:minmax(0,1fr)}.opts{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.g{font-size:15px}.card{min-height:420px}}
+@media(max-width:560px){.wrow.lat{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}.lsel{font-size:15px;padding:5px 30px 5px 12px}.brand{gap:8px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <header class="top"><div class="topin">
-  <div class="brand"><span class="seal" aria-hidden="true">学</span><span>Révision mandarin</span></div>
+  <div class="brand"><span class="seal" id="seal" aria-hidden="true">Ä</span><span>Révision</span><select id="langsel" class="lsel" aria-label="Langue"><option value="de">Allemand</option><option value="en">Anglais</option><option value="zh">Mandarin</option></select></div>
   <span class="streak" id="streak"></span>
   <nav class="tabs" id="tabs" aria-label="Sections">
     <a href="#reviser" data-tab="reviser">Réviser</a><a href="#quiz" data-tab="quiz">Quiz</a><a href="#lire" data-tab="lire">Lire</a><a href="#mots" data-tab="mots">Mots</a><a href="#regles" data-tab="regles">Règles</a><a href="#donnees" data-tab="donnees">Données</a>
@@ -233,21 +265,21 @@ rt{font:500 .44em/1 var(--ui);letter-spacing:0;padding:0 1px}
   <section id="v-quiz" class="view" hidden></section>
   <section id="v-lire" class="view" hidden></section>
   <section id="v-mots" class="view" hidden>
-    <h2 class="vt">Mes mots</h2>
+    <h2 class="vt">Mon vocabulaire</h2>
     <div class="wtool">
-      <input id="wq" type="search" placeholder="Chercher : caractère, pinyin ou sens" autocomplete="off">
+      <input id="wq" type="search" placeholder="Chercher un mot ou un sens" autocomplete="off">
       <div class="chips" id="wf"><button class="chip on" data-act="w-filter" data-f="tous">Tous</button><button class="chip" data-act="w-filter" data-f="cours">En cours</button><button class="chip" data-act="w-filter" data-f="acquis">Acquis</button><button class="chip" data-act="w-filter" data-f="coriaces">Coriaces</button></div>
     </div>
     <p class="mut" id="wcount"></p>
     <div id="wlist" class="wlist"></div>
     <details id="wform-d" class="box mt"><summary id="wform-s">Ajouter un mot</summary>
       <form id="wform" class="form">
-        <label>Mot (caractères) *<input id="wf-h" required autocomplete="off"></label>
-        <label>Pinyin avec tons *<input id="wf-py" required autocomplete="off" placeholder="xuésheng ou xue2sheng5"></label>
+        <label id="lb-h"><span>Mot *</span><input id="wf-h" required autocomplete="off" autocapitalize="off"></label>
+        <label id="lb-py"><span>Pinyin avec tons *</span><input id="wf-py" autocomplete="off" autocapitalize="off"></label>
         <label class="full">Sens *<input id="wf-sens" required autocomplete="off"></label>
         <label>Exemple<input id="wf-ex" autocomplete="off"></label>
-        <label>Pinyin de l'exemple<input id="wf-expy" autocomplete="off" placeholder="Wo3 shi4 xue2sheng5."></label>
-        <p class="full mut">Pour les tons, tu peux taper des chiffres après chaque syllabe (1 à 4, 5 = ton neutre) : ni3 hao3 devient nǐ hǎo.</p>
+        <label id="lb-expy">Pinyin de l'exemple<input id="wf-expy" autocomplete="off" placeholder="Wo3 shi4 xue2sheng5."></label>
+        <p class="full mut zh-only">Pour les tons, tu peux taper des chiffres après chaque syllabe (1 à 4, 5 = ton neutre) : ni3 hao3 devient nǐ hǎo.</p>
         <label>Traduction de l'exemple<input id="wf-exfr" autocomplete="off"></label>
         <label>Astuce<input id="wf-astuce" autocomplete="off"></label>
         <label>Session<input id="wf-session" type="number" min="0" inputmode="numeric"></label>
@@ -263,47 +295,48 @@ rt{font:500 .44em/1 var(--ui);letter-spacing:0;padding:0 1px}
     <h2 class="vt">Données et réglages</h2>
     <div class="grid2">
       <article class="box wide how"><h3>Comment ça marche</h3><ol>
-        <li><b>Avec Claude</b> : après chaque session, colle le récap (ou le fichier vocabulaire.md du projet) dans « Importer ».</li>
-        <li><b>Chaque jour</b> : fais tes cartes dans « Réviser », puis un quiz si tu as du temps.</li>
+        <li><b>Une langue à la fois</b> : chaque langue a ses propres mots et sa progression. Change de langue avec le menu en haut (langue actuelle : <span id="lang-now"></span>).</li>
+        <li><b>Après une session</b> (avec Claude ou un autre chatbot) : colle le récap dans « Importer », en étant dans la bonne langue.</li>
+        <li><b>Chaque jour</b> : fais tes cartes dans « Réviser », puis relis et répète le dernier texte dans « Lire ».</li>
         <li><b>Sans Claude</b> : copie le message de « Faire une session ailleurs » dans un autre chatbot, puis importe le récap qu'il te donne.</li>
-        <li><b>Autre appareil</b> : copie la sauvegarde complète ici, restaure-la là-bas.</li>
+        <li><b>Autre appareil</b> : copie la sauvegarde complète (toutes les langues), restaure-la là-bas.</li>
       </ol></article>
-      <article class="box"><h3>Importer un récap ou vocabulaire.md</h3>
+      <article class="box"><h3>Importer un récap ou un fichier de suivi</h3>
         <p class="mut">Les mots déjà présents sont mis à jour, ta progression de révision est conservée.</p>
-        <textarea id="imp" rows="8" placeholder="Colle ici le récap de session ou tout le fichier vocabulaire.md"></textarea>
+        <textarea id="imp" rows="8" placeholder="Colle ici le récap de session ou tout le fichier de suivi"></textarea>
         <div class="row"><button class="btn" data-act="imp-analyse">Analyser</button><label class="btn ghost">Choisir un fichier<input type="file" id="impf" accept=".md,.txt,text/markdown,text/plain" hidden></label></div>
         <div id="impres" class="row"></div>
       </article>
-      <article class="box"><h3>Exporter vocabulaire.md</h3>
-        <p class="mut">Ton suivi à jour, avec les mots passés en « acquis » grâce aux révisions.</p>
+      <article class="box"><h3>Exporter le fichier de suivi</h3>
+        <p class="mut">Ton suivi à jour pour la langue actuelle, avec les mots passés en « acquis » grâce aux révisions.</p>
         <textarea id="exp" rows="8" readonly></textarea>
-        <div class="row"><button class="btn" data-act="copy" data-src="exp">Copier</button><button class="btn ghost" data-act="dl" data-src="exp" data-name="vocabulaire.md">Télécharger</button></div>
+        <div class="row"><button class="btn" data-act="copy" data-src="exp">Copier</button><button class="btn ghost" id="dl-exp" data-act="dl" data-src="exp" data-name="vocabulaire.md">Télécharger</button></div>
       </article>
       <article class="box wide"><h3>Faire une session ailleurs</h3>
-        <p class="mut">Ce message contient tes consignes de tuteur et ton fichier de suivi. Colle-le dans n'importe quel chatbot (DeepSeek, version gratuite de Claude…), fais la session, puis importe le récap ci-dessus.</p>
+        <p class="mut" id="prm-hint"></p>
         <textarea id="prm" rows="7" readonly></textarea>
         <div class="row"><button class="btn" data-act="copy" data-src="prm">Copier le message</button></div>
       </article>
       <article class="box"><h3>Sauvegarde complète</h3>
-        <p class="mut">Mots + progression de révision. À garder dans un fichier ou une note.</p>
+        <p class="mut">Toutes les langues, mots et progression. À garder dans un fichier ou une note.</p>
         <textarea id="bk" rows="4" readonly></textarea>
-        <div class="row"><button class="btn" data-act="copy" data-src="bk">Copier la sauvegarde</button><button class="btn ghost" data-act="dl" data-src="bk" data-name="mandarin-sauvegarde.json">Télécharger</button></div>
+        <div class="row"><button class="btn" data-act="copy" data-src="bk">Copier la sauvegarde</button><button class="btn ghost" data-act="dl" data-src="bk" data-name="revision-sauvegarde.json">Télécharger</button></div>
         <details><summary class="lnk">Restaurer une sauvegarde</summary>
           <div class="row mt"><textarea id="bkin" rows="4" placeholder="Colle ici une sauvegarde"></textarea><button class="btn" data-act="bk-restore">Restaurer</button><label class="btn ghost">Choisir un fichier<input type="file" id="bkf" accept=".json,application/json,text/plain" hidden></label></div>
         </details>
         <p class="mut">Si le téléchargement ne marche pas, utilise « Copier » et colle dans une note.</p>
       </article>
-      <article class="box"><h3>Réglages</h3>
+      <article class="box"><h3>Réglages de la langue actuelle</h3>
         <label class="set">Nouveaux mots par jour<input id="s-new" type="number" min="0" max="50" data-set="newPerDay" inputmode="numeric"></label>
-        <label class="set">Pinyin visible au recto des cartes<input id="s-py" type="checkbox" data-set="pyFront"></label>
+        <label class="set zh-only">Pinyin visible au recto des cartes<input id="s-py" type="checkbox" data-set="pyFront"></label>
         <label class="set">Cartes en contexte (phrase d'exemple)<input id="s-ctx" type="checkbox" data-set="ctxCards"></label>
         <label class="set">Cartes d'écoute (audio → mot)<input id="s-aud" type="checkbox" data-set="audioCards"></label>
-        <label class="set">Couleurs des tons<input id="s-col" type="checkbox" data-set="toneColors"></label>
+        <label class="set zh-only">Couleurs des tons<input id="s-col" type="checkbox" data-set="toneColors"></label>
         <label class="set">Vitesse de la voix : <span id="rateval"></span><input id="s-rate" type="range" min="0.5" max="1.1" step="0.1" data-set="rate"></label>
         <label class="set">Voix<select id="s-voice" data-set="voice"></select></label>
         <p class="mut" id="vstat"></p>
-        <div class="row"><button class="btn" data-act="simple">Mode simple</button><button class="btn danger" data-act="reset">Tout effacer</button></div>
-        <p class="mut sm">Mode simple : 5 nouveaux mots par jour, pinyin visible sur les cartes, sans cartes en contexte ni d'écoute.</p>
+        <div class="row"><button class="btn" data-act="simple">Mode simple</button><button class="btn danger" data-act="reset">Effacer cette langue</button></div>
+        <p class="mut sm">Mode simple : 5 nouveaux mots par jour, sans cartes en contexte ni d'écoute.</p>
       </article>
     </div>
   </section>
@@ -311,7 +344,8 @@ rt{font:500 .44em/1 var(--ui);letter-spacing:0;padding:0 1px}
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <div id="peek" class="peek" hidden role="dialog" aria-label="Mot"></div>
 <script type="application/json" id="hsk">{"1":[["的","de","of"],["了","le","(completed action marker)"],["我","wǒ","I"],["是","shì","to be (followed by substantives o…"],["你","nǐ","you (informal, as opposed to cour…"],["在","zài","to exist"],["不","bù","no"],["有","yǒu","to have"],["他","tā","he"],["这","zhè","(pronoun) this"],["就","jiù","(after a suppositional clause) in…"],["个","gè","(classifier used before a noun th…"],["和","hé","(joining two nouns) and"],["人","rén","person"],["说","shuō","to speak"],["我们","wǒmen","we"],["要","yào","to want"],["好","hǎo","good"],["一","yī","one"],["会","huì","can"],["也","yě","(adverb) also"],["都","dōu","all"],["对","duì","right"],["到","dào","to reach"],["上","shàng","(bound form) up"],["来","lái","to come"],["很","hěn","(adverb of degree)"],["还","hái","still"],["去","qù","to go"],["她","tā","she"],["着","zhe","aspect particle indicating action…"],["想","xiǎng","to think (about)"],["给","gěi","to"],["没有","méiyǒu","haven't"],["能","néng","can"],["那","nà","(specifier) that"],["他们","tāmen","they"],["看","kàn","to see"],["做","zuò","to make"],["什么","shénme","what?"],["吧","bā","bar (loanword) (serving drinks, o…"],["点","diǎn","point"],["过","guò","to cross"],["没","méi","(negative prefix for verbs) have…"],["大","dà","big"],["从","cóng","from"],["下","xià","down"],["中","zhōng","within"],["里","lǐ","lining"],["真","zhēn","really"],["现在","xiànzài","now"],["年","nián","grain"],["用","yòng","to use"],["多","duō","many"],["两","liǎng","two"],["等","děng","class"],["吗","má","(coll.) what?"],["天","tiān","day"],["出","chū","to go out"],["太","tài","highest"],["最","zuì","most"],["再","zài","again"],["呢","ne","particle indicating that a previo…"],["次","cì","next in sequence"],["小","xiǎo","small"],["知道","zhīdào","to know"],["时候","shíhou","time"],["走","zǒu","to walk"],["工作","gōngzuò","to work"],["事","shì","matter"],["后","hòu","back"],["家","jiā","home"],["你们","nǐmen","you (plural)"],["前","qián","front"],["时间","shíjiān","time"],["怎么","zěnme","how?"],["爱","ài","to love"],["地","dì","earth"],["这些","zhèxiē","these"],["跟","gēn","heel"],["喜欢","xǐhuan","to like"],["吃","chī","to eat"],["谁","shéi","who"],["新","xīn","new"],["找","zhǎo","to try to find"],["打","dǎ","to beat"],["还有","háiyǒu","furthermore"],["快","kuài","rapid"],["比","bǐ","to compare"],["今天","jīntiān","today"],["话","huà","dialect"],["还是","háishi","still (as before)"],["觉得","juéde","to think that ..."],["月","yuè","moon"],["看到","kàndào","to see"],["起来","qilai","(after a verb) indicating the beg…"],["一起","yīqǐ","in the same place"],["起","qǐ","to rise"],["几","jǐ","how much"],["见","jiàn","to see"],["车","chē","car"],["一些","yīxiē","some"],["找到","zhǎodào","to find"],["手","shǒu","hand"],["听","tīng","to listen to"],["非常","fēicháng","very"],["开","kāi","to open (transitive or intransiti…"],["叫","jiào","to shout"],["孩子","háizi","child"],["这里","zhèlǐ","here"],["别","bié","to leave"],["请","qǐng","to ask"],["钱","qián","coin"],["本","běn","root"],["回","huí","to circle"],["东西","dōngxi","thing"],["三","sān","three"],["一样","yīyàng","same"],["买","mǎi","to buy"],["重要","zhòngyào","important"],["问","wèn","to ask"],["告诉","gàosù","to press charges"],["出来","chūlái","to come out"],["地方","dìfang","area"],["最后","zuìhòu","final"],["老","lǎo","prefix used before the surname of…"],["岁","suì","classifier for years (of age)"],["行","xíng","to walk"],["号","hào","ordinal number"],["放","fàng","to put"],["朋友","péngyou","friend"],["住","zhù","to live"],["拿","ná","to hold"],["高","gāo","high"],["正","zhèng","straight"],["先","xiān","early"],["得到","dédào","to get"],["那些","nàxiē","those"],["准备","zhǔnbèi","preparation"],["水","shuǐ","water"],["进","jìn","to go forward"],["写","xiě","to write"],["国家","guójiā","country"],["您","nín","you (courteous, as opposed to inf…"],["电话","diànhuà","telephone"],["女","nǚ","female"],["送","sòng","to send"],["分","fēn","to divide"],["笑","xiào","to laugh"],["女人","nǚrén","woman"],["小时","xiǎoshí","hour"],["有些","yǒuxiē","some"],["帮","bāng","to help"],["日","rì","sun"],["别人","biéren","other people"],["站","zhàn","station"],["路","lù","road"],["男人","nánrén","a man"],["正在","zhèngzài","just at (that time)"],["门","mén","gate"],["喝","hē","to drink"],["穿","chuān","to wear"],["学校","xuéxiào","school"],["花","huā","flower"],["坐","zuò","to sit"],["早","zǎo","early"],["们","men","plural marker for pronouns, and n…"],["身上","shēnshang","on the body"],["干","gàn","tree trunk"],["认识","rènshi","to know"],["睡","shuì","to sleep"],["明天","míngtiān","tomorrow"],["回来","huílai","to return"],["四","sì","four"],["块","kuài","lump"],["外","wài","outside"],["晚上","wǎnshang","evening"],["妈","mā","ma"],["球","qiú","ball"],["谢谢","xièxie","to thank"],["学","xué","to learn"],["多少","duōshǎo","number"],["第二","dìèr","second"],["妈妈","māma","mama"],["错","cuò","mistake"],["少","shǎo","few"],["别的","biéde","else"],["难","nán","difficult (to...)"],["电影","diànyǐng","movie"],["间","jiān","between"],["哪","nǎ","how"],["跑","pǎo","to run"],["回家","huíjiā","to return home"],["昨天","zuótiān","yesterday"],["晚","wǎn","evening"],["书","shū","book"],["五","wǔ","five"],["先生","xiānsheng","teacher"],["男","nán","male"],["动","dòng","(of sth) to move"],["医院","yīyuàn","hospital"],["重","zhòng","heavy"],["真的","zhēnde","really, truly, indeed"],["子","zǐ","son"],["远","yuǎn","far"],["口","kǒu","mouth"],["学生","xuésheng","student"],["二","èr","two"],["儿子","érzi","son"],["明白","míngbai","clear"],["杯","bēi","cup"],["记得","jìde","to remember"],["歌","gē","song"],["半","bàn","half"],["中国","Zhōngguó","China"],["身体","shēntǐ","the body"],["元","yuán","currency unit (esp. Chinese yuan)"],["哪里","nǎlǐ","where?"],["包","bāo","to cover"],["楼","lóu","house with more than 1 story"],["那里","nàli","there"],["电视","diànshì","television"],["飞","fēi","to fly"],["介绍","jièshào","to introduce (sb to sb)"],["下午","xiàwǔ","afternoon"],["出去","chūqù","to go out"],["学习","xuéxí","to learn"],["老师","lǎoshī","teacher"],["六","liù","six"],["唱","chàng","to sing"],["大学","dàxué","university"],["病","bìng","illness"],["医生","yīshēng","doctor"],["名字","míngzi","name (of a person or thing)"],["她们","tāmen","they"],["马上","mǎshàng","at once"],["今年","jīnnián","this year"],["手机","shǒujī","cell phone"],["忙","máng","busy"],["十","shí","ten"],["看见","kànjiàn","to see"],["听到","tīngdào","to hear"],["女儿","nǚér","daughter"],["说话","shuōhuà","to speak"],["汽车","qìchē","car"],["爸爸","bàba","(coll.) father"],["字","zì","letter"],["高兴","gāoxìng","happy"],["白","bái","white"],["去年","qùnián","last year"],["热","rè","to warm up"],["试","shì","to test"],["来到","láidào","to arrive"],["睡觉","shuìjiào","to go to bed"],["电脑","diànnǎo","computer"],["票","piào","ticket"],["西","xī","west"],["床","chuáng","bed"],["第","dì","(prefix indicating ordinal number…"],["回到","huídào","to return to"],["差","chà","different"],["家里","jiālǐ","home"],["教","jiāo","to teach"],["不用","bùyòng","need not"],["读","dú","to read out"],["忘","wàng","to forget"],["认真","rènzhēn","conscientious"],["电","diàn","lightning"],["房子","fángzi","house"],["冷","lěng","cold"],["山","shān","mountain"],["常","cháng","always"],["飞机","fēijī","airplane"],["早上","zǎoshang","early morning"],["回答","huídá","to reply"],["记","jì","to record"],["关","guān","mountain pass"],["哥","gē","elder brother"],["爸","bà","father"],["风","fēng","wind"],["回去","huíqu","to return"],["累","lèi","tired"],["打开","dǎkāi","to open"],["病人","bìngrén","sick person"],["肉","ròu","meat"],["打电话","dǎdiànhuà","to make a telephone call"],["休息","xiūxi","rest"],["班","bān","team"],["坏","huài","bad"],["一边","yībiān","one side"],["洗","xǐ","to wash"],["有的","yǒude","(there are) some (who are...)"],["毛","máo","hair"],["忘记","wàngjì","to forget"],["房间","fángjiān","room"],["八","bā","eight"],["左","zuǒ","left"],["吃饭","chīfàn","to have a meal"],["动作","dòngzuò","movement"],["七","qī","seven"],["菜","cài","dish (type of food)"],["衣服","yīfu","clothes"],["饿","è","to be hungry"],["树","shù","tree"],["右","yòu","(bound form) right"],["上班","shàngbān","to go to work"],["生日","shēngrì","birthday"],["东","dōng","east"],["姐姐","jiějie","older sister"],["课","kè","subject"],["国","guó","country"],["饭","fàn","cooked rice"],["一半","yībàn","half"],["家人","jiārén","family member"],["有时","yǒushí","sometimes"],["小姐","xiǎojie","young lady"],["对不起","duìbuqǐ","I'm sorry"],["进去","jìnqù","to go in"],["哥哥","gēge","older brother"],["没什么","méishénme","nothing"],["路上","lùshang","on the road"],["天气","tiānqì","weather"],["最好","zuìhǎo","best"],["南","nán","south"],["考试","kǎoshì","to take an exam"],["有时候","yǒushíhou","sometimes"],["慢","màn","slow"],["旁边","pángbiān","side"],["同学","tóngxué","to study at the same school"],["北","běi","north"],["帮忙","bāngmáng","to help"],["进来","jìnlái","to come in"],["见面","jiànmiàn","to meet"],["好看","hǎokàn","good-looking"],["中间","zhōngjiān","the middle"],["女生","nǚshēng","schoolgirl"],["茶","chá","tea"],["地点","dìdiǎn","place"],["雨","yù","(literary) to rain"],["星期","xīngqī","week"],["车上","chēshàng","Car"],["考","kǎo","to check"],["九","jiǔ","nine"],["妹妹","mèimei","younger sister"],["生气","shēngqì","to get angry"],["地上","dìshang","on the ground"],["上午","shàngwǔ","morning"],["一会儿","yīhuìr","a moment"],["贵","guì","expensive"],["记住","jìzhu","to remember"],["下次","xiàcì","next time"],["知识","zhīshi","knowledge"],["机场","jīchǎng","airport"],["学院","xuéyuàn","college"],["老人","lǎorén","old man or woman"],["页","yè","page"],["工人","gōngrén","worker"],["那边","nàbian","over there"],["弟弟","dìdi","younger brother"],["干净","gānjìng","clean"],["在家","zàijiā","to be at home"],["百","bǎi","hundred"],["网上","wǎngshàng","online"],["好吃","hǎochī","tasty"],["明年","míngnián","next year"],["再见","zàijiàn","goodbye"],["妹","mèi","younger sister"],["这儿","zhèr","here"],["哪儿","nǎr","where?"],["不对","bùduì","incorrect"],["中午","zhōngwǔ","noon"],["起床","qǐchuáng","to get out of bed"],["是不是","shìbùshì","is or isn't"],["开车","kāichē","to drive a car"],["干什么","gànshénme","what are you doing?"],["奶","nǎi","breast"],["门口","ménkǒu","doorway"],["常常","chángcháng","frequently"],["这边","zhèbiān","this side"],["男生","nánshēng","schoolboy"],["火车","huǒchē","train"],["奶奶","nǎinai","(informal) grandma (paternal gran…"],["上次","shàngcì","last time"],["唱歌","chànggē","to sing a song"],["右边","yòubian","right side"],["上学","shàngxué","to go to school"],["牛奶","niúnǎi","cow's milk"],["女朋友","nǚpéngyou","girlfriend"],["上课","shàngkè","to go to class"],["爷爷","yéye","(coll.) father's father"],["听见","tīngjiàn","to hear"],["新年","xīnnián","New Year"],["男朋友","nánpéngyou","boyfriend"],["下班","xiàbān","to finish work"],["水果","shuǐguǒ","fruit"],["读书","dúshū","to read a book"],["那儿","nàr","there"],["商店","shāngdiàn","store"],["鸡蛋","jīdàn","(chicken) egg"],["没关系","méiguānxi","it doesn't matter"],["地图","dìtú","map"],["姐","jiě","older sister"],["坐下","zuòxia","to sit down"],["零","líng","zero"],["桌子","zhuōzi","table"],["白天","báitiān","daytime"],["请问","qǐngwèn","Excuse me, may I ask...?"],["哪些","nǎxiē","which ones?"],["晚饭","wǎnfàn","evening meal"],["小学","xiǎoxué","elementary school"],["图书馆","túshūguǎn","library"],["开玩笑","kāiwánxiào","to play a joke"],["国外","guówài","abroad"],["日期","rìqī","date"],["饭店","fàndiàn","restaurant"],["中学","zhōngxué","middle school"],["上网","shàngwǎng","to go online"],["商场","shāngchǎng","shopping mall"],["楼下","lóuxià","downstairs"],["面包","miànbāo","bread"],["外国","wàiguó","foreign (country)"],["生病","shēngbìng","to fall ill"],["好听","hǎotīng","pleasant to hear"],["开会","kāihuì","to hold a meeting"],["钱包","qiánbāo","purse"],["大学生","dàxuéshēng","university student"],["车站","chēzhàn","rail station"],["走路","zǒulù","to walk"],["小朋友","xiǎopéngyǒu","child"],["左边","zuǒbian","left"],["北京","Běijīng","Beijing, capital of the People's…"],["有用","yǒuyòng","useful"],["爱好","àihào","to like"],["不大","bùdà","not very"],["午饭","wǔfàn","lunch"],["上车","shàngchē","to get on or into (a bus, train,…"],["马路","mǎlù","street"],["门票","ménpiào","ticket (for theater, cinema etc)"],["机票","jīpiào","air ticket"],["楼上","lóushàng","upstairs"],["打球","dǎqiú","to play ball"],["下雨","xiàyǔ","to rain"],["下车","xiàchē","to get off or out of (a bus, trai…"],["杯子","bēizi","cup"],["放假","fàngjià","to have a holiday or vacation"],["路口","lùkǒu","crossing"],["有名","yǒumíng","famous"],["中文","Zhōngwén","Chinese language"],["弟","dì","younger brother"],["电视机","diànshìjī","television set"],["早饭","zǎofàn","breakfast"],["一点儿","yīdiǎnr","erhua variant of 一点"],["书店","shūdiàn","bookstore"],["放学","fàngxué","to dismiss students at the end of…"],["关上","guānshàng","to close (a door)"],["玩儿","wánr","to play"],["半天","bàntiān","half of the day"],["星期天","Xīngqītiān","Sunday"],["车票","chēpiào","ticket (for a bus or train)"],["看病","kànbìng","to visit a doctor"],["电影院","diànyǐngyuàn","cinema"],["前天","qiántiān","the day before yesterday"],["后天","hòutiān","the day after tomorrow"],["渴","kě","thirsty"],["洗手间","xǐshǒujiān","toilet"],["下课","xiàkè","to finish class"],["请假","qǐngjià","to request leave of absence"],["米饭","mǐfàn","(cooked) rice"],["里边","lǐbian","inside"],["外语","wàiyǔ","foreign language"],["没事儿","méishìr","to have spare time"],["一块儿","yīkuàir","erhua variant of 一块"],["书包","shūbāo","schoolbag"],["小学生","xiǎoxuéshēng","primary school student"],["外边","wàibian","outside"],["中学生","zhōngxuéshēng","middle-school student"],["本子","běnzi","book"],["星期日","Xīngqīrì","Sunday"],["课本","kèběn","textbook"],["汉语","Hànyǔ","Chinese language"],["后边","hòubian","the back"],["西边","xībiān","west"],["上边","shàngbian","the top"],["打车","dǎchē","to take a taxi (in town)"],["东边","dōngbian","east"],["包子","bāozi","bao (steamed stuffed bun)"],["不客气","bùkèqi","you're welcome"],["南边","nánbian","south"],["北边","běibiān","north"],["女孩儿","nǚháir","erhua variant of 女孩"],["下边","xiàbian","under"],["汉字","hànzì","Chinese character"],["请进","qǐngjìn","\"please come in\""],["好玩儿","hǎowánr","erhua variant of 好玩"],["前边","qiánbian","front"],["小孩儿","xiǎoháir","erhua variant of 小孩"],["教学楼","jiàoxuélóu","teaching block"],["网友","wǎngyǒu","online friend"],["课文","kèwén","text"],["请坐","qǐngzuò","please, have a seat"],["半年","bànnián","half a year"],["听写","tīngxiě","(of a pupil) to write down (in a…"],["面条儿","miàntiáor","erhua variant of 面条"],["男孩儿","nánháir","erhua variant of 男孩"],["一下儿","yīxiàr","erhua variant of 一下"],["有一些","yǒuyīxiē","somewhat"]],"2":[["啊","à","interjection or grunt of agreement"],["让","ràng","to yield"],["但","dàn","but"],["自己","zìjǐ","oneself"],["得","de","structural particle: used after a…"],["可以","kěyǐ","can"],["为","wèi","because of"],["已经","yǐjīng","already"],["这样","zhèyàng","this kind of"],["如果","rúguǒ","if"],["因为","yīnwèi","because"],["又","yòu","(once) again"],["只","zhǐ","only"],["问题","wèntí","question"],["它","tā","it"],["但是","dànshì","but"],["该","gāi","should"],["更","gèng","more"],["可能","kěnéng","might (happen)"],["才","cái","ability"],["像","xiàng","to resemble"],["当","dāng","(onom.) dong"],["所以","suǒyǐ","therefore"],["那么","nàme","like that"],["向","xiàng","towards"],["这么","zhème","so much"],["认为","rènwéi","to believe"],["应该","yīnggāi","ought to"],["带","dài","band"],["位","wèi","position"],["大家","dàjiā","everyone"],["发现","fāxiàn","to notice"],["一定","yīdìng","surely"],["生活","shēnghuó","to live"],["一直","yīzhí","straight (in a straight line)"],["不过","bùguò","only"],["公司","gōngsī","company"],["不要","bùyào","don't!"],["成","chéng","to succeed"],["名","míng","name"],["所有","suǒyǒu","all"],["而且","érqiě","(not only ...) but also"],["必须","bìxū","to have to"],["长","cháng","length"],["成为","chéngwéi","to become"],["其他","qítā","other"],["事情","shìqing","affair"],["感觉","gǎnjué","feeling"],["然后","ránhòu","then"],["条","tiáo","strip"],["场","chǎng","large place used for a specific p…"],["件","jiàn","item"],["进行","jìnxíng","to advance"],["为什么","wèishénme","why?"],["或","huò","maybe"],["出现","chūxiàn","to appear"],["头","tóu","head"],["见到","jiàndào","to see"],["通过","tōngguò","to pass through"],["周","zhōu","to make a circuit"],["过去","guòqù","(in the) past"],["参加","cānjiā","to participate"],["安全","ānquán","safe"],["结果","jiéguǒ","outcome"],["或者","huòzhě","or"],["不错","bùcuò","correct"],["机会","jīhuì","opportunity"],["完全","wánquán","complete"],["完","wán","to finish"],["发","fā","to send out"],["计划","jìhuà","plan"],["可是","kěshì","but"],["全","quán","all"],["以后","yǐhòu","after"],["要求","yāoqiú","to request"],["信","xìn","letter"],["队","duì","squadron"],["接","jiē","to receive"],["相信","xiāngxìn","to be convinced (that sth is true)"],["刚","gāng","hard"],["虽然","suīrán","although"],["原因","yuányīn","cause"],["只要","zhǐyào","if only"],["不同","bùtóng","different"],["进入","jìnrù","to enter"],["有人","yǒurén","someone"],["分钟","fēnzhōng","minute"],["接受","jiēshòu","to accept"],["其中","qízhōng","among"],["人们","rénmen","people"],["道","dào","road"],["能够","nénggòu","to be capable of"],["拉","lā","to pull"],["完成","wánchéng","to complete"],["求","qiú","to seek"],["帮助","bāngzhù","assistance"],["变","biàn","to change"],["加","jiā","to add"],["当时","dāngshí","then"],["努力","nǔlì","to make an effort"],["部分","bùfen","part"],["以前","yǐqián","before"],["办法","bànfǎ","means"],["特别","tèbié","unusual"],["真正","zhēnzhèng","genuine"],["掉","diào","to fall"],["改变","gǎibiàn","to change"],["讲","jiǎng","to speak"],["离开","líkāi","to depart"],["万","wàn","ten thousand"],["生","shēng","to be born"],["片","piàn","thin piece"],["同时","tóngshí","at the same time"],["以为","yǐwéi","to think (i.e. to take it to be t…"],["越","yuè","to exceed"],["方法","fāngfǎ","method"],["组","zǔ","to form"],["直接","zhíjiē","direct (opposite: indirect 间接)"],["卖","mài","to sell"],["选","xuǎn","to choose"],["句","jù","sentence"],["影响","yǐngxiǎng","influence"],["永远","yǒngyuǎn","forever"],["方面","fāngmiàn","respect"],["也许","yěxǔ","perhaps"],["面","miàn","face"],["活动","huódòng","to exercise"],["份","fèn","classifier for gifts, newspaper,…"],["信息","xìnxī","information"],["最近","zuìjìn","recently"],["换","huàn","to exchange"],["狗","gǒu","dog"],["靠","kào","to lean against or on"],["脸","liǎn","face"],["快乐","kuàilè","happy"],["使用","shǐyòng","to use"],["来自","láizì","to come from (a place)"],["段","duàn","paragraph"],["检查","jiǎnchá","inspection"],["中心","zhōngxīn","center"],["米","mǐ","rice"],["行动","xíngdòng","operation"],["开心","kāixīn","to feel happy"],["懂","dǒng","to understand"],["卡","qiǎ","to block"],["带来","dàilái","to bring"],["办","bàn","to do"],["过来","guòlái","to come over"],["算","suàn","to regard as"],["辆","liàng","classifier for vehicles"],["药","yào","medicine"],["留","liú","to leave (a message etc)"],["家庭","jiātíng","family"],["交","jiāo","to hand over"],["套","tào","to cover"],["全部","quánbù","whole"],["刚刚","gānggang","just recently"],["正常","zhèngcháng","regular"],["黑","hēi","black"],["店","diàn","inn"],["服务","fúwù","to serve"],["想到","xiǎngdào","to think of"],["行为","xíngwéi","action"],["挺","tǐng","straight"],["好像","hǎoxiàng","as if"],["克","kè","to be able to"],["愿意","yuànyì","to wish"],["装","zhuāng","adornment"],["音乐","yīnyuè","music"],["感谢","gǎnxiè","(express) thanks"],["座","zuò","seat"],["那样","nàyàng","that kind"],["往","wǎng","to go (in a direction)"],["眼","yǎn","eye"],["感到","gǎndào","to feel"],["清楚","qīngchu","clear"],["照片","zhàopiàn","photograph"],["停","tíng","to stop"],["银行","yínháng","bank"],["故事","gùshì","old practice"],["气","qì","gas"],["倒","dǎo","to fall"],["酒","jiǔ","wine (esp. rice wine)"],["原来","yuánlái","original"],["它们","tāmen","they (for inanimate objects)"],["红","hóng","red"],["欢迎","huānyíng","to welcome"],["一般","yībān","same"],["可爱","kěài","adorable"],["边","biān","side"],["新闻","xīnwén","news"],["眼睛","yǎnjing","eye"],["做到","zuòdào","to accomplish"],["近","jìn","near"],["怎样","zěnyàng","how"],["收","shōu","to receive"],["声音","shēngyīn","voice"],["数","shù","number"],["变成","biànchéng","to change into"],["受到","shòudào","to receive (praise, an education,…"],["经过","jīngguò","to pass"],["只能","zhǐnéng","can only"],["哭","kū","to cry"],["怕","pà","to be afraid"],["离","lí","to leave"],["漂亮","piàoliang","pretty"],["重新","chóngxīn","again"],["提","tí","to carry (hanging down from the h…"],["度","dù","to pass"],["经常","jīngcháng","frequently"],["面前","miànqián","in front of"],["低","dī","low"],["节目","jiémù","program"],["健康","jiànkāng","health"],["弄","nòng","to do"],["作用","zuòyòng","to act on"],["满","mǎn","to fill"],["说明","shuōmíng","to explain"],["许多","xǔduō","many"],["同样","tóngyàng","same"],["身边","shēnbiān","at one's side"],["越来越","yuèláiyuè","more and more"],["短","duǎn","short"],["意思","yìsi","idea"],["意见","yìjiàn","idea"],["查","chá","to research"],["脚","jiǎo","foot"],["主要","zhǔyào","main"],["市","shì","market"],["不少","bùshǎo","many"],["讨论","tǎolùn","to discuss"],["超过","chāoguò","to surpass"],["比如","bǐrú","for example"],["假","jiǎ","fake"],["后来","hòulái","afterwards"],["嘴","zuǐ","mouth"],["自由","zìyóu","freedom"],["改","gǎi","to change"],["就要","jiùyào","will"],["加油","jiāyóu","to add oil"],["省","shěng","to save"],["海","hǎi","ocean"],["夜","yè","night"],["十分","shífēn","very"],["称","chēng","to weigh"],["年轻","niánqīng","young"],["条件","tiáojiàn","condition"],["晚安","wǎnān","Good night!"],["画","huà","to draw"],["广告","guǎnggào","to advertise"],["提出","tíchū","to raise (an issue)"],["运动","yùndòng","to move"],["样子","yàngzi","appearance"],["实现","shíxiàn","to achieve"],["刚才","gāngcái","just now"],["猫","māo","cat"],["通","tōng","to go through"],["办公室","bàngōngshì","office"],["正确","zhèngquè","correct"],["爱情","àiqíng","romance"],["收到","shōudào","to receive"],["够","gòu","enough (sufficient)"],["正是","zhèngshì","is precisely"],["方向","fāngxiàng","direction"],["排","pái","a row"],["鱼","yú","fish"],["关心","guānxīn","to be concerned about"],["节","jié","joint"],["留下","liúxià","to leave behind"],["教育","jiàoyù","to educate"],["日子","rìzi","day"],["取","qǔ","to take"],["层","céng","to pile on top of one another"],["心里","xīnli","chest"],["腿","tuǐ","hip bone"],["全国","quánguó","whole nation"],["街","jiē","street"],["笔","bǐ","pen"],["通知","tōngzhī","to notify"],["鞋","xié","shoe"],["习惯","xíguàn","habit"],["目的","mùdì","purpose"],["国际","guójì","international"],["周末","zhōumò","weekend"],["推","tuī","to push"],["听说","tīngshuō","to hear (sth said)"],["油","yóu","oil"],["科学","kēxué","science"],["喂","wèi","hey"],["心情","xīnqíng","mood"],["接着","jiēzhe","to catch and hold on"],["流","liú","to flow"],["实在","shízài","really"],["表","biǎo","exterior surface"],["船","chuán","boat"],["养","yǎng","to raise (animals)"],["鸡","jī","fowl"],["遍","biàn","everywhere"],["怎么样","zěnmeyàng","how?"],["瓶","píng","bottle"],["普通","pǔtōng","common"],["打算","dǎsuàn","to plan"],["重点","zhòngdiǎn","important point"],["咱们","zánmen","we or us (including both the spea…"],["小心","xiǎoxīn","to be careful"],["不够","bùgòu","not enough"],["怎么办","zěnmebàn","what's to be done"],["举行","jǔxíng","to hold (a meeting, ceremony etc)"],["想法","xiǎngfǎ","way of thinking"],["动物","dòngwù","animal"],["不行","bùxíng","won't do"],["明星","míngxīng","star"],["级","jí","level"],["顺利","shùnlì","smoothly"],["水平","shuǐpíng","level (of achievement etc)"],["网","wǎng","net"],["借","jiè","to lend"],["长大","zhǎngdà","to grow up"],["交给","jiāogěi","to give"],["头发","tóufa","hair (on the head)"],["封","fēng","to confer"],["蛋","dàn","egg"],["科","kē","branch of study"],["占","zhàn","to take possession of"],["词","cí","word"],["鸟","niǎo","bird"],["取得","qǔdé","to acquire"],["想起","xiǎngqǐ","to recall"],["蓝","lán","blue"],["纸","zhǐ","paper"],["背","bèi","the back of a body or object"],["一生","yīshēng","all one's life"],["照顾","zhàogu","to take care of"],["急","jí","urgent"],["疼","téng","(it) hurts"],["态度","tàidu","manner"],["小组","xiǎozǔ","group"],["数字","shùzì","numeral"],["礼物","lǐwù","gift"],["酒店","jiǔdiàn","wine shop"],["交通","jiāotōng","to be connected"],["亮","liàng","bright"],["篇","piān","sheet"],["出口","chūkǒu","an exit"],["味道","wèidao","flavor"],["平","píng","flat"],["出发","chūfā","to set off"],["接到","jiēdào","to receive (letter etc)"],["提高","tígāo","to raise"],["千","qiān","thousand"],["墙","qiáng","wall"],["满意","mǎnyì","satisfied"],["食物","shíwù","food"],["司机","sījī","chauffeur"],["大量","dàliàng","great amount"],["黄","huáng","yellow"],["轻","qīng","light"],["信号","xìnhào","signal"],["好多","hǎoduō","many"],["经理","jīnglǐ","manager"],["大部分","dàbùfen","in large part"],["吹","chuī","to blow"],["颜色","yánsè","color"],["成绩","chéngjì","achievement"],["角度","jiǎodù","angle"],["多么","duōme","how (wonderful etc)"],["什么样","shénmeyàng","what kind?"],["语言","yǔyán","language"],["网站","wǎngzhàn","website"],["地球","dìqiú","the earth"],["雪","xuě","snow"],["那时","nàshí","then"],["实际","shíjì","reality"],["心中","xīnzhōng","central point"],["灯","dēng","lamp"],["太阳","tàiyang","sun"],["可怕","kěpà","awful"],["方便","fāngbiàn","convenient"],["爬","pá","to crawl"],["差不多","chàbuduō","almost"],["高中","gāozhōng","senior high school"],["英语","Yīngyǔ","English (language)"],["空气","kōngqì","air"],["以下","yǐxià","that level or lower"],["喊","hǎn","to yell"],["讲话","jiǎnghuà","a speech"],["大多数","dàduōshù","(great) majority"],["随便","suíbiàn","as one wishes"],["随时","suíshí","at any time"],["合适","héshì","suitable"],["相同","xiāngtóng","identical"],["出生","chūshēng","to be born"],["以上","yǐshàng","that level or higher"],["名单","míngdān","list of names"],["答应","dāying","to answer"],["公园","gōngyuán","park (for public recreation)"],["红色","hóngsè","red (color)"],["热情","rèqíng","cordial"],["到处","dàochù","everywhere"],["放下","fàngxià","to lay down"],["观点","guāndiǎn","point of view"],["公平","gōngpíng","fair"],["高级","gāojí","high level"],["早就","zǎojiù","already at an earlier time"],["的话","dehuà","if (coming after a conditional cl…"],["骑","qí","to sit astride"],["报纸","bàozhǐ","newspaper"],["响","xiǎng","echo"],["收入","shōurù","to take in"],["河","hé","river"],["练","liàn","to practice"],["举","jǔ","to lift"],["多久","duōjiǔ","(of time) how long?"],["租","zū","to hire"],["同事","tóngshì","colleague"],["球队","qiúduì","sports team (basketball, soccer,…"],["舒服","shūfu","comfortable"],["上周","shàngzhōu","last week"],["单位","dānwèi","unit (of measure)"],["体育","tǐyù","sports"],["黑色","hēisè","black"],["道路","dàolù","road"],["大人","dàren","adult"],["角","jiǎo","angle"],["绿色","lǜsè","green"],["旅行","lǚxíng","to travel"],["公路","gōnglù","highway"],["主人","zhǔrén","master"],["信心","xìnxīn","confidence"],["故意","gùyì","deliberately"],["闻","wén","to hear"],["看法","kànfǎ","way of looking at a thing"],["放心","fàngxīn","to feel relieved"],["草","cǎo","grass"],["湖","hú","lake"],["正好","zhènghǎo","just (in time)"],["院","yuàn","courtyard"],["安静","ānjìng","quiet"],["道理","dàoli","reason"],["公里","gōnglǐ","kilometer"],["好处","hǎochu","benefit"],["旅游","lǚyóu","trip"],["作业","zuòyè","school assignment"],["家长","jiāzhǎng","head of a household"],["绿","lǜ","green"],["重复","chóngfù","to repeat"],["小说","xiǎoshuō","novel"],["教师","jiàoshī","teacher"],["白色","báisè","white"],["理想","lǐxiǎng","an ideal"],["感动","gǎndòng","to move (sb)"],["出租车","chūzūchē","taxi"],["好事","hǎoshì","good action, deed, thing or work…"],["提到","tídào","to mention"],["不如","bùrú","not equal to"],["题","tí","topic"],["顾客","gùkè","customer"],["难过","nánguò","to feel sad"],["组成","zǔchéng","to form"],["流行","liúxíng","(of a contagious disease etc) to…"],["送给","sònggěi","to send"],["不久","bùjiǔ","not long (after)"],["客人","kèrén","visitor"],["人口","rénkǒu","population"],["平时","píngshí","ordinarily"],["比如说","bǐrúshuō","for example"],["不好意思","bùhǎoyìsi","to feel embarrassed"],["便宜","piányi","cheap"],["碰","pèng","to touch"],["请求","qǐngqiú","to request"],["准确","zhǔnquè","accurate"],["碗","wǎn","bowl"],["碰到","pèngdào","to come across"],["蓝色","lánsè","blue (color)"],["懂得","dǒngde","to understand"],["广场","guǎngchǎng","public square"],["好久","hǎojiǔ","quite a while"],["夏天","xiàtiān","summer"],["接下来","jiēxiàlái","to accept"],["早餐","zǎocān","breakfast"],["图片","túpiàn","picture"],["车辆","chēliàng","vehicle"],["有意思","yǒuyìsi","interesting"],["早晨","zǎochén","early morning"],["出门","chūmén","to go out"],["以外","yǐwài","apart from"],["做法","zuòfǎ","way of handling sth"],["作家","zuòjiā","author"],["全体","quántǐ","all"],["地铁","dìtiě","underground railway"],["熟","shú","ripe"],["小时候","xiǎoshíhou","in one's childhood"],["全身","quánshēn","the whole body"],["练习","liànxí","to practice"],["咱","zán","I or me"],["平安","píngān","safe and sound"],["人数","rénshù","number of people"],["队长","duìzhǎng","captain"],["南方","nánfāng","south"],["友好","yǒuhǎo","friendly"],["亿","yì","100 million"],["对话","duìhuà","to talk (with sb)"],["停车","tíngchē","to pull up (stop one's vehicle)"],["冬天","dōngtiān","winter"],["云","yún","(classical) to say"],["青年","qīngnián","youth"],["好人","hǎorén","good person"],["大声","dàshēng","loud voice"],["分开","fēnkāi","to separate"],["校长","xiàozhǎng","(college, university) president"],["市长","shìzhǎng","mayor"],["自行车","zìxíngchē","bicycle"],["相机","xiàngjī","camera (abbr. for 照相机)"],["花园","huāyuán","garden"],["影片","yǐngpiàn","a copy of a film"],["温度","wēndù","temperature"],["等于","děngyú","to equal"],["周年","zhōunián","anniversary"],["节日","jiérì","holiday"],["例如","lìrú","for example"],["重视","zhòngshì","to attach importance to sth"],["洗澡","xǐzǎo","to bathe"],["今后","jīnhòu","hereafter"],["这时","zhèshí","at this time"],["大大","dàdà","greatly"],["科学家","kēxuéjiā","scientist"],["姓","xìng","family name"],["篮球","lánqiú","basketball"],["晚餐","wǎncān","evening meal"],["大门","dàmén","entrance"],["晚会","wǎnhuì","evening party"],["大小","dàxiǎo","dimension"],["不一定","bùyīdìng","not necessarily"],["少年","shàonián","early youth"],["计算机","jìsuànjī","computer"],["难受","nánshòu","to feel unwell"],["刻","kè","quarter (hour)"],["参观","cānguān","to look around"],["太太","tàitai","married woman"],["笔记本","bǐjìběn","notebook (stationery)"],["对面","duìmiàn","(sitting) opposite"],["信用卡","xìnyòngkǎ","credit card"],["青少年","qīngshàonián","adolescent"],["特点","tèdiǎn","characteristic (feature)"],["阴","yīn","overcast (weather)"],["笑话","xiàohua","joke"],["凉","liáng","cool"],["平常","píngcháng","ordinary"],["不但","bùdàn","not only (... but also ...)"],["半夜","bànyè","midnight"],["商量","shāngliang","to consult"],["黄色","huángsè","yellow (color)"],["姓名","xìngmíng","full name"],["午餐","wǔcān","lunch"],["排队","páiduì","to line up"],["校园","xiàoyuán","campus"],["等到","děngdào","to wait until"],["一部分","yībùfen","portion"],["爱人","àiren","spouse (PRC)"],["多数","duōshù","majority"],["西方","Xīfāng","the West"],["春天","chūntiān","spring (season)"],["超市","chāoshì","supermarket (abbr. for 超级市场)"],["球场","qiúchǎng","stadium"],["住院","zhùyuàn","to be in hospital"],["教学","jiàoxué","teaching"],["椅子","yǐzi","chair"],["座位","zuòwèi","seat"],["忽然","hūrán","suddenly"],["假期","jiàqī","vacation"],["游客","yóukè","traveler"],["报名","bàomíng","to sign up"],["拿到","nádào","to get"],["脏","zāng","dirty"],["全家","quánjiā","whole family"],["从小","cóngxiǎo","from childhood"],["饱","bǎo","to eat till full"],["一共","yīgòng","altogether"],["月亮","yuèliang","the moon"],["公斤","gōngjīn","kilogram (kg)"],["北方","běifāng","north"],["平等","píngděng","equal"],["打工","dǎgōng","to work a temporary or casual job"],["星星","xīngxing","(coll.) a star"],["多云","duōyún","cloudy (meteorology)"],["不满","bùmǎn","resentful"],["例子","lìzi","case"],["教室","jiàoshì","classroom"],["快要","kuàiyào","nearly at the point of (doing sth)"],["东方","dōngfāng","east"],["常见","chángjiàn","commonly seen"],["商人","shāngrén","merchant"],["少数","shǎoshù","small number"],["走过","zǒuguò","to walk past"],["得出","déchū","to obtain (a result)"],["起飞","qǐfēi","(of an aircraft) to take off"],["网球","wǎngqiú","tennis"],["停车场","tíngchēchǎng","parking lot"],["大海","dàhǎi","sea"],["做饭","zuòfàn","to prepare a meal"],["出租","chūzū","to rent"],["这时候","zhèshíhòu","At this moment"],["老是","lǎoshi","always"],["月份","yuèfèn","month"],["坏人","huàirén","bad person"],["天上","tiānshàng","celestial"],["旅客","lǚkè","traveler"],["大衣","dàyī","overcoat"],["学期","xuéqī","term"],["路边","lùbiān","curb"],["难题","nántí","difficult problem"],["入口","rùkǒu","entrance"],["实习","shíxí","to practice"],["点头","diǎntóu","to nod"],["手表","shǒubiǎo","wristwatch"],["院长","yuànzhǎng","the head of an institution whose…"],["东北","dōngběi","northeast"],["夜里","yèli","during the night"],["音乐会","yīnyuèhuì","concert"],["中年","zhōngnián","middle age"],["院子","yuànzi","courtyard"],["找出","zhǎochū","to find"],["名称","míngchēng","name (of a thing)"],["分数","fēnshù","(exam) grade"],["瓶子","píngzi","bottle"],["举手","jǔshǒu","to raise a hand"],["复习","fùxí","to review"],["课堂","kètáng","classroom"],["出国","chūguó","to go abroad"],["秋天","qiūtiān","autumn"],["护照","hùzhào","passport"],["下雪","xiàxuě","to snow"],["英文","Yīngwén","English (language)"],["气温","qìwēn","air temperature"],["画家","huàjiā","painter"],["骑车","qíchē","to ride a bike (motorbike or bicy…"],["西南","xīnán","southwest"],["西北","xīběi","northwest"],["海边","hǎibiān","coast"],["住房","zhùfáng","housing"],["出院","chūyuàn","to leave hospital"],["体育馆","tǐyùguǎn","gym"],["老朋友","lǎopéngyou","old friend"],["菜单","càidān","menu"],["年级","niánjí","grade"],["走开","zǒukāi","to leave"],["笔记","bǐjì","to take down (in writing)"],["外地","wàidì","parts of the country other than w…"],["休假","xiūjià","to go on vacation"],["小声","xiǎoshēng","in a low voice"],["大自然","dàzìrán","nature (the natural world)"],["送到","sòngdào","Deliver"],["打印","dǎyìn","to affix a seal"],["斤","jīn","catty"],["老年","lǎonián","elderly"],["照相","zhàoxiàng","to take a photograph"],["动物园","dòngwùyuán","zoo"],["草地","cǎodì","lawn"],["药店","yàodiàn","pharmacy"],["回国","huíguó","to return to one's home country"],["关机","guānjī","to turn off (a machine or device)"],["晴","qíng","clear"],["班长","bānzhǎng","class monitor"],["常用","chángyòng","in common usage"],["里头","lǐtou","inside"],["请客","qǐngkè","to give a dinner party"],["日报","rìbào","daily newspaper"],["行人","xíngrén","pedestrian"],["开学","kāixué","foundation of a University or Col…"],["走进","zǒujìn","to enter"],["洗衣机","xǐyījī","washing machine"],["词语","cíyǔ","word (general term including mono…"],["句子","jùzi","sentence"],["筷子","kuàizi","chopsticks"],["体育场","tǐyùchǎng","stadium"],["组长","zǔzhǎng","group leader"],["作文","zuòwén","to write an essay"],["东南","dōngnán","southeast"],["个子","gèzi","height"],["难看","nánkàn","ugly"],["有点儿","yǒudiǎnr","slightly"],["地铁站","dìtiězhàn","subway station"],["快餐","kuàicān","fast food"],["站住","zhànzhù","to stand"],["饺子","jiǎozi","dumpling"],["开机","kāijī","to start an engine"],["公共汽车","gōnggòngqìchē","bus"],["碰见","pèngjiàn","to run into"],["字典","zìdiǎn","Chinese character dictionary (con…"],["排球","páiqiú","volleyball"],["干杯","gānbēi","to drink a toast"],["过年","guònián","to celebrate the Chinese New Year"],["零下","língxià","below zero"],["拿出","náchū","to take out"],["中餐","zhōngcān","lunch"],["晴天","qíngtiān","clear sky"],["普通话","pǔtōnghuà","Mandarin (common language)"],["全年","quánnián","the whole year"],["爬山","páshān","to climb a mountain"],["那会儿","nàhuìr","at that time (in the past or the…"],["黑板","hēibǎn","blackboard"],["外卖","wàimài","(of a restaurant) to provide a ta…"],["方便面","fāngbiànmiàn","instant noodles"],["饭馆","fànguǎn","restaurant"],["球鞋","qiúxié","athletic shoes"],["流利","liúlì","fluent"],["交朋友","jiāopéngyou","to make friends"],["一路顺风","yīlùshùnfēng","to have a pleasant journey (idiom)"],["晚报","wǎnbào","evening newspaper"],["难听","nántīng","unpleasant to hear"],["药水","yàoshuǐ","medicine in liquid form"],["中医","Zhōngyī","traditional Chinese medical scien…"],["坏处","huàichu","harm"],["前年","qiánnián","the year before last"],["词典","cídiǎn","dictionary"],["千克","qiānkè","kilogram"],["问路","wènlù","to ask for directions"],["叫作","jiàozuò","to call"],["凉快","liángkuai","nice and cold"],["午睡","wǔshuì","to take a nap"],["药片","yàopiàn","a (medicine) pill or tablet"],["音节","yīnjié","syllable"],["中级","zhōngjí","middle level (in a hierarchy)"],["一点点","yīdiǎndiǎn","a little bit"],["春节","Chūnjié","Spring Festival (Chinese New Year)"],["留学生","liúxuéshēng","student studying abroad"],["阴天","yīntiān","cloudy day"],["西医","xīyī","Western medicine"],["听讲","tīngjiǎng","to attend a lecture"],["考生","kǎoshēng","exam candidate"],["读音","dúyīn","pronunciation"],["中小学","zhōngxiǎoxué","middle and elementary school"],["西餐","xīcān","Western-style food"],["一路平安","yīlùpíngān","to have a pleasant journey"],["不一会儿","bùyīhuǐr5","Take a short while"],["干活儿","gànhuór","erhua variant of 干活"],["不太","bùtài","Not too"],["生词","shēngcí","new word (in textbook)"],["画儿","huàr","picture"],["短信","duǎnxìn","text message"],["公交车","gōngjiāochē","public transport vehicle"],["见过","jiànguò","seen"],["快点儿","kuàidiǎnr","erhua variant of 快点"],["那时候","nàshíhou","at that time"],["挺好","tǐnghǎo","very good"],["下周","xiàzhōu","next week"],["笑话儿","xiàohuar5","Joke"],["银行卡","yínhángkǎ","bank card"],["有空儿","yǒukòngr5","available"],["有一点儿","yǒuyīdiǎnr","a bit"]]}</script>
-<script type="text/markdown" id="seed">
+<script type="application/json" id="core-de">[["ich","","je, moi"],["sie / Sie","","elle ; ils/elles ; Sie = vous (politesse)"],["der, die, das","","le, la (articles définis)"],["sein (bin, bist, ist)","","être"],["du","","tu, toi"],["nicht","","ne… pas"],["es","","il, ça (neutre)"],["und","","et"],["wir","","nous"],["was","","quoi, que"],["zu","","à, vers ; trop"],["er","","il"],["ein, eine","","un, une"],["in","","dans, en"],["ja","","oui"],["mit","","avec"],["wie","","comment ; comme"],["auf","","sur"],["dass","","que (conjonction)"],["aber","","mais"],["so","","ainsi, si"],["haben (habe, hast, hat)","","avoir"],["hier","","ici"],["für","","pour"],["von","","de"],["wenn","","si, quand"],["ihr","","vous (plusieurs personnes que l'on tutoie)"],["nein","","non"],["an","","à, contre"],["noch","","encore"],["nur","","seulement"],["da","","là"],["können (kann)","","pouvoir, savoir faire"],["gut","","bon, bien"],["auch","","aussi"],["schon","","déjà"],["als","","que (comparaison), lorsque"],["mal","","fois ; un peu (adoucit une demande)"],["jetzt","","maintenant"],["dann","","ensuite, alors"],["aus","","de (provenance), hors de"],["mein, meine","","mon, ma"],["um","","autour de ; à (heure)"],["werden (wird)","","devenir ; sert au futur"],["doch","","si (réponse à une négation), pourtant"],["alle","","tous"],["wissen (weiß)","","savoir"],["kein, keine","","aucun, pas de"],["oder","","ou"],["nach","","après ; vers (une ville, un pays)"],["nichts","","rien"],["man","","on"],["der Mann","die Männer","l'homme, le mari"],["müssen (muss)","","devoir (obligation)"],["wollen (will)","","vouloir"],["gehen (geht)","","aller (à pied)"],["wo","","où"],["etwas","","quelque chose"],["mehr","","plus"],["bei","","chez, auprès de"],["also","","donc"],["bitte","","s'il te plaît ; je t'en prie"],["immer","","toujours"],["warum","","pourquoi"],["vor","","devant, avant"],["wieder","","de nouveau"],["sagen","","dire"],["machen","","faire"],["danke","","merci"],["sehr","","très"],["tun","","faire"],["sehen (sieht)","","voir"],["vielleicht","","peut-être"],["wer","","qui"],["über","","sur, au-dessus de, à propos de"],["geben (gibt)","","donner ; es gibt = il y a"],["dein, deine","","ton, ta"],["sollen (soll)","","devoir (conseil, consigne)"],["nie","","jamais"],["wirklich","","vraiment"],["viel","","beaucoup"],["der Weg","die Wege","le chemin"],["einfach","","simple"],["leben","","vivre"],["das Leben","die Leben","la vie"],["die Zeit","die Zeiten","le temps"],["weil","","parce que"],["kommen (kommt)","","venir"],["heute","","aujourd'hui"],["ganz","","tout à fait, entier"],["sicher","","sûr"],["die Frau","die Frauen","la femme ; Madame"],["bis","","jusqu'à"],["lassen (lässt)","","laisser"],["hallo","","salut, bonjour"],["zwei","","deux"],["genau","","exactement"],["klar","","clair"],["morgen","","demain"],["guten Morgen","","bonjour (le matin)"],["die Leute","","les gens (toujours au pluriel)"],["der Vater","die Väter","le père"],["schön","","beau"],["glauben","","croire"],["guten Tag","","bonjour"],["der Tag","die Tage","le jour"],["lieben","","aimer (d'amour)"],["das Geld","","l'argent"],["durch","","à travers, par"],["ob","","si (question indirecte)"],["die Mutter","die Mütter","la mère"],["denken","","penser"],["gehören","","appartenir"],["möchten (möchte)","","aimerait, voudrait"],["ohne","","sans"],["helfen (hilft)","","aider"],["die Nacht","die Nächte","la nuit"],["finden","","trouver"],["natürlich","","naturellement, bien sûr"],["richtig","","juste, correct"],["hören","","entendre, écouter"],["das Haus","die Häuser","la maison"],["der Abend","die Abende","le soir"],["drei","","trois"],["der Freund","die Freunde","l'ami ; le petit ami"],["warten","","attendre"],["der Mensch","die Menschen","l'être humain, la personne"],["essen (isst)","","manger"],["das Essen","","le repas, la nourriture"],["bleiben","","rester"],["die Welt","die Welten","le monde"],["unter","","sous, parmi"],["schnell","","rapide"],["dürfen (darf)","","avoir le droit de"],["nehmen (nimmt)","","prendre"],["das Kind","die Kinder","l'enfant"],["bringen","","apporter"],["brauchen","","avoir besoin de"],["gegen","","contre"],["stehen","","être debout ; se trouver"],["die Musik","","la musique"],["die Arbeit","die Arbeiten","le travail"],["fragen","","demander"],["die Frage","die Fragen","la question"],["heißen (heißt)","","s'appeler"],["die Familie","die Familien","la famille"],["das Jahr","die Jahre","l'année"],["das Problem","die Probleme","le problème"],["wann","","quand"],["sprechen (spricht)","","parler"],["die Sache","die Sachen","la chose, l'affaire"],["gern","","volontiers, avec plaisir"],["verstehen","","comprendre"],["kennen","","connaître"],["vergessen (vergisst)","","oublier"],["mögen (mag)","","aimer bien"],["die Stadt","die Städte","la ville"],["fahren (fährt)","","aller (en véhicule), conduire"],["der Name","die Namen","le nom"],["bekommen","","recevoir, obtenir"],["der Kopf","die Köpfe","la tête"],["letzte","","dernier"],["das Ende","die Enden","la fin"],["das Ding","die Dinge","la chose, le truc"],["eins","","un (chiffre)"],["die Minute","die Minuten","la minute"],["die Tür","die Türen","la porte"],["das Auto","die Autos","la voiture"],["das Auge","die Augen","l'œil"],["treffen (trifft)","","rencontrer"],["arbeiten","","travailler"],["die Idee","die Ideen","l'idée"],["spät","","tard"],["kurz","","court"],["suchen","","chercher"],["woher","","d'où"],["lang","","long"],["spielen","","jouer"],["die Hand","die Hände","la main"],["der Grund","die Gründe","la raison"],["die Stunde","die Stunden","l'heure"],["gestern","","hier"],["versuchen","","essayer"],["die Art","die Arten","la sorte, la manière"],["schwer","","difficile ; lourd"],["fünf","","cinq"],["das Wasser","","l'eau"],["erste","","premier"],["wenig","","peu"],["die Woche","die Wochen","la semaine"],["welcher, welche","","quel, quelle"],["hoch","","haut, élevé"],["das Land","die Länder","le pays ; la campagne"],["das Zimmer","die Zimmer","la pièce, la chambre"],["vier","","quatre"],["gefallen (gefällt)","","plaire"],["zeigen","","montrer"],["die Seite","die Seiten","la page ; le côté"],["zwischen","","entre"],["das Spiel","die Spiele","le jeu, le match"],["die Freundin","die Freundinnen","l'amie ; la petite amie"],["wichtig","","important"],["schlecht","","mauvais, mal"],["die Schule","die Schulen","l'école"],["Entschuldigung","","pardon, excusez-moi"],["das Wort","die Wörter","le mot"],["schlafen (schläft)","","dormir"],["der Teil","die Teile","la partie"],["die Stelle","die Stellen","le poste, l'emploi ; l'endroit"],["oft","","souvent"],["trinken","","boire"],["alt","","vieux, âgé"],["frei","","libre"],["möglich","","possible"],["falsch","","faux"],["früh","","tôt"],["zehn","","dix"],["nächste","","prochain"],["langsam","","lent"],["sechs","","six"],["das Büro","die Büros","le bureau (lieu)"],["der Film","die Filme","le film"],["lernen","","apprendre"],["verlieren","","perdre"],["der Kaffee","","le café"],["groß","","grand"],["das Buch","die Bücher","le livre"],["die Straße","die Straßen","la rue"],["erklären","","expliquer"],["leicht","","facile ; léger"],["kaufen","","acheter"],["die Zukunft","","l'avenir"],["sitzen","","être assis"],["schreiben","","écrire"],["die Wohnung","die Wohnungen","l'appartement"],["die Million","die Millionen","le million"],["stark","","fort"],["fallen (fällt)","","tomber, baisser"],["anrufen","","appeler (au téléphone)"],["lesen (liest)","","lire"],["verdienen","","gagner (de l'argent)"],["das Handy","die Handys","le téléphone portable"],["der Monat","die Monate","le mois"],["acht","","huit"],["der Tisch","die Tische","la table"],["verkaufen","","vendre"],["anfangen (fängt an)","","commencer"],["die Antwort","die Antworten","la réponse"],["sieben","","sept"],["gewinnen","","gagner (un match, un prix)"],["bezahlen","","payer"],["das Bild","die Bilder","l'image, le tableau"],["neu","","nouveau"],["neun","","neuf"],["das Ziel","die Ziele","le but, l'objectif"],["die Zahl","die Zahlen","le nombre, le chiffre"],["der Anfang","die Anfänge","le début"],["klein","","petit"],["der Chef","die Chefs","le chef, le patron"],["reisen","","voyager"],["die Reise","die Reisen","le voyage"],["tschüss","","salut (au revoir)"],["der Zug","die Züge","le train"],["müde","","fatigué"],["das Beispiel","die Beispiele","l'exemple"],["der Preis","die Preise","le prix"],["die Firma","die Firmen","l'entreprise"],["öffnen","","ouvrir"],["jung","","jeune"],["die Bank","die Banken","la banque"],["der Computer","die Computer","l'ordinateur"],["interessant","","intéressant"],["wohnen","","habiter"],["besuchen","","rendre visite, visiter"],["beginnen","","commencer"],["der Bericht","die Berichte","le rapport"],["das Unternehmen","die Unternehmen","l'entreprise (terme formel)"],["kosten","","coûter"],["das Gespräch","die Gespräche","la conversation, l'entretien"],["der Urlaub","die Urlaube","les vacances (congés)"],["der Lehrer","die Lehrer","le professeur, l'enseignant"],["das Risiko","die Risiken","le risque"],["die Erfahrung","die Erfahrungen","l'expérience"],["der Kunde","die Kunden","le client"],["steigen","","monter, augmenter"],["der Kurs","die Kurse","le cours (Bourse, formation)"],["der Termin","die Termine","le rendez-vous"],["der Vertrag","die Verträge","le contrat"],["die Sprache","die Sprachen","la langue"],["der Kollege","die Kollegen","le collègue"],["schwach","","faible"],["teuer","","cher"],["die Rechnung","die Rechnungen","la facture ; le calcul"],["das Prozent","die Prozente","le pour cent"],["das Wetter","","le temps (météo)"],["das Brot","die Brote","le pain"],["die Abteilung","die Abteilungen","le service, le département"],["tausend","","mille"],["der Verlust","die Verluste","la perte"],["der Markt","die Märkte","le marché"],["sparen","","économiser"],["hundert","","cent"],["der Sport","","le sport"],["studieren","","faire des études"],["die Steuer","die Steuern","l'impôt, la taxe"],["die Universität","die Universitäten","l'université"],["das Ergebnis","die Ergebnisse","le résultat"],["der Euro","die Euros","l'euro"],["das Konto","die Konten","le compte (bancaire)"],["die Prüfung","die Prüfungen","l'examen ; l'audit"],["der Gewinn","die Gewinne","le bénéfice, le gain"],["der Student","die Studenten","l'étudiant"],["die Sitzung","die Sitzungen","la réunion"],["billig","","bon marché"],["die E-Mail","die E-Mails","l'e-mail"],["der Kredit","die Kredite","le crédit, le prêt"],["das Studium","die Studien","les études"],["die Wirtschaft","","l'économie"],["die Kollegin","die Kolleginnen","la collègue"],["die Aktie","die Aktien","l'action (en Bourse)"],["investieren","","investir"],["der Lebenslauf","die Lebensläufe","le CV"],["der Zins","die Zinsen","l'intérêt (taux)"],["die Studentin","die Studentinnen","l'étudiante"],["das Praktikum","die Praktika","le stage"],["die Bewerbung","die Bewerbungen","la candidature"],["der Umsatz","die Umsätze","le chiffre d'affaires"],["die Bilanz","die Bilanzen","le bilan"]]</script>
+<script type="text/markdown" id="seed-zh">
 # Suivi du vocabulaire — Mandarin
 
 Dernière mise à jour : 2026-12-01 · Sessions faites : 1
@@ -388,6 +422,105 @@ Mots acquis : 0 · Mots en cours : 9
 | 王明：他不是学生。他是马克。 | Wáng Míng : Tā bú shì xuésheng. Tā shì Mǎkè. | Wang Ming : Il n'est pas étudiant. C'est Marc. |
 | 雨果：好！ | Yǔguǒ : Hǎo! | Hugo : D'accord ! |
 </script>
+<script type="text/markdown" id="seed-de">
+# Suivi du vocabulaire — Allemand
+
+## Mots en cours
+
+| Mot | Pluriel | Sens | Exemple | Traduction exemple | Astuce | Session |
+|---|---|---|---|---|---|---|
+| hallo |  | salut, bonjour | Hallo, Max! | Salut, Max ! | Comme « hello » en anglais. | 1 |
+| ich |  | je, moi | Ich bin Student. | Je suis étudiant. | Comme « I » en anglais. Le « ch » se dit en soufflant doucement, comme un chat qui feule : « ich ». | 1 |
+| du |  | tu, toi | Bist du Student? | Tu es étudiant ? | Le « u » allemand se prononce « ou » : « dou ». | 1 |
+| sein (bin, bist, ist) |  | être | Ich bin Hugo. | Je suis Hugo. | Irrégulier, comme « to be » en anglais : ich bin ≈ I am, er ist ≈ he is. | 1 |
+| der Student | die Studenten | l'étudiant | Ich bin Student. | Je suis étudiant. | « st » en début de mot se dit « cht » : « chtou-dènt ». Pour une étudiante : die Studentin. Pas d'article devant un métier : Ich bin Student. | 1 |
+| ja |  | oui | Ja, ich bin Student. | Oui, je suis étudiant. | Se prononce « ya ». | 1 |
+| nein |  | non | Nein, ich bin nicht Paul. | Non, je ne suis pas Paul. | « ei » se lit « aï » : « naïne ». | 1 |
+| nicht |  | ne… pas | Ich bin nicht Paul. | Je ne suis pas Paul. | Un seul mot pour « ne… pas », placé après le verbe : ich bin nicht… | 1 |
+
+## Noms propres
+
+| Mot | Sens | Session |
+|---|---|---|
+| Max | prénom | 1 |
+| Paul | prénom | 1 |
+| Hugo | prénom | 1 |
+
+## Structures grammaticales
+
+| Structure | Explication | Exemple | Traduction exemple | Session |
+|---|---|---|---|---|
+| Question : le verbe en premier | Pour une question fermée (oui/non), on place le verbe en tête : Du bist Student. → Bist du Student? | Bist du Student? | Tu es étudiant ? | 1 |
+| sein au présent | ich bin, du bist, er/sie/es ist, wir sind, ihr seid, sie/Sie sind. | Wir sind Studenten. | Nous sommes étudiants. | 1 |
+
+## Sessions
+
+| Session | Date | Thème | Notes |
+|---|---|---|---|
+| 1 | 2026-12-02 | Se présenter (Hallo!) | 8 mots, le verbe sein, la question avec le verbe en premier |
+
+## Textes
+
+### Session 1 — Hallo!
+
+| Allemand | Français |
+|---|---|
+| Max: Hallo! | Max : Salut ! |
+| Hugo: Hallo! | Hugo : Salut ! |
+| Max: Bist du Student? | Max : Tu es étudiant ? |
+| Hugo: Ja, ich bin Student. | Hugo : Oui, je suis étudiant. |
+| Hugo: Bist du Paul? | Hugo : Tu es Paul ? |
+| Max: Nein, ich bin nicht Paul. Ich bin Max. | Max : Non, je ne suis pas Paul. Je suis Max. |
+| Hugo: Hallo, Max! | Hugo : Salut, Max ! |
+</script>
+<script type="text/markdown" id="seed-en">
+# Suivi du vocabulaire — Anglais
+
+## Nouvelles expressions
+
+| Expression | Sens | Exemple | Traduction exemple | Astuce | Session |
+|---|---|---|---|---|---|
+| I'm currently doing a master's in… | je fais actuellement un master en… | I'm currently doing a master's in finance. | Je fais actuellement un master en finance. | On dit « doing » un master, pas « making ». Et « currently » = actuellement (« actually » veut dire « en fait »). | 1 |
+| to be interested in | s'intéresser à | I'm particularly interested in risk management. | Je m'intéresse particulièrement à la gestion des risques. | Toujours « interested IN », jamais « by ». | 1 |
+| I co-founded… | j'ai cofondé… | I co-founded a student finance club with my classmates. | J'ai cofondé un club de finance étudiant avec ma promo. | Après un « d » ou un « t », le « -ed » se prononce « id » : « co-foun-did ». | 1 |
+| My main strength is… | ma principale qualité est… | My main strength is that I'm very organised. | Ma principale qualité est d'être très organisé. | Question classique d'entretien : prépare ta réponse à voix haute. | 1 |
+| Could you tell me more about…? | pourriez-vous m'en dire plus sur… ? | Could you tell me more about the team? | Pourriez-vous m'en dire plus sur l'équipe ? | À poser en fin d'entretien : ça montre ton intérêt. | 1 |
+| to look forward to + -ing | avoir hâte de | I look forward to hearing from you. | J'ai hâte d'avoir de vos nouvelles. | Après « to », le verbe prend « -ing » : looking forward to meeting you. | 1 |
+
+## Erreurs fréquentes
+
+- « actually » = en fait ; « actuellement » = currently
+- « I have 22 years » → I'm 22 (years old)
+- « interested by » → interested in
+- « I am agree » → I agree
+
+## Noms propres
+
+| Mot | Sens | Session |
+|---|---|---|
+| Hugo | prénom | 1 |
+
+## Sessions
+
+| Session | Date | Thème | Notes |
+|---|---|---|---|
+| 1 | 2026-12-02 | Se présenter en entretien de stage | 6 expressions, pièges classiques des francophones |
+
+## Textes
+
+### Session 1 — Job interview
+
+| Anglais | Français |
+|---|---|
+| Recruiter: Can you introduce yourself? | Recruteur : Pouvez-vous vous présenter ? |
+| Hugo: Sure. I'm currently doing a master's in finance. | Hugo : Bien sûr. Je fais actuellement un master en finance. |
+| Hugo: I'm particularly interested in risk management. | Hugo : Je m'intéresse particulièrement à la gestion des risques. |
+| Hugo: I co-founded a student finance club with my classmates. | Hugo : J'ai cofondé un club de finance étudiant avec ma promo. |
+| Recruiter: What is your main strength? | Recruteur : Quelle est votre principale qualité ? |
+| Hugo: My main strength is that I'm very organised. | Hugo : Ma principale qualité est d'être très organisé. |
+| Hugo: Could you tell me more about the team? | Hugo : Pourriez-vous m'en dire plus sur l'équipe ? |
+| Hugo: Thank you. I look forward to hearing from you. | Hugo : Merci. J'ai hâte d'avoir de vos nouvelles. |
+</script>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -441,7 +574,7 @@ function pyKey(input){
   if(/[0-5]/.test(s)){const out=[];s.replace(/([a-zü]+)([0-5]?)/g,(_,b,t)=>{const p=sylls(b).filter(x=>x.syl).map(x=>({b:x.b,t:5}));if(p.length&&t)p[p.length-1].t=+t||5;out.push(...p);return''});return out}
   return sylls(s).filter(x=>x.syl).map(x=>({b:x.b,t:x.tone}));
 }
-function checkAnswer(input,w){
+function checkZh(input,w){
   const v=String(input||'').trim();if(!v)return null;
   if(hasCJK(v))return v.replace(/[\s。！？.!?]/g,'')===w.h?'ok':'ko';
   const a=pyKey(w.py),b=pyKey(v);
@@ -464,6 +597,31 @@ function toneVariants(py){
   out.delete(s);return shuffle([...out]);
 }
 
+/* ---------- langues ---------- */
+const LANGS={
+  de:{code:'de',name:'Allemand',inName:'en allemand',key:'revision-de-v1',tts:'de-DE',vre:/^de/i,seal:'Ä',
+      cols:['Mot','Pluriel','Sens','Exemple','Traduction exemple','Astuce','Session'],tcols:['Allemand','Français'],
+      ph:'der Student, sein…',wordLabel:'Mot * (avec der / die / das pour un nom)',pyLabel:'Pluriel (pour un nom)',pyPh:'die Studenten',unit:'mots',enc:'mots en cours',acq:'mots acquis',nw:'Nouveaux mots'},
+  en:{code:'en',name:'Anglais',inName:'en anglais',key:'revision-en-v1',tts:'en-GB',vre:/^en/i,seal:'Aa',
+      cols:['Expression','Sens','Exemple','Traduction exemple','Astuce','Session'],tcols:['Anglais','Français'],
+      ph:'to be interested in…',wordLabel:'Expression *',pyLabel:'',pyPh:'',unit:'expressions',enc:'expressions en cours',acq:'expressions acquises',nw:'Nouvelles expressions'},
+  zh:{code:'zh',name:'Mandarin',inName:'en chinois',key:'mandarin-revision-v1',tts:'zh-CN',vre:/^(zh|cmn)/i,seal:'学',
+      cols:['Mot','Pinyin','Sens','Exemple','Pinyin exemple','Traduction exemple','Astuce','Session'],tcols:['Chinois','Pinyin','Français'],
+      ph:'学生, xuésheng ou xue2sheng',wordLabel:'Mot (caractères) *',pyLabel:'Pinyin avec tons *',pyPh:'xuésheng ou xue2sheng5',unit:'mots',enc:'mots en cours',acq:'mots acquis',nw:'Nouveaux mots'}
+};
+const LKEY='revision-lang';
+let LG=LANGS.de;
+const isZh=()=>LG.code==='zh';
+const ART=/^(der|die|das)\s+/i;
+const gender=h=>{const m=String(h||'').match(/^(der|die|das)\s/i);return m?{der:'m',die:'f',das:'n'}[m[1].toLowerCase()]:''};
+const baseOf=h=>String(h||'').replace(/\s*\([^)]*\)/g,'').replace(ART,'').trim();
+function formsOf(h){const s=String(h||''),fs=[baseOf(s)],m=s.match(/\(([^)]*)\)/);if(m)for(const f of m[1].split(/[,;]/))if(f.trim())fs.push(f.trim());return fs.filter(Boolean)}
+const nl=s=>String(s||'').toLowerCase().normalize('NFC');
+const deAsc=s=>s.replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[’']/g,'');
+const wordHtml=h=>{const g=LG.code==='de'?gender(h):'';return `<span${g?` class="g-${g}"`:''}>${esc(h)}</span>`};
+let CORE=[];try{CORE=JSON.parse($('#core-de').textContent)}catch(e){CORE=[]}
+let HSK={};try{HSK=JSON.parse($('#hsk').textContent)}catch(e){HSK={}}
+
 /* ---------- markdown ---------- */
 function cells(line){let s=line.trim();if(s.startsWith('|'))s=s.slice(1);if(s.endsWith('|'))s=s.slice(0,-1);return s.split('|').map(c=>c.replace(/\*\*|\*|`|__/g,'').trim())}
 const isSep=l=>{const c=cells(l);return c.length>0&&c.every(x=>/^:?-+:?$/.test(x))};
@@ -475,31 +633,33 @@ function kind(h){
   if(/texte|lecture|dialogue/.test(h))return 'texts';
   if(/prononciation/.test(h))return 'pron';
   if(/structure|grammaire/.test(h))return 'grammar';
-  if(/session/.test(h)&&!/mot/.test(h))return 'sessions';
-  if(/mot|vocabulaire/.test(h))return 'words';
+  if(/session/.test(h)&&!/mot|expression/.test(h))return 'sessions';
+  if(/mot|vocabulaire|expression/.test(h))return 'words';
   return '';
 }
 function colKey(h,k){
-  if(k==='texts'){if(/chinois|hanzi|caract/.test(h))return 'zh';if(/pinyin/.test(h))return 'py';if(/francais|traduction|sens/.test(h))return 'fr';return ''}
+  if(k==='texts'){if(/francais|traduction|sens/.test(h))return 'fr';if(/pinyin/.test(h))return 'py';if(/chinois|hanzi|caract|allemand|anglais|deutsch|english|texte|original|phrase/.test(h))return 'zh';return ''}
   if(k==='sessions'){if(/^(session|n|no|numero)$/.test(h))return 'n';if(/date/.test(h))return 'date';if(/theme|sujet/.test(h))return 'theme';if(/note|remarque|contenu/.test(h))return 'notes';return ''}
   if(k==='grammar'||k==='pron'){if(/pinyin/.test(h))return 'exPy';if(/traduction|francais/.test(h))return 'exFr';if(/exemple/.test(h))return 'ex';if(/structure|regle|point|titre|^nom/.test(h))return 'titre';if(/explication|usage|sens|emploi/.test(h))return 'explication';if(/session/.test(h))return 'session';return ''}
   if(/pinyin/.test(h)&&/exemple/.test(h))return 'exPy';
   if(/exemple/.test(h)&&/traduction|francais|sens/.test(h))return 'exFr';
   if(/exemple|phrase/.test(h))return 'ex';
   if(/pinyin/.test(h))return 'py';
-  if(/^(mot|mots|caracteres?|hanzi|chinois|mot chinois|terme)$/.test(h))return 'h';
+  if(/pluriel/.test(h))return 'pl';
+  if(/^(mot|mots|caracteres?|hanzi|chinois|mot chinois|terme|expressions?|allemand|anglais|mot allemand|mot anglais)$/.test(h))return 'h';
   if(/sens|signification|traduction|francais|definition/.test(h))return 'sens';
   if(/astuce|mnemo|decompos|composant/.test(h))return 'astuce';
   if(/session/.test(h))return 'session';
   if(/statut/.test(h))return 'statut';
   return '';
 }
-const PLAIN_H=/^(nouveaux mots|mots? en cours|mots? acquis|mots? a revoir|erreurs? frequentes?|noms propres|structures? grammaticales?(?: vues?)?|grammaire|regles? de prononciation|prononciation|sessions|historique des sessions|textes?|vocabulaire)\s*(\([^)]*\))?\s*:?$/;
+const PLAIN_H=/^(nouveaux mots|nouvelles expressions|(?:mots?|expressions?) en cours|(?:mots?|expressions?) acquis(?:es)?|(?:mots?|expressions?) a revoir|erreurs? frequentes?|noms propres|structures? grammaticales?(?: vues?)?|grammaire|regles? de prononciation|prononciation|sessions|historique des sessions|textes?|vocabulaire)\s*(\([^)]*\))?\s*:?$/;
 const PRIM={words:'h',names:'h',texts:'zh',grammar:'titre',pron:'titre',sessions:'n'};
 function splitRow(line){const t=line.trim();if(!t)return null;if(t.startsWith('|')||(t.match(/\|/g)||[]).length>=2)return cells(t);if(line.includes('\t'))return line.split('\t').map(c=>c.replace(/\*\*|\*|`|__/g,'').trim());return null}
 function parseMd(md){
-  const L=String(md||'').replace(/\r/g,'').replace(/ /g,' ').split('\n');
+  const L=String(md||'').replace(/\r/g,'').replace(/\u00a0/g,' ').split('\n'),zh=isZh();
   const out={words:[],names:[],grammar:[],texts:[],sessions:[],revoir:null,erreurs:null};
+  const PY=s=>zh?numToMarks(s):(s||'');
   let h2='',h3='';
   const setH2=x=>{h2=norm(x);h3='';const k=kind(h2);if((k==='revoir'||k==='erreurs')&&!out[k])out[k]=[]};
   for(let i=0;i<L.length;i++){
@@ -511,52 +671,57 @@ function parseMd(md){
       if(PLAIN_H.test(norm(tr))){setH2(tr.replace(/\s*:$/,''));continue}
       const k=kind(h2);
       if(k==='revoir'||k==='erreurs'){const x=tr.replace(/^[-*•·]\s*/,'').trim();if(x&&!/^\(.*\)$/.test(x))out[k].push(x)}
-      else if(k==='texts'&&!/^[-*•>]/.test(tr))h3=tr.replace(/^#+\s*/,'');
+      else if(k==='texts'&&!/^[-*•>(]/.test(tr))h3=tr.replace(/^#+\s*/,'');
       continue;
     }
     if(isSep(line))continue;
     let k=kind(h2);const head=row.map(norm);
-    if(!k){if(head.some(h=>/^(mot|mots|caracteres?|hanzi)$/.test(h))&&head.some(h=>/pinyin/.test(h)))k='words';else if(head.includes('chinois')&&head.some(h=>/francais|traduction/.test(h)))k='texts';else continue}
+    if(!k){if(head.some(h=>/^(mot|mots|caracteres?|hanzi|expressions?)$/.test(h))&&head.some(h=>/pinyin|sens|pluriel/.test(h)))k='words';else if(head.some(h=>/^(chinois|allemand|anglais|texte)$/.test(h))&&head.some(h=>/francais|traduction/.test(h)))k='texts';else continue}
     const hasSep=i+1<L.length&&isSep(L[i+1]);
     const keys=head.map(h=>colKey(h,k));
     if(PRIM[k]&&!keys.includes(PRIM[k])&&!hasSep)continue;
     if(hasSep)i++;
     const rows=[];
-    if((k==='revoir'||k==='erreurs')&&!hasSep&&!head.some(h=>/^(mot|pinyin|raison|erreur|correction)$/.test(h)))rows.push(row);
+    if((k==='revoir'||k==='erreurs')&&!hasSep&&!head.some(h=>/^(mot|pinyin|raison|erreur|correction|expression)$/.test(h)))rows.push(row);
     while(i+1<L.length){let j=i+1;while(j<L.length&&!L[j].trim())j++;if(j>=L.length)break;if(isSep(L[j])){i=j;continue}const r=splitRow(L[j]);if(!r||r.length<2)break;rows.push(r);i=j}
     const objs=rows.map(r=>{const o={};keys.forEach((kk,j)=>{if(kk&&o[kk]==null&&r[j]!=null)o[kk]=r[j]});return o});
-    if(k==='words'){const st=/acquis/.test(h2)?'acquis':'en cours';for(const o of objs){if(!hasCJK(o.h))continue;out.words.push({h:o.h.replace(/\s/g,''),py:numToMarks(o.py),sens:o.sens||'',ex:o.ex||'',exPy:numToMarks(o.exPy),exFr:o.exFr||'',astuce:o.astuce||'',session:toInt(o.session),statut:o.statut?(/acquis/.test(norm(o.statut))?'acquis':'en cours'):st})}}
-    else if(k==='names'){for(const o of objs)if(hasCJK(o.h))out.names.push({h:o.h,py:numToMarks(o.py),sens:o.sens||'',session:toInt(o.session)})}
+    if(k==='words'){const st=/acquis/.test(h2)?'acquis':'en cours';for(const o of objs){if(!o.h||(zh&&!hasCJK(o.h)))continue;out.words.push({h:zh?o.h.replace(/\s/g,''):o.h.trim(),py:PY(o.py),pl:o.pl||'',sens:o.sens||'',ex:o.ex||'',exPy:PY(o.exPy),exFr:o.exFr||'',astuce:o.astuce||'',session:toInt(o.session),statut:o.statut?(/acquis/.test(norm(o.statut))?'acquis':'en cours'):st})}}
+    else if(k==='names'){for(const o of objs)if(o.h&&(!zh||hasCJK(o.h)))out.names.push({h:o.h,py:PY(o.py),sens:o.sens||'',session:toInt(o.session)})}
     else if(k==='grammar'||k==='pron'){for(const o of objs)if(o.titre)out.grammar.push({type:k==='pron'?'prononciation':'grammaire',titre:o.titre,explication:o.explication||'',ex:o.ex||'',exPy:o.exPy||'',exFr:o.exFr||'',session:toInt(o.session)})}
-    else if(k==='texts'){const lines=objs.filter(o=>hasCJK(o.zh)).map(o=>({zh:o.zh,py:numToMarks(o.py),fr:o.fr||''}));const sm=h3.match(/session\s*(\d+)/i);if(lines.length)out.texts.push({titre:h3||'Texte',session:sm?+sm[1]:0,lines})}
+    else if(k==='texts'){const lines=objs.filter(o=>o.zh&&(!zh||hasCJK(o.zh))).map(o=>({zh:o.zh,py:PY(o.py),fr:o.fr||''}));const sm=h3.match(/session\s*(\d+)/i);if(lines.length)out.texts.push({titre:h3||'Texte',session:sm?+sm[1]:0,lines})}
     else if(k==='sessions'){for(const o of objs){const n=toInt(o.n);if(n)out.sessions.push({n,date:o.date||'',theme:o.theme||'',notes:o.notes||''})}}
     else if(k==='revoir'||k==='erreurs'){for(const r of rows){const x=r.filter(Boolean).join(' : ');if(x)out[k].push(x)}}
   }
   return out;
 }
-const WCOLS=['Mot','Pinyin','Sens','Exemple','Pinyin exemple','Traduction exemple','Astuce','Session'];
 const td=s=>String(s??'').replace(/\|/g,'/').replace(/\s*\n\s*/g,' ').trim();
 const tbl=(cols,rows)=>[`| ${cols.join(' | ')} |`,`|${cols.map(()=>'---').join('|')}|`,...rows.map(r=>`| ${r.map(td).join(' | ')} |`)].join('\n');
 const nSessions=()=>Math.max(0,...state.sessions.map(s=>s.n||0),...state.words.map(w=>w.session||0));
+const colVal=(w,c)=>({Mot:w.h,Expression:w.h,Pinyin:w.py,Pluriel:w.pl,Sens:w.sens,Exemple:w.ex,'Pinyin exemple':w.exPy,'Traduction exemple':w.exFr,Astuce:w.astuce,Session:w.session||''})[c]??'';
 function exportMd(){
-  const ws=state.words,acq=ws.filter(isAcq),enc=ws.filter(w=>!isAcq(w));
-  const wr=w=>[w.h,w.py,w.sens,w.ex,w.exPy,w.exFr,w.astuce,w.session||''];
+  const zh=isZh(),ws=state.words,acq=ws.filter(isAcq),enc=ws.filter(w=>!isAcq(w)),C=LG.cols;
+  const lab=LG.code==='en'?['Expressions en cours','Expressions acquises','Expressions à revoir']:['Mots en cours','Mots acquis','Mots à revoir'];
+  const wr=w=>C.map(c=>colVal(w,c));
+  const pyS=w=>zh&&w.py?` (${w.py})`:'';
   const rv=[...state.revoir];
-  for(const w of ws){if(rv.some(l=>l.includes(w.h)))continue;if(isLeech(w))rv.push(`${w.h} (${w.py}) : mot coriace, raté ${leechFails(w)} fois en révision`);else if(DIRS.some(d=>{const c=state.cards[w.h+'|'+d];return c&&c.g===1}))rv.push(`${w.h} (${w.py}) : raté en révision`)}
+  for(const w of ws){if(rv.some(l=>l.includes(w.h)))continue;if(isLeech(w))rv.push(`${w.h}${pyS(w)} : mot coriace, raté ${leechFails(w)} fois en révision`);else if(DIRS.some(d=>{const c=state.cards[w.h+'|'+d];return c&&c.g===1}))rv.push(`${w.h}${pyS(w)} : raté en révision`)}
   const list=a=>a.length?a.map(l=>'- '+l).join('\n'):"- (rien pour l'instant)";
   const G=state.grammar.filter(g=>g.type!=='prononciation'),P=state.grammar.filter(g=>g.type==='prononciation');
-  const gr=g=>[g.titre,g.explication,g.ex,g.exPy,g.exFr,g.session||''];
-  const GC=x=>[x,'Explication','Exemple','Pinyin exemple','Traduction exemple','Session'];
-  const out=['# Suivi du vocabulaire — Mandarin','',`Dernière mise à jour : ${dstr(today())} · Sessions faites : ${nSessions()}`,`Mots acquis : ${acq.length} · Mots en cours : ${enc.length}`,'',"> Format lu par l'appli de révision (import/export). Garder les titres de sections et les en-têtes de colonnes.",'',
-    '## Mots en cours','',tbl(WCOLS,enc.map(wr)),'','## Mots acquis','',tbl(WCOLS,acq.map(wr)),'',
-    '## Mots à revoir','',list(rv),'','## Erreurs fréquentes','',list(state.erreurs),'',
-    '## Noms propres','',tbl(['Mot','Pinyin','Sens','Session'],state.names.map(n=>[n.h,n.py,n.sens,n.session||''])),'',
+  const GC=x=>zh?[x,'Explication','Exemple','Pinyin exemple','Traduction exemple','Session']:[x,'Explication','Exemple','Traduction exemple','Session'];
+  const gr=g=>zh?[g.titre,g.explication,g.ex,g.exPy,g.exFr,g.session||'']:[g.titre,g.explication,g.ex,g.exFr,g.session||''];
+  const NC=zh?['Mot','Pinyin','Sens','Session']:['Mot','Sens','Session'];
+  const nr=n=>zh?[n.h,n.py,n.sens,n.session||'']:[n.h,n.sens,n.session||''];
+  const trl=l=>zh?[l.zh,l.py,l.fr]:[l.zh,l.fr];
+  const out=[`# Suivi du vocabulaire — ${LG.name}`,'',`Dernière mise à jour : ${dstr(today())} · Sessions faites : ${nSessions()}`,`Acquis : ${acq.length} · En cours : ${enc.length}`,'',"> Format lu par l'appli de révision (import/export). Garder les titres de sections et les en-têtes de colonnes.",'',
+    `## ${lab[0]}`,'',tbl(C,enc.map(wr)),'',`## ${lab[1]}`,'',tbl(C,acq.map(wr)),'',`## ${lab[2]}`,'',list(rv),'','## Erreurs fréquentes','',list(state.erreurs),'',
+    '## Noms propres','',tbl(NC,state.names.map(nr)),'',
     '## Structures grammaticales','',tbl(GC('Structure'),G.map(gr)),'','## Règles de prononciation','',tbl(GC('Règle'),P.map(gr)),'',
     '## Sessions','',tbl(['Session','Date','Thème','Notes'],state.sessions.map(s=>[s.n,s.date,s.theme,s.notes])),'','## Textes',''];
-  for(const t of [...state.texts].sort((a,b)=>(a.session||0)-(b.session||0)))out.push(`### ${t.titre}`,'',tbl(['Chinois','Pinyin','Français'],t.lines.map(l=>[l.zh,l.py,l.fr])),'');
+  for(const t of [...state.texts].sort((a,b)=>(a.session||0)-(b.session||0)))out.push(`### ${t.titre}`,'',tbl(LG.tcols,t.lines.map(trl)),'');
   return out.join('\n');
 }
-const PROMPT=`Tu es mon tuteur de mandarin. Je suis débutant, francophone, étudiant en finance ; mon objectif est l'employabilité. Je trouve l'apprentissage difficile : garde chaque session SIMPLE et COURTE (15 minutes maximum).
+const PROMPTS={
+zh:`Tu es mon tuteur de mandarin. Je suis débutant, francophone, étudiant en finance ; mon objectif est l'employabilité. Je trouve l'apprentissage difficile : garde chaque session SIMPLE et COURTE (15 minutes maximum).
 
 Méthode :
 - Les mots les plus fréquents d'abord (HSK 3.0, ordre de fréquence).
@@ -599,13 +764,103 @@ Voici mon fichier de suivi :
 
 {{MD}}
 
-Lance la session {{N}}.`;
-const buildPrompt=()=>{const n=String(nSessions()+1);const W=new Set(state.words.map(w=>w.h));const nx=(HSK['1']||[]).filter(r=>!W.has(r[0])).slice(0,15).map(r=>`${r[0]} (${r[1]})`).join(', ')||'à toi de choisir, par fréquence';return PROMPT.replace(/\{\{N\}\}/g,()=>n).replace('{{NEXT}}',()=>nx).replace('{{MD}}',()=>exportMd())};
+Lance la session {{N}}.`,
+de:`Tu es mon tuteur d'allemand. Je suis francophone, étudiant en master de finance ; mon objectif est l'employabilité (Luxembourg, Allemagne). J'ai fait un peu d'allemand au collège et au lycée mais j'ai presque tout oublié : traite-moi comme un débutant. Garde chaque session SIMPLE et COURTE (15 à 20 minutes).
+
+Méthode :
+- Les mots les plus fréquents d'abord : prends-les dans l'ordre de la liste « Prochains mots » ci-dessous.
+- Beaucoup de répétition : les textes réutilisent sans cesse les mots que je connais déjà.
+- Les noms TOUJOURS avec leur article (der / die / das) et leur pluriel ; les verbes irréguliers avec leurs formes utiles, par exemple « sein (bin, bist, ist) ».
+- Grammaire en contexte seulement : au plus une structure par session, expliquée en 2 lignes avec 2 exemples.
+
+Déroulé d'une session :
+1. Révision : 3 à 5 mots ou structures déjà vus, en priorité les « mots à revoir », sous forme de mini-questions.
+2. 3 à 5 nouveaux mots MAXIMUM. Pour chaque mot : le mot, le pluriel s'il s'agit d'un nom, le sens, une phrase d'exemple très simple, et une astuce. L'astuce relie le mot à un mot français ou anglais proche s'il en existe un, sinon propose une image mémorable ; pour un nom, donne un indice sur le genre quand la terminaison en fournit un (-ung, -heit, -keit → die ; -chen → das…).
+3. Un texte très court (4 à 6 phrases) qui n'utilise QUE des mots de mon fichier + les nouveaux mots, avec sa traduction.
+4. 2 questions très simples sur le texte ; je réponds en allemand.
+5. Je dis ou j'écris 2 phrases avec les nouveaux mots. Corrige seulement l'essentiel (phrase correcte + une ligne d'explication), y compris les erreurs d'article.
+
+Si je te dis que c'est trop, fais une session de consolidation : aucun nouveau mot, seulement des textes courts avec mes mots.
+
+Explique en français, sois bref et encourageant.
+
+À la fin de la session, donne OBLIGATOIREMENT le récap en Markdown, avec exactement ces titres et ces colonnes (je l'importe dans mon appli) :
+
+## Nouveaux mots
+| Mot | Pluriel | Sens | Exemple | Traduction exemple | Astuce | Session |
+|---|---|---|---|---|---|---|
+
+## Mots à revoir
+- mot : raison
+
+## Structures grammaticales
+| Structure | Explication | Exemple | Traduction exemple | Session |
+|---|---|---|---|---|
+
+## Sessions
+| Session | Date | Thème | Notes |
+|---|---|---|---|
+
+## Textes
+### Session {{N}} — titre du texte
+| Allemand | Français |
+|---|---|
+
+Prochains mots à introduire (par fréquence) : {{NEXT}}
+
+Voici mon fichier de suivi :
+
+{{MD}}
+
+Lance la session {{N}}.`,
+en:`Tu es mon coach d'anglais professionnel. Je suis francophone, étudiant en master de finance, niveau B1-B2 : je comprends et j'écris correctement, mais mon point faible est l'ORAL. Objectif : être à l'aise en entretien de stage et au travail (risques, contrôle, audit, marchés).
+
+Si nous utilisons le mode vocal, parle-moi en anglais, à vitesse normale mais clairement articulée.
+
+Déroulé d'une session (20 minutes) :
+1. Conversation (8 minutes) : pose-moi des questions ouvertes sur un thème (mes études, un stage, l'actualité économique, un dossier que je présente). Laisse-moi parler, relance-moi, ne me corrige PAS pendant la conversation.
+2. Corrections : mes 3 à 5 erreurs les plus importantes ou répétées (phrase correcte + pourquoi en une ligne), et ma prononciation si tu as pu en juger.
+3. 4 à 6 expressions utiles que j'aurais pu employer, chacune avec un exemple.
+4. Jeu de rôle (5 minutes) : un entretien de stage en finance ; pose-moi 3 questions, puis donne-moi un retour bref.
+5. Vérifie si je refais les « erreurs fréquentes » de mon fichier de suivi.
+
+Explique en français quand tu corriges, sois bref et encourageant.
+
+À la fin, ÉCRIS OBLIGATOIREMENT le récap en Markdown (même si nous avons parlé en vocal), avec exactement ces titres et ces colonnes (je l'importe dans mon appli) :
+
+## Nouvelles expressions
+| Expression | Sens | Exemple | Traduction exemple | Astuce | Session |
+|---|---|---|---|---|---|
+
+## Erreurs fréquentes
+- erreur → correction
+
+## Sessions
+| Session | Date | Thème | Notes |
+|---|---|---|---|
+
+## Textes
+### Session {{N}} — titre
+| Anglais | Français |
+|---|---|
+(un court dialogue modèle de 6 lignes qui reprend les nouvelles expressions)
+
+Voici mon fichier de suivi :
+
+{{MD}}
+
+Lance la session {{N}}.`};
+function nextList(){
+  if(isZh()){const W=new Set(state.words.map(w=>w.h));return (HSK['1']||[]).filter(r=>!W.has(r[0])).slice(0,15).map(r=>`${r[0]} (${r[1]})`).join(', ')}
+  if(LG.code==='de')return coreNext(15).map(r=>r[0]).join(' ; ');
+  return '';
+}
+const buildPrompt=()=>{const n=String(nSessions()+1);return PROMPTS[LG.code].replace(/\{\{N\}\}/g,()=>n).replace('{{NEXT}}',()=>nextList()||'à toi de choisir, par fréquence').replace('{{MD}}',()=>exportMd())};
 
 /* ---------- state ---------- */
 function blank(){return {v:1,words:[],names:[],grammar:[],texts:[],sessions:[],revoir:[],erreurs:[],cards:{},log:{},settings:{newPerDay:10,rate:0.8,voice:'',pyFront:false,audioCards:false,ctxCards:true,toneColors:true}}}
 function fix(d){const b=blank();for(const k of Object.keys(b))if(d[k]==null)d[k]=b[k];d.settings={...b.settings,...d.settings};return d}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){storageOk=false;$('#warn').hidden=false}}
+function save(){try{localStorage.setItem(LG.key,JSON.stringify(state))}catch(e){storageOk=false;$('#warn').hidden=false}}
 const findWord=h=>state.words.find(w=>w.h===h);
 const isAcq=w=>w.statut==='acquis'||['rec','prod'].every(d=>{const c=state.cards[w.h+'|'+d];return c&&c.iv>=21});
 function merge(p,dry){
@@ -614,7 +869,7 @@ function merge(p,dry){
     const w=findWord(pw.h);if(w)r.up++;else r.nw++;
     if(dry)continue;
     if(!w)state.words.push({...pw});
-    else{for(const f of ['py','sens','ex','exPy','exFr','astuce'])if(pw[f])w[f]=pw[f];if(pw.session)w.session=pw.session;w.statut=pw.statut}
+    else{for(const f of ['py','pl','sens','ex','exPy','exFr','astuce'])if(pw[f])w[f]=pw[f];if(pw.session)w.session=pw.session;w.statut=pw.statut}
   }
   if(dry)return r;
   for(const n of p.names){const o=state.names.find(x=>x.h===n.h);if(o)Object.assign(o,n);else state.names.push(n)}
@@ -623,15 +878,20 @@ function merge(p,dry){
   for(const s of p.sessions){const o=state.sessions.find(x=>x.n===s.n);if(o)Object.assign(o,s);else state.sessions.push(s)}
   state.sessions.sort((a,b)=>a.n-b.n);
   if(p.revoir){state.revoir=p.revoir;flagWords(p.revoir.join(' '))}
-  if(p.erreurs)state.erreurs=p.erreurs;
+  if(p.erreurs)state.erreurs=uniq([...state.erreurs,...p.erreurs]);
   return r;
 }
-function flagWords(txt){const t=today();let n=0;for(const w of state.words){if(!txt.includes(w.h))continue;for(const d of DIRS){const c=state.cards[w.h+'|'+d];if(c&&c.reps>0&&c.due>t){c.due=t;n++}}}return n}
+function flagWords(txt){const t=today();let n=0;for(const w of state.words){if(!txt.includes(isZh()?w.h:baseOf(w.h)))continue;for(const d of DIRS){const c=state.cards[w.h+'|'+d];if(c&&c.reps>0&&c.due>t){c.due=t;n++}}}return n}
 function bump(k){const t=today();const L=state.log[t]||(state.log[t]={rev:0,new:0,quiz:0});L[k]=(L[k]||0)+1}
 function streak(){const act=d=>{const L=state.log[d];return !!L&&((L.rev||0)+(L.quiz||0))>0};let t=today();if(!act(t))t--;let n=0;while(act(t)){n++;t--}return n}
 
 /* ---------- spaced repetition ---------- */
-const ctxOk=w=>!!w.ex&&w.ex.includes(w.h)&&w.ex.replace(/[\s。！？，、.!?,：:；;]/g,'')!==w.h;
+function ctxOk(w){
+  if(!w.ex)return false;
+  if(isZh())return w.ex.includes(w.h)&&w.ex.replace(/[\s。！？，、.!?,：:；;]/g,'')!==w.h;
+  const ex=nl(w.ex);if(!formsOf(w.h).some(f=>f.length>1&&ex.includes(nl(f))))return false;
+  return ex.replace(/[^\p{L}\s]/gu,'').trim()!==nl(baseOf(w.h));
+}
 function dirsFor(w){const d=['rec','prod'];if(S().ctxCards!==false&&ctxOk(w))d.push('ctx');if(S().audioCards)d.push('aud');return d}
 const isLeech=w=>DIRS.some(d=>((state.cards[w.h+'|'+d]||{}).fails||0)>=4);
 const leechFails=w=>DIRS.reduce((n,d)=>n+((state.cards[w.h+'|'+d]||{}).fails||0),0);
@@ -668,33 +928,86 @@ const fmtDays=n=>n<31?n+' j':n<365?Math.round(n/30)+' mois':(Math.round(n/36.5)/
 function preview(key,g){const c={...(state.cards[key]||{iv:0,ease:2.5,reps:0,lapses:0})};const r=schedule(c,g);return r==='again'?'< 1 min':r==='step'?'< 10 min':fmtDays(c.iv)}
 function nextDue(){const t=today();let min=Infinity,n=0;for(const k in state.cards){const c=state.cards[k];const w=findWord(k.split('|')[0]);if(!w||!dirsFor(w).includes(k.split('|')[1]))continue;if(c.due>t){if(c.due<min){min=c.due;n=1}else if(c.due===min)n++}}if(min===Infinity)return null;return {n,label:min===t+1?'demain':'le '+new Date(min*864e5).toLocaleDateString('fr-FR',{day:'numeric',month:'long',timeZone:'UTC'})}}
 
+/* ---------- réponses tapées ---------- */
+function checkAnswer(input,w){
+  const v=String(input||'').trim();if(!v)return null;
+  if(isZh())return checkZh(v,w);
+  const nrm=s=>deAsc(nl(s)).replace(/[.!?,;:¿¡"«»()…]/g,'').replace(/\s+/g,' ').trim();
+  const a=nrm(v),full=nrm(String(w.h).replace(/\s*\([^)]*\)/g,'')),base=nrm(baseOf(w.h));
+  if(a===full)return 'ok';
+  if(LG.code==='en'){const st=x=>x.replace(/^to /,'').trim();if(st(a)===st(full))return 'ok';return 'ko'}
+  if(gender(w.h)){if(a===base)return 'art';const m=a.match(/^(der|die|das) (.+)$/);if(m&&m[2]===base)return 'art'}
+  else if(a===base)return 'ok';
+  return 'ko';
+}
+
 /* ---------- audio ---------- */
 const hasTTS='speechSynthesis' in window;
-function loadVoices(){try{voices=speechSynthesis.getVoices().filter(v=>/^(zh|cmn)/i.test(v.lang))}catch(e){voices=[]}}
-function pickVoice(){const v=voices.find(x=>x.name===S().voice);if(v)return v;return voices.find(x=>/CN/i.test(x.lang)&&!/HK|yue/i.test(x.lang))||voices.find(x=>!/HK|yue/i.test(x.lang))||null}
-const cleanSay=t=>String(t||'').replace(/^[^：:\s]{1,8}[：:]\s*/,'');
-function mkU(t){const u=new SpeechSynthesisUtterance(cleanSay(t));u.lang='zh-CN';const v=pickVoice();if(v){u.voice=v;u.lang=v.lang}u.rate=S().rate||0.8;return u}
+function loadVoices(){try{voices=speechSynthesis.getVoices().filter(v=>LG.vre.test(v.lang))}catch(e){voices=[]}}
+function pickVoice(){const v=voices.find(x=>x.name===S().voice);if(v)return v;if(isZh())return voices.find(x=>/CN/i.test(x.lang)&&!/HK|yue/i.test(x.lang))||voices.find(x=>!/HK|yue/i.test(x.lang))||null;const pref=LG.code==='de'?/DE/i:/GB/i;return voices.find(x=>pref.test(x.lang))||voices[0]||null}
+const cleanSay=t=>String(t||'').replace(/^[^：:\s]{1,12}[：:]\s+/,'').replace(/^[^：:\s]{1,8}：/,'');
+function mkU(t){const u=new SpeechSynthesisUtterance(cleanSay(t));u.lang=LG.tts;const v=pickVoice();if(v){u.voice=v;u.lang=v.lang}u.rate=S().rate||0.8;return u}
 function speak(t){if(!hasTTS){toast('Audio indisponible dans ce navigateur');return}try{speechSynthesis.cancel();speechSynthesis.speak(mkU(t))}catch(e){toast('Audio indisponible')}}
 function readAll(){const t=state.texts.find(x=>x.id===lx.open);if(!t||!hasTTS)return;try{speechSynthesis.cancel();t.lines.forEach((l,i)=>{const u=mkU(l.zh);u.onstart=()=>markLine(i);if(i===t.lines.length-1)u.onend=()=>markLine(-1);speechSynthesis.speak(u)})}catch(e){toast('Audio indisponible')}}
 const markLine=i=>$$('.line').forEach((el,k)=>el.classList.toggle('speaking',k===i));
 function stopAudio(){try{if(hasTTS)speechSynthesis.cancel()}catch(e){}markLine(-1)}
 
+/* ---------- parler (reconnaissance vocale) ---------- */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const MIC='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"/></svg>';
+const micBtn=id=>SR?`<button class="mic" data-mic="${id}" aria-label="Répéter à voix haute" title="Répéter à voix haute">${MIC}</button>`:'';
+const micRow=id=>SR?`<div class="microw">${micBtn(id)}<span class="mut sm">Répète la phrase à voix haute</span></div><div class="spres" id="sp-${id}"></div>`:'';
+let recActive=null;
+function lcsMask(T,A){
+  const n=T.length,m=A.length,dp=Array.from({length:n+1},()=>new Array(m+1).fill(0));
+  const eq=(x,y)=>x===y||deAsc(x)===deAsc(y);
+  for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)dp[i][j]=eq(T[i],A[j])?dp[i+1][j+1]+1:Math.max(dp[i+1][j],dp[i][j+1]);
+  const mask=new Array(n).fill(false);let i=0,j=0;
+  while(i<n&&j<m){if(eq(T[i],A[j])){mask[i]=true;i++;j++}else if(dp[i+1][j]>=dp[i][j+1])i++;else j++}
+  return mask;
+}
+const sayToks=s=>isZh()?[...String(s||'')].filter(hasCJK):(nl(s).match(/[\p{L}\p{M}'’]+/gu)||[]);
+function scoreHtml(target,alts){
+  const tgt=cleanSay(target),T=sayToks(tgt);let best=null;
+  for(const a of alts){const m=lcsMask(T,sayToks(a)),sc=T.length?m.filter(Boolean).length/T.length:0;if(!best||sc>best.sc)best={a,m,sc}}
+  let i=0;
+  const parts=isZh()?[...tgt].map(c=>hasCJK(c)?`<span class="${best.m[i++]?'okw':'kow'}">${esc(c)}</span>`:esc(c)).join('')
+    :tgt.split(/([\p{L}\p{M}'’]+)/u).map((p,j)=>j%2===0?esc(p):`<span class="${best.m[i++]?'okw':'kow'}">${esc(p)}</span>`).join('');
+  const pct=Math.round(best.sc*100);
+  return `<p class="sp"><b class="${pct>=80?'okw':pct>=50?'midw':'kow'}">${pct} %</b> ${parts}</p><p class="mut sm">Compris : « ${esc(best.a)} »${pct<80?' · Les mots soulignés n\'ont pas été reconnus.':''}</p>`;
+}
+function listen(target,el){
+  if(!el)return;
+  if(!SR){el.innerHTML='<p class="mut sm">La reconnaissance vocale n\'est pas disponible dans ce navigateur.</p>';return}
+  if(recActive){try{recActive.abort()}catch(e){}recActive=null}
+  stopAudio();
+  let r;try{r=new SR()}catch(e){el.innerHTML='<p class="mut sm">Reconnaissance vocale indisponible ici.</p>';return}
+  recActive=r;r.lang=LG.tts;r.interimResults=false;r.maxAlternatives=3;r.continuous=false;
+  el.innerHTML='<p class="mut sm listening">Je t\'écoute… parle maintenant.</p>';
+  let got=false;
+  r.onresult=e=>{got=true;const alts=[...e.results[0]].map(a=>a.transcript);el.innerHTML=scoreHtml(target,alts)};
+  r.onerror=e=>{got=true;const m=e.error==='not-allowed'||e.error==='service-not-allowed'?'Accès au micro refusé : autorise-le dans les réglages du navigateur.':e.error==='no-speech'?'Je n\'ai rien entendu. Réessaie.':'Reconnaissance vocale impossible ici.';el.innerHTML=`<p class="mut sm">${m}</p>`};
+  r.onend=()=>{if(recActive===r)recActive=null;if(!got)el.innerHTML='<p class="mut sm">Je n\'ai rien entendu. Réessaie.</p>'};
+  try{r.start()}catch(e){el.innerHTML='<p class="mut sm">Reconnaissance vocale impossible ici.</p>'}
+}
+
 /* ---------- UI helpers ---------- */
 let tt=0;
 function toast(m){const el=$('#toast');el.textContent=m;el.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('show'),2600)}
 function tz(h){const ch=[...String(h||'')].filter(hasCJK);const c=ch.length<=1?'len1':ch.length===2?'len2':'len3';return `<div class="tzrow ${c}">${ch.map(x=>`<span class="tz">${esc(x)}</span>`).join('')}</div>`}
-const exHtml=w=>w.ex?`<div class="ex"><p class="exz"><span>${colorHz(w.ex,w.exPy)}</span>${playBtn(w.ex)}</p>${w.exPy?`<p class="exp">${esc(w.exPy)}</p>`:''}${w.exFr?`<p class="exf">${esc(w.exFr)}</p>`:''}</div>`:'';
+const exHtml=w=>!w.ex?'':isZh()?`<div class="ex"><p class="exz"><span>${colorHz(w.ex,w.exPy)}</span>${playBtn(w.ex)}</p>${w.exPy?`<p class="exp">${esc(w.exPy)}</p>`:''}${w.exFr?`<p class="exf">${esc(w.exFr)}</p>`:''}</div>`:`<div class="ex"><p class="exz lat"><span>${esc(w.ex)}</span>${playBtn(w.ex)}</p>${w.exFr?`<p class="exf">${esc(w.exFr)}</p>`:''}</div>`;
+function hlSentence(ex,w){const forms=formsOf(w.h).filter(f=>f.length>1).sort((a,b)=>b.length-a.length),low=nl(ex);for(const f of forms){const i=low.indexOf(nl(f));if(i>=0)return esc(ex.slice(0,i))+`<mark class="hl">${esc(ex.slice(i,i+f.length))}</mark>`+esc(ex.slice(i+f.length))}return esc(ex)}
 function confirmBtn(btn,label,run){if(btn.dataset.c!=='1'){btn.dataset.c='1';const old=btn.textContent;btn.textContent=label;setTimeout(()=>{if(btn.isConnected){btn.dataset.c='';btn.textContent=old}},3000);return}run()}
 async function copyText(text,ta){try{await navigator.clipboard.writeText(text);toast('Copié');return}catch(e){}try{if(ta){ta.focus();ta.select();if(document.execCommand('copy')){toast('Copié');return}}}catch(e){}toast('Copie bloquée : sélectionne le texte et copie-le à la main')}
 let dlNS=null;const inViewer=!!(window.claude&&window.claude.use);
 if(inViewer){$$('[data-act=dl]').forEach(b=>{b.hidden=true});try{window.claude.use('downloads').then(ns=>{dlNS=ns;if(ns)$$('[data-act=dl]').forEach(b=>{b.hidden=false})}).catch(()=>{})}catch(e){}}
 function download(name,text){
   if(dlNS){dlNS.save({filename:name,data:text}).then(r=>{if(r&&r.status==='saved')toast('Fichier enregistré')}).catch(e=>{const c=e&&e.code;toast(c==='declined'?'Téléchargement annulé':c==='host_unavailable'?'Enregistrement impossible dans cette appli : utilise Copier':'Téléchargement impossible ici : utilise Copier')});return}
-  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:name.endsWith('.json')?'application/json':'text/markdown'}));a.download=name;document.body.appendChild(a);a.click();a.remove();toast("Téléchargement lancé. S'il ne démarre pas, utilise Copier.")}catch(e){toast('Téléchargement bloqué : utilise Copier')}}
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:name.endsWith('.json')?'application/json':'text/markdown'}));a.download=name;document.body.appendChild(a);a.click();a.remove();toast("Téléchargement lancé. S'il ne démarre pas, utilise Copier.")}catch(e){toast('Téléchargement bloqué : utilise Copier')}
+}
 function updStreak(){const n=streak();$('#streak').textContent=n?`Série : ${plural(n,'jour')}`:''}
 
-/* ---------- Lecture : segmentation + pinyin progressif ---------- */
-let HSK={};try{HSK=JSON.parse($('#hsk').textContent)}catch(e){HSK={}}
+/* ---------- lecture : mandarin (pinyin progressif) ---------- */
 function hskFind(t){for(const lv of ['1','2']){const r=(HSK[lv]||[]).find(x=>x[0]===t);if(r)return {lv,py:r[1],gl:r[2]}}return null}
 const knownRead=w=>w.statut==='acquis'||((state.cards[w.h+'|rec']||{}).iv||0)>=7;
 function dict(){const m=new Map();for(const n of state.names)m.set(n.h,{n});for(const w of state.words)m.set(w.h,{w});return m}
@@ -723,13 +1036,39 @@ function rubyHtml(zh,py,mode,hl,D,tap){
   }
   return {html,al,n,kn};
 }
+/* ---------- lecture : allemand / anglais ---------- */
+function latinIndex(){const m=new Map();for(const n of state.names)m.set(nl(baseOf(n.h)),{n});for(const w of state.words)for(const f of formsOf(w.h)){const k=nl(f);if(k&&!m.has(k))m.set(k,{w})}return m}
+function latinHtml(line,I,tap){
+  let n=0,kn=0;
+  const html=String(line||'').split(/([\p{L}\p{M}][\p{L}\p{M}'’-]*)/u).map((p,i)=>{
+    if(i%2===0)return esc(p);
+    n++;const hit=I.get(nl(p));if(hit)kn++;
+    const g=hit&&hit.w&&LG.code==='de'?gender(hit.w.h):'';
+    return `<span class="tok${hit?'':' unk'}${g?' g-'+g:''}"${tap===false?'':` data-tap="${esc(p)}"`}>${esc(p)}</span>`;
+  }).join('');
+  return {html,n,kn};
+}
+function coreFind(t){const k=nl(t);return CORE.find(r=>formsOf(r[0]).some(f=>nl(f)===k))||null}
+function coreWordMap(){const M=new Map();for(const w of state.words)for(const f of formsOf(w.h))M.set(nl(f),w);return M}
+function coreStats(){const M=coreWordMap();let s=0,a=0;for(const r of CORE){const w=formsOf(r[0]).map(f=>M.get(nl(f))).find(Boolean);if(w){s++;if(isAcq(w))a++}}return {n:CORE.length,s,a}}
+function coreNext(k){const M=coreWordMap();return CORE.filter(r=>!formsOf(r[0]).some(f=>M.has(nl(f)))).slice(0,k)}
+function hskStats(lv){const L=HSK[lv]||[],W=new Map(state.words.map(w=>[w.h,w]));let s=0,a=0;for(const r of L){const w=W.get(r[0]);if(w){s++;if(isAcq(w))a++}}return {n:L.length,s,a}}
+const peekEnd=`<span></span><button class="lnk" data-act="peek-close" style="grid-column:2/4;justify-self:end">Fermer</button>`;
 function showPeek(t,py){
-  const hit=dict().get(t),el=$('#peek');let p=py||'',s='',b='';
-  if(hit&&hit.w){const w=hit.w,a=isAcq(w);p=w.py;s=w.sens;b=`<span class="badge${a?' acq':''}">${a?'acquis':'en cours'}</span>`}
-  else if(hit&&hit.n){p=hit.n.py;s=hit.n.sens+' (nom propre)'}
-  else{const hk=hskFind(t);if(!p&&hk)p=hk.py;s=hk?`Pas encore dans ta liste. HSK ${hk.lv}, en anglais : ${hk.gl}`:'Pas encore dans ta liste de mots.'}
-  el.innerHTML=`<span class="pz">${colorHz(t,p)}</span><span class="pp">${colorPy(p)} ${b}</span>${playBtn(t)}<span class="ps">${esc(s)}</span><span></span><button class="lnk" data-act="peek-close" style="grid-column:2/4;justify-self:end">Fermer</button>`;
-  el.hidden=false;
+  const el=$('#peek');let html='';
+  if(isZh()){
+    const hit=dict().get(t);let p=py||'',s='',b='';
+    if(hit&&hit.w){const w=hit.w,a=isAcq(w);p=w.py;s=w.sens;b=`<span class="badge${a?' acq':''}">${a?'acquis':'en cours'}</span>`}
+    else if(hit&&hit.n){p=hit.n.py;s=hit.n.sens+' (nom propre)'}
+    else{const hk=hskFind(t);if(!p&&hk)p=hk.py;s=hk?`Pas encore dans ta liste. HSK ${hk.lv}, en anglais : ${hk.gl}`:'Pas encore dans ta liste de mots.'}
+    html=`<span class="pz">${colorHz(t,p)}</span><span class="pp">${colorPy(p)} ${b}</span>${playBtn(t)}<span class="ps">${esc(s)}</span>`;
+  }else{
+    const hit=latinIndex().get(nl(t));
+    if(hit&&hit.w){const w=hit.w,a=isAcq(w);html=`<span class="pz lat">${wordHtml(w.h)}</span><span class="pp">${w.pl?esc('Pluriel : '+w.pl)+' ':''}<span class="badge${a?' acq':''}">${a?'acquis':'en cours'}</span></span>${playBtn(w.h)}<span class="ps">${esc(w.sens)}</span>`}
+    else if(hit&&hit.n)html=`<span class="pz lat">${esc(hit.n.h)}</span><span class="pp">nom propre</span>${playBtn(t)}<span class="ps">${esc(hit.n.sens)}</span>`;
+    else{const c=LG.code==='de'?coreFind(t):null;html=`<span class="pz lat">${c?wordHtml(c[0]):esc(t)}</span><span class="pp">${c&&c[1]?esc('Pluriel : '+c[1]):''}</span>${playBtn(t)}<span class="ps">${c?'Pas encore dans ta liste. Sens : '+esc(c[2]):'Pas encore dans ta liste.'}</span>`}
+  }
+  el.innerHTML=html+peekEnd;el.hidden=false;
 }
 const hidePeek=()=>{const el=$('#peek');if(el)el.hidden=true};
 
@@ -745,22 +1084,24 @@ function renderReview(){
   }
 }
 function cardHtml(key){
-  const [h,d]=key.split('|'),w=findWord(h),c=state.cards[key];
-  const ask={rec:'Que veut dire ce mot ?',prod:'Comment dit-on en chinois ?',ctx:'Que veut dire la phrase ?',aud:"Qu'est-ce que tu entends ?"}[d];
+  const [h,d]=key.split('|'),w=findWord(h),c=state.cards[key],zh=isZh();
+  const ask={rec:'Que veut dire ce mot ?',prod:`Comment dit-on ${LG.inName} ?`,ctx:'Que veut dire la phrase ?',aud:"Qu'est-ce que tu entends ?"}[d];
   const badge=!c?'<span class="badge new">Nouveau</span>':!c.iv?'<span class="badge new">Encore une fois</span>':'';
-  let front=d==='rec'?tz(w.h)+(S().pyFront?`<p class="py">${colorPy(w.py)}</p>`:'')
-    :d==='prod'?`<p class="prompt">${esc(w.sens)}</p>`
-    :d==='ctx'?`<p class="sent">${rubyHtml(w.ex,w.exPy,'auto',w.h,null,false).html}</p>${playBtn(w.ex)}`
-    :playBtn(w.h,true);
+  let front;
+  if(d==='rec')front=zh?tz(w.h)+(S().pyFront?`<p class="py">${colorPy(w.py)}</p>`:''):`<p class="wbig">${wordHtml(w.h)}</p>`;
+  else if(d==='prod')front=`<p class="prompt">${esc(w.sens)}</p>`;
+  else if(d==='ctx')front=(zh?`<p class="sent">${rubyHtml(w.ex,w.exPy,'auto',w.h,null,false).html}</p>`:`<p class="sent lat">${hlSentence(w.ex,w)}</p>`)+playBtn(w.ex);
+  else front=playBtn(w.h,true);
   let mid='';const typing=d==='prod'||d==='aud';
-  if(!rs.shown){if(typing)mid=`<input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ta réponse (facultatif) : 学生, xuésheng ou xue2sheng" value="${esc(rs.typed)}">`}
+  if(!rs.shown){if(typing)mid=`<input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ta réponse (facultatif) : ${esc(LG.ph)}" value="${esc(rs.typed)}">`}
   else{
     const fb=typing?checkAnswer(rs.typed,w):null;
-    const fbt={ok:'Juste !',tone:'Pinyin juste, mais ton(s) faux',ko:`Pas tout à fait : tu as écrit « ${esc(rs.typed)} »`};
+    const fbt={ok:'Juste !',tone:'Pinyin juste, mais ton(s) faux',art:`Mot juste, mais vérifie l'article : ${esc(w.h)}`,ko:`Pas tout à fait : tu as écrit « ${esc(rs.typed)} »`};
     const lee=isLeech(w)?`<p class="leech">Mot coriace : raté ${leechFails(w)} fois. Relis l'astuce et invente ta propre image mentale.</p>`:'';
     const tip=w.astuce?`<p class="tip">Astuce : ${esc(w.astuce)}</p>`:'';
-    if(d==='ctx')mid=`<div class="back in">${w.exPy?`<p class="exp">${esc(w.exPy)}</p>`:''}<p class="sens">${esc(w.exFr)}</p><p class="py"><span class="hzs">${colorHz(w.h,w.py)}</span> ${colorPy(w.py)} : ${esc(w.sens)} ${playBtn(w.h)}</p>${lee}${tip}</div>`;
-    else mid=`<div class="back in">${d!=='rec'?tz(w.h):''}${fb?`<p class="fb ${fb}">${fbt[fb]}</p>`:''}<p class="py">${colorPy(w.py)} ${playBtn(w.h)}</p>${d!=='prod'?`<p class="sens">${esc(w.sens)}</p>`:''}${lee}${exHtml(w)}${tip}</div>`;
+    const pl=!zh&&w.pl?`<p class="mut">Pluriel : ${esc(w.pl)}</p>`:'';
+    if(d==='ctx')mid=`<div class="back in">${zh&&w.exPy?`<p class="exp">${esc(w.exPy)}</p>`:''}<p class="sens">${esc(w.exFr)}</p><p class="py">${zh?`<span class="hzs">${colorHz(w.h,w.py)}</span> ${colorPy(w.py)}`:wordHtml(w.h)} : ${esc(w.sens)} ${playBtn(w.h)}</p>${pl}${lee}${tip}${micRow('ex')}</div>`;
+    else mid=`<div class="back in">${d!=='rec'?(zh?tz(w.h):`<p class="wbig">${wordHtml(w.h)}</p>`):''}${fb?`<p class="fb ${fb==='art'?'tone':fb}">${fbt[fb]}</p>`:''}<p class="py">${zh?colorPy(w.py)+' ':''}${playBtn(w.h)}</p>${pl}${d!=='prod'?`<p class="sens">${esc(w.sens)}</p>`:''}${lee}${exHtml(w)}${w.ex?micRow('ex'):''}${tip}</div>`;
   }
   const ctl=rs.shown?`<div class="grades">${['Raté','Difficile','Bien','Facile'].map((l,k)=>`<button class="g g${k+1}" data-act="grade" data-g="${k+1}"><span>${l}</span><small>${preview(key,k+1)}</small></button>`).join('')}</div><p class="keys">Clavier : 1, 2, 3 ou 4</p>`:`<button class="btn wide" data-act="reveal">Afficher la réponse</button><p class="keys">Clavier : Espace ou Entrée</p>`;
   return `<article class="card"><div class="chead"><span>${esc(ask)} ${badge}</span><span class="num">Reste ${rs.q.length-rs.i}</span></div><div class="bar"><i style="width:${Math.round(rs.i/rs.q.length*100)}%"></i></div><div class="face">${front}${mid}</div>${ctl}</article>`;
@@ -768,20 +1109,21 @@ function cardHtml(key){
 function doneHtml(){
   const nx=nextDue(),waiting=state.words.some(w=>!state.cards[w.h+'|rec']);
   let m='';
-  if(!state.words.length)m=`<p class="big">Aucun mot pour l'instant.</p><p>Colle ton fichier vocabulaire.md dans <a href="#donnees" data-tab="donnees">Données</a>.</p>`;
+  if(!state.words.length)m=`<p class="big">Aucun mot pour l'instant.</p><p>Importe un récap de session dans <a href="#donnees" data-tab="donnees">Données</a>.</p>`;
   else{
     m=`<p class="big">${rs.total?`Bien joué : ${plural(rs.done,'réponse')}, dont ${plural(rs.fails,'ratée')}.`:"Tout est à jour."}</p>`;
     if(nx)m+=`<p>Prochaine révision : <b>${nx.label}</b>, ${plural(nx.n,'carte')}.</p>`;
     if(waiting&&!newLeft())m+=`<p class="mut">Limite de ${S().newPerDay} nouveaux mots atteinte aujourd'hui (réglable dans Données).</p>`;
   }
-  return `<article class="card done"><div class="face">${tz('好')}${m}<div class="row center"><a class="btn" href="#quiz" data-tab="quiz">Faire un quiz</a><a class="btn ghost" href="#lire" data-tab="lire">Relire un texte</a></div></div></article>`;
+  const pic=isZh()?tz('好'):`<p class="wbig">${LG.code==='de'?'Gut gemacht!':'Well done!'}</p>`;
+  return `<article class="card done"><div class="face">${pic}${m}<div class="row center"><a class="btn" href="#quiz" data-tab="quiz">Faire un quiz</a><a class="btn ghost" href="#lire" data-tab="lire">Relire un texte</a></div></div></article>`;
 }
-function hskStats(lv){const L=HSK[lv]||[],W=new Map(state.words.map(w=>[w.h,w]));let s=0,a=0;for(const r of L){const w=W.get(r[0]);if(w){s++;if(isAcq(w))a++}}return {n:L.length,s,a}}
-function meterHtml(lv){const x=hskStats(lv);if(!x.n)return '';return `<div><p class="lab">HSK 3.0, niveau ${lv}</p><div class="meter" role="img" aria-label="${x.s} mots vus sur ${x.n}"><i class="a" style="width:${x.a/x.n*100}%"></i><i class="s" style="width:${(x.s-x.a)/x.n*100}%"></i></div><p class="mut sm" style="margin-top:4px">${x.s} / ${x.n} mots vus, dont ${x.a} acquis</p></div>`}
+function meterBox(label,x){if(!x.n)return '';return `<div><p class="lab">${esc(label)}</p><div class="meter" role="img" aria-label="${x.s} mots vus sur ${x.n}"><i class="a" style="width:${x.a/x.n*100}%"></i><i class="s" style="width:${(x.s-x.a)/x.n*100}%"></i></div><p class="mut sm" style="margin-top:4px">${x.s} / ${x.n} mots vus, dont ${x.a} acquis</p></div>`}
 function panelHtml(){
-  const t=today(),acq=state.words.filter(isAcq).length,due=dueKeys().length,L=state.log[t]||{},n=streak();
+  const t=today(),acq=state.words.filter(isAcq).length,due=dueKeys().length,L=state.log[t]||{},n=streak(),u=LG.unit;
   let heat='';for(let d=t-27;d<=t;d++){const x=state.log[d]||{},c=(x.rev||0)+(x.quiz||0);heat+=`<i class="l${c===0?0:c<10?1:c<30?2:3}${d===t?' td':''}" title="${dstr(d)} : ${c}"></i>`}
-  return `<aside class="panel"><div class="stats"><div class="stat"><b>${n}</b><span>${n>1?'jours':'jour'} de suite</span></div><div class="stat"><b>${due}</b><span>${due>1?'cartes dues':'carte due'}</span></div><div class="stat"><b>${state.words.length-acq}</b><span>mots en cours</span></div><div class="stat"><b>${acq}</b><span>${acq>1?'mots acquis':'mot acquis'}</span></div></div>${meterHtml('1')}${meterHtml('2')}<div><p class="lab">Activité des 4 dernières semaines</p><div class="heat">${heat}</div></div><p class="mut sm">Nouveaux mots aujourd'hui : ${L.new||0} / ${S().newPerDay}</p></aside>`;
+  const meters=isZh()?meterBox('HSK 3.0, niveau 1',hskStats('1'))+meterBox('HSK 3.0, niveau 2',hskStats('2')):LG.code==='de'?meterBox(`Socle de ${CORE.length} mots fréquents`,coreStats()):'';
+  return `<aside class="panel"><div class="stats"><div class="stat"><b>${n}</b><span>${n>1?'jours':'jour'} de suite</span></div><div class="stat"><b>${due}</b><span>${due>1?'cartes dues':'carte due'}</span></div><div class="stat"><b>${state.words.length-acq}</b><span>${LG.enc}</span></div><div class="stat"><b>${acq}</b><span>${LG.acq}</span></div></div>${meters}<div><p class="lab">Activité des 4 dernières semaines</p><div class="heat">${heat}</div></div><p class="mut sm">${LG.nw} aujourd'hui : ${L.new||0} / ${S().newPerDay}</p></aside>`;
 }
 function reveal(){
   if(!rs||!rs.q[rs.i]||rs.shown)return;const a=$('#ans');rs.typed=a?a.value:'';rs.shown=true;renderReview();
@@ -790,6 +1132,7 @@ function reveal(){
 }
 function grade(g){
   const key=rs.q[rs.i];if(!key||!rs.shown)return;
+  if(recActive){try{recActive.abort()}catch(e){}recActive=null}
   let c=state.cards[key];if(!c){c=state.cards[key]={iv:0,ease:2.5,reps:0,lapses:0,fails:0,step:0,due:today(),first:today()};if(key.endsWith('|rec'))bump('new')}
   const r=schedule(c,g);
   if(r==='again'){rs.q.splice(Math.min(rs.q.length,rs.i+4),0,key);rs.fails++}
@@ -798,9 +1141,10 @@ function grade(g){
 }
 
 /* ---------- Quiz ---------- */
-const QT={mix:'Mélange',sens:'Sens',hanzi:'Caractères',ton:'Tons écrits',oreille:"Tons à l'oreille",ecoute:'Écoute'};
+const QTS={zh:{mix:'Mélange',sens:'Sens',hanzi:'Caractères',ton:'Tons écrits',oreille:"Tons à l'oreille",ecoute:'Écoute'},de:{mix:'Mélange',sens:'Sens',mot:'Mot allemand',genre:'der / die / das',ecoute:'Écoute'},en:{mix:'Mélange',sens:'Sens',mot:'Expression',ecoute:'Écoute'}};
 const EAR=[['妈','麻','马','骂','ma'],['八','拔','把','爸','ba'],['衣','姨','椅','意','yi'],['汤','糖','躺','烫','tang'],['通','同','桶','痛','tong'],['飞','肥','匪','费','fei'],['呼','湖','虎','户','hu'],['温','文','稳','问','wen'],['七','骑','起','气','qi'],['诗','十','史','是','shi'],['屋','无','五','雾','wu'],['烟','盐','眼','宴','yan'],['猪','竹','主','住','zhu']];
 const ORD=['1er','2e','3e','4e'];
+const GCLS={der:'g-m',die:'g-f',das:'g-n'};
 const toneLabel=py=>{const t=sylls(py).filter(s=>s.syl).map(s=>s.tone);return t.length===1?(t[0]===5?'ton neutre':ORD[t[0]-1]+' ton'):t.map(x=>x===5?'neutre':x).join(' + ')};
 function earOk(w){const t=sylls(w.py).filter(s=>s.syl).map(s=>s.tone);if(!t.length)return false;for(let i=1;i<t.length;i++)if(t[i]===3&&t[i-1]===3)return false;return !([...w.h].length>1&&/[不一]/.test(w.h))}
 function makeEarQ(ws){
@@ -810,15 +1154,27 @@ function makeEarQ(ws){
   return {h:null,zh:s[t],say:s[t],ty:'oreille',set:true,opts:[1,2,3,4].map(k=>markAt(b,i,k)),ans:t,pick:null};
 }
 function startQuiz(type){
-  const ws=state.words.filter(w=>w.h&&w.sens&&w.py);qz={type,i:0,score:0,missed:[],qs:[]};
-  if(type==='oreille'){if(hasTTS)for(let k=0;k<10;k++)qz.qs.push(makeEarQ(ws));return}
+  const zh=isZh(),ws=state.words.filter(w=>w.h&&w.sens&&(!zh||w.py));qz={type,i:0,score:0,missed:[],qs:[]};
+  if(zh){
+    if(type==='oreille'){if(hasTTS)for(let k=0;k<10;k++)qz.qs.push(makeEarQ(ws));return}
+    if(!ws.length)return;
+    const base=ws.length>=4?['sens','hanzi','ton']:['ton'];const mixB=[...base];
+    if(hasTTS){if(ws.length>=4)base.push('ecoute');if(voices.length){if(ws.length>=4)mixB.push('ecoute');mixB.push('oreille')}}
+    const pool=shuffle([...ws]);
+    for(let k=0;k<10;k++){const w=pool[k%pool.length];let ty=type==='mix'?mixB[Math.floor(Math.random()*mixB.length)]:type;if(!base.includes(ty)&&ty!=='oreille')ty=base[0];qz.qs.push(ty==='oreille'?makeEarQ(ws):makeQ(w,ty,ws))}
+    return;
+  }
   if(!ws.length)return;
-  const base=ws.length>=4?['sens','hanzi','ton']:['ton'];const mixB=[...base];
-  if(hasTTS){if(ws.length>=4)base.push('ecoute');if(voices.length){if(ws.length>=4)mixB.push('ecoute');mixB.push('oreille')}}
-  const pool=shuffle([...ws]);
-  for(let k=0;k<10;k++){const w=pool[k%pool.length];let ty=type==='mix'?mixB[Math.floor(Math.random()*mixB.length)]:type;if(!base.includes(ty)&&ty!=='oreille')ty=base[0];qz.qs.push(ty==='oreille'?makeEarQ(ws):makeQ(w,ty,ws))}
+  const nouns=LG.code==='de'?ws.filter(w=>gender(w.h)):[];
+  const base=[];if(ws.length>=4)base.push('sens','mot');if(nouns.length)base.push('genre');const mixB=[...base];
+  if(hasTTS&&ws.length>=4){base.push('ecoute');if(voices.length)mixB.push('ecoute')}
+  if(!base.length)return;
+  const pool=shuffle([...ws]),np=shuffle([...nouns]);
+  const N=type==='genre'?Math.min(10,Math.max(2,np.length*2)):10;
+  for(let k=0;k<N;k++){let ty=type==='mix'?mixB[Math.floor(Math.random()*mixB.length)]:type;if(!base.includes(ty))ty=base[0];const w=ty==='genre'?np[k%np.length]:pool[k%pool.length];qz.qs.push(makeQ(w,ty,ws))}
 }
 function makeQ(w,ty,ws){
+  if(ty==='genre'){const a=['der','die','das'];return {h:w.h,say:w.h,ty,opts:a,ans:a.indexOf(String(w.h).split(/\s/)[0].toLowerCase()),pick:null}}
   const o=ws.filter(x=>x.h!==w.h);let right,opts;
   if(ty==='sens'){right=w.sens;opts=uniq(shuffle(o.map(x=>x.sens))).filter(s=>s!==right).slice(0,3)}
   else if(ty==='ton'){right=w.py;opts=toneVariants(w.py).slice(0,3);if(!opts.length&&o.length)return makeQ(w,'sens',ws)}
@@ -826,22 +1182,29 @@ function makeQ(w,ty,ws){
   const all=shuffle([right,...opts]);return {h:w.h,say:w.h,ty,opts:all,ans:all.indexOf(right),pick:null};
 }
 function renderQuiz(){
-  const v=$('#v-quiz');if(!qz)startQuiz('mix');
+  const v=$('#v-quiz'),zh=isZh(),QT=QTS[LG.code];if(!qz)startQuiz('mix');
   const chips=`<div class="chips">${Object.entries(QT).map(([k,l])=>`<button class="chip${qz.type===k?' on':''}" data-act="quiz-type" data-t="${k}">${l}</button>`).join('')}</div>`;
-  if(!qz.qs.length){v.innerHTML=`<h2 class="vt">Quiz</h2>${chips}<p>${qz.type==='oreille'?"L'audio n'est pas disponible dans ce navigateur.":`Ajoute d'abord des mots dans l'onglet <a href="#donnees" data-tab="donnees">Données</a>.`}</p>`;return}
+  if(!qz.qs.length){v.innerHTML=`<h2 class="vt">Quiz</h2>${chips}<p>${qz.type==='oreille'?"L'audio n'est pas disponible dans ce navigateur.":qz.type==='genre'?'Il faut au moins un nom avec son article.':`Il faut au moins 4 ${LG.unit} pour ce quiz. Ajoute-en via une session (onglet <a href="#donnees" data-tab="donnees">Données</a>).`}</p>`;return}
   if(qz.i>=qz.qs.length){
     const miss=uniq(qz.missed).map(findWord).filter(Boolean);
-    v.innerHTML=`<h2 class="vt">Quiz</h2>${chips}<article class="card qcard"><div class="face"><p class="score">${qz.score} / ${qz.qs.length}</p><p class="big">${miss.length?plural(miss.length,'mot')+' à retravailler':qz.score===qz.qs.length?'Sans faute.':'Continue à entraîner ton oreille.'}</p>${miss.length?`<ul class="miss">${miss.map(w=>`<li><span class="hzs">${esc(w.h)}</span> ${colorPy(w.py)} : ${esc(w.sens)}</li>`).join('')}</ul>`:''}<div class="row center">${miss.length?'<button class="btn" data-act="quiz-requeue">Remettre ces mots en révision</button>':''}<button class="btn ghost" data-act="quiz-new">Nouveau quiz</button></div></div></article>`;
+    v.innerHTML=`<h2 class="vt">Quiz</h2>${chips}<article class="card qcard"><div class="face"><p class="score">${qz.score} / ${qz.qs.length}</p><p class="big">${miss.length?plural(miss.length,'mot')+' à retravailler':qz.score===qz.qs.length?'Sans faute.':'Continue à entraîner ton oreille.'}</p>${miss.length?`<ul class="miss">${miss.map(w=>`<li>${zh?`<span class="hzs">${esc(w.h)}</span> ${colorPy(w.py)}`:wordHtml(w.h)} : ${esc(w.sens)}</li>`).join('')}</ul>`:''}<div class="row center">${miss.length?'<button class="btn" data-act="quiz-requeue">Remettre ces mots en révision</button>':''}<button class="btn ghost" data-act="quiz-new">Nouveau quiz</button></div></div></article>`;
     return;
   }
   const q=qz.qs[qz.i],w=(q.h&&findWord(q.h))||{h:q.zh||q.h||'',py:q.set?q.opts[q.ans]:'',sens:''},done=q.pick!=null,ear=q.ty==='oreille';
-  const ask={sens:'Que veut dire ce mot ?',hanzi:'Quel est le mot chinois ?',ton:'Quelle est la bonne prononciation ?',ecoute:'Quel mot entends-tu ?',oreille:'Écoute : quel est le ton ?'}[q.ty];
-  const prompt=q.ty==='sens'?tz(w.h):q.ty==='hanzi'?`<p class="prompt">${esc(w.sens)}</p>`:q.ty==='ton'?tz(w.h)+`<p class="sens">${esc(w.sens)}</p>`:playBtn(q.say||w.h,true)+(ear?'<p class="mut">Réécoute autant que tu veux.</p>':'');
-  const opts=q.opts.map((o,i)=>{let c='opt'+(q.ty==='hanzi'||q.ty==='ecoute'?' hz':'');if(done){if(i===q.ans)c+=' ok';else if(i===q.pick)c+=' ko'}const lab=ear?`<small>${q.set?ORD[i]+' ton':esc(toneLabel(o))}</small>`:'';return `<button class="${c}" data-act="quiz-pick" data-i="${i}"${done?' disabled':''}><kbd>${i+1}</kbd><span>${esc(o)}</span>${lab}</button>`}).join('');
+  const ask={sens:'Que veut dire ce mot ?',hanzi:'Quel est le mot chinois ?',mot:`Comment dit-on ${LG.inName} ?`,genre:"Quel est l'article ?",ton:'Quelle est la bonne prononciation ?',ecoute:'Quel mot entends-tu ?',oreille:'Écoute : quel est le ton ?'}[q.ty];
+  const prompt=q.ty==='sens'?(zh?tz(w.h):`<p class="wbig">${wordHtml(w.h)}</p>`)
+    :(q.ty==='hanzi'||q.ty==='mot')?`<p class="prompt">${esc(w.sens)}</p>`
+    :q.ty==='ton'?tz(w.h)+`<p class="sens">${esc(w.sens)}</p>`
+    :q.ty==='genre'?`<p class="wbig">${esc(baseOf(w.h))}</p><p class="sens">${esc(w.sens)}</p>`
+    :playBtn(q.say||w.h,true)+(ear?'<p class="mut">Réécoute autant que tu veux.</p>':'');
+  const opts=q.opts.map((o,i)=>{let c='opt'+(zh&&(q.ty==='hanzi'||q.ty==='ecoute')?' hz':'');if(done){if(i===q.ans)c+=' ok';else if(i===q.pick)c+=' ko'}
+    const inner=q.ty==='genre'?`<span class="${GCLS[o]}">${o}</span>`:(!zh&&(q.ty==='mot'||q.ty==='ecoute'))?wordHtml(o):`<span>${esc(o)}</span>`;
+    const lab=ear?`<small>${q.set?ORD[i]+' ton':esc(toneLabel(o))}</small>`:'';
+    return `<button class="${c}" data-act="quiz-pick" data-i="${i}"${done?' disabled':''}><kbd>${i+1}</kbd>${inner}${lab}</button>`}).join('');
   const ok=q.pick===q.ans;
-  const info=q.set?`<span class="hzs">${esc(q.zh)}</span> ${colorPy(q.opts[q.ans])} (${ORD[q.ans]} ton)`:`<span class="hzs">${esc(w.h)}</span> ${colorPy(w.py)} : ${esc(w.sens)}`;
+  const info=q.set?`<span class="hzs">${esc(q.zh)}</span> ${colorPy(q.opts[q.ans])} (${ORD[q.ans]} ton)`:zh?`<span class="hzs">${esc(w.h)}</span> ${colorPy(w.py)} : ${esc(w.sens)}`:`${wordHtml(w.h)} : ${esc(w.sens)}`;
   const fb=done?`<div class="qfb ${ok?'ok':'ko'}"><p><b>${ok?'Juste !':'Raté.'}</b> ${info} ${playBtn(q.say||w.h)}</p><button class="btn" data-act="quiz-next">${qz.i+1<qz.qs.length?'Suivant':'Voir le score'}</button></div>`:'';
-  v.innerHTML=`<h2 class="vt">Quiz</h2>${chips}<article class="card qcard"><div class="chead"><span>${ask}</span><span class="num">${qz.i+1} / ${qz.qs.length} · ${plural(qz.score,'juste')}</span></div><div class="bar"><i style="width:${qz.i/qz.qs.length*100}%"></i></div><div class="face">${prompt}</div><div class="opts">${opts}</div>${fb}</article>`;
+  v.innerHTML=`<h2 class="vt">Quiz</h2>${chips}<article class="card qcard"><div class="chead"><span>${ask}</span><span class="num">${qz.i+1} / ${qz.qs.length} · ${plural(qz.score,'juste')}</span></div><div class="bar"><i style="width:${qz.i/qz.qs.length*100}%"></i></div><div class="face">${prompt}</div><div class="opts${q.ty==='genre'?' three':''}">${opts}</div>${fb}</article>`;
   if(!done&&(q.ty==='ecoute'||ear)&&qz.auto!==qz.i){qz.auto=qz.i;speak(q.say||w.h)}
 }
 function pick(i){const q=qz.qs[qz.i];if(!q||q.pick!=null)return;q.pick=i;if(i===q.ans)qz.score++;else if(q.h)qz.missed.push(q.h);bump('quiz');save();renderQuiz();updStreak();speak(q.say||q.h)}
@@ -849,88 +1212,154 @@ function pick(i){const q=qz.qs[qz.i];if(!q||q.pick!=null)return;q.pick=i;if(i===
 /* ---------- Lire ---------- */
 const dispTitle=t=>t.titre.replace(/^session\s*\d+\s*[—–:-]\s*/i,'')||t.titre;
 function renderRead(){
-  const v=$('#v-lire'),T=[...state.texts].sort((a,b)=>(b.session||0)-(a.session||0));
+  const v=$('#v-lire'),zh=isZh(),T=[...state.texts].sort((a,b)=>(b.session||0)-(a.session||0));
   if(!lx.init){lx.init=true;if(T.length)lx.open=T[0].id}
   const t=state.texts.find(x=>x.id===lx.open);
   if(t){
-    const D=dict();let n=0,kn=0;
-    const lines=t.lines.map(l=>{const r=rubyHtml(l.zh,l.py,lx.pm,null,D);n+=r.n;kn+=r.kn;return `<div class="line">${playBtn(l.zh)}<div><p class="lz">${r.html}</p>${!r.al&&lx.pm!=='none'&&l.py?`<p class="lp">${esc(l.py)}</p>`:''}<p class="lf">${esc(l.fr)}</p></div></div>`}).join('');
+    let n=0,kn=0;const D=zh?dict():latinIndex();
+    const lines=t.lines.map((l,i)=>{const r=zh?rubyHtml(l.zh,l.py,lx.pm,null,D):latinHtml(l.zh,D);n+=r.n;kn+=r.kn;
+      return `<div class="line"><div class="lbtn">${playBtn(l.zh)}${micBtn(i)}</div><div><p class="lz${zh?'':' lat'}">${r.html}</p>${zh&&!r.al&&lx.pm!=='none'&&l.py?`<p class="lp">${esc(l.py)}</p>`:''}<p class="lf">${esc(l.fr)}</p><div class="spres" id="sp-${i}"></div></div></div>`}).join('');
     const cov=n?Math.round(kn/n*100):0;
-    const modes=`<div class="modes" role="group" aria-label="Pinyin"><span>Pinyin</span>${[['auto','Auto'],['all','Tout'],['none','Aucun']].map(([k,l])=>`<button class="${lx.pm===k?'on':''}" data-act="pm" data-m="${k}">${l}</button>`).join('')}</div>`;
-    v.innerHTML=`<p><button class="lnk" data-act="text-back">← Tous les textes</button></p><h2 class="vt">${esc(dispTitle(t))}</h2><p class="mut" style="margin:-10px 0 14px">${t.session?'Session '+t.session+' · ':''}${plural(t.lines.length,'ligne')} · ${cov} % de mots connus</p><div class="row tbar">${modes}<button class="chip${lx.fr?' on':''}" data-act="tog-fr">Français</button><button class="btn" data-act="read-all">Tout écouter</button><button class="btn ghost" data-act="stop">Stop</button></div><div class="lines${lx.fr?'':' hidefr'}">${lines}</div><p class="mut mt">Pinyin « Auto » : il disparaît des mots que tu reconnais bien (réussis en révision avec un intervalle d'au moins 7 jours). Touche un mot pour voir son sens et l'entendre.</p>`;
+    const modes=zh?`<div class="modes" role="group" aria-label="Pinyin"><span>Pinyin</span>${[['auto','Auto'],['all','Tout'],['none','Aucun']].map(([k,l])=>`<button class="${lx.pm===k?'on':''}" data-act="pm" data-m="${k}">${l}</button>`).join('')}</div>`:'';
+    const tip=zh?"Pinyin « Auto » : il disparaît des mots que tu reconnais bien (réussis en révision avec un intervalle d'au moins 7 jours). Touche un mot pour voir son sens et l'entendre."
+      :`Touche un mot pour voir son sens et l'entendre.${LG.code==='de'?' Les noms connus sont colorés selon leur genre : der en bleu, die en rouge, das en vert.':''}${SR?' Avec le micro, répète une phrase : l\'appli te montre ce qu\'elle a compris.':''}`;
+    v.innerHTML=`<p><button class="lnk" data-act="text-back">← Tous les textes</button></p><h2 class="vt">${esc(dispTitle(t))}</h2><p class="mut" style="margin:-10px 0 14px">${t.session?'Session '+t.session+' · ':''}${plural(t.lines.length,'ligne')}${LG.code!=='en'?` · ${cov} % de mots connus`:''}</p><div class="row tbar">${modes}<button class="chip${lx.fr?' on':''}" data-act="tog-fr">Français</button><button class="btn" data-act="read-all">Tout écouter</button><button class="btn ghost" data-act="stop">Stop</button></div><div class="lines${lx.fr?'':' hidefr'}">${lines}</div><p class="mut mt">${tip}</p>`;
     return;
   }
-  v.innerHTML=`<h2 class="vt">Textes</h2>${T.length?`<div class="texts">${T.map(t=>`<button class="tcard" data-act="text-open" data-id="${esc(t.id)}"><span class="badge">${t.session?'Session '+t.session:'Texte'}</span><b>${esc(dispTitle(t))}</b><span class="lz sm">${esc((t.lines[0]||{}).zh||'')}</span><span class="mut">${plural(t.lines.length,'ligne')}</span></button>`).join('')}</div>`:"<p>Aucun texte pour l'instant.</p>"}
-  <details class="box mt"><summary>Ajouter un texte</summary><form id="tform" class="form"><label>Titre *<input id="tf-t" required autocomplete="off"></label><label>Session<input id="tf-s" type="number" min="0" inputmode="numeric"></label><label class="full">Une ligne par phrase : chinois | pinyin | français<textarea id="tf-l" rows="6" required placeholder="你好！ | Nǐ hǎo! | Bonjour !"></textarea></label><div class="full row"><button class="btn" type="submit">Ajouter le texte</button></div></form></details>`;
+  v.innerHTML=`<h2 class="vt">Textes</h2>${T.length?`<div class="texts">${T.map(t=>`<button class="tcard" data-act="text-open" data-id="${esc(t.id)}"><span class="badge">${t.session?'Session '+t.session:'Texte'}</span><b>${esc(dispTitle(t))}</b><span class="lz sm${zh?'':' lat'}">${esc(cleanSay((t.lines[0]||{}).zh||''))}</span><span class="mut">${plural(t.lines.length,'ligne')}</span></button>`).join('')}</div>`:"<p>Aucun texte pour l'instant.</p>"}
+  <details class="box mt"><summary>Ajouter un texte</summary><form id="tform" class="form"><label>Titre *<input id="tf-t" required autocomplete="off"></label><label>Session<input id="tf-s" type="number" min="0" inputmode="numeric"></label><label class="full">Une ligne par phrase : ${zh?'chinois | pinyin | français':'texte | traduction'}<textarea id="tf-l" rows="6" required placeholder="${zh?'你好！ | Nǐ hǎo! | Bonjour !':LG.code==='de'?'Hallo! | Salut !':'Hello! | Bonjour !'}"></textarea></label><div class="full row"><button class="btn" type="submit">Ajouter le texte</button></div></form></details>`;
 }
 function addText(){
-  const title=$('#tf-t').value.trim(),s=toInt($('#tf-s').value);
-  const lines=$('#tf-l').value.split('\n').map(l=>l.split('|').map(x=>x.trim())).filter(p=>hasCJK(p[0])).map(p=>({zh:p[0],py:numToMarks(p[1]),fr:p[2]||''}));
-  if(!title||!lines.length){toast('Il faut un titre et au moins une ligne en chinois');return}
+  const zh=isZh(),title=$('#tf-t').value.trim(),s=toInt($('#tf-s').value);
+  const lines=$('#tf-l').value.split('\n').map(l=>l.split('|').map(x=>x.trim())).filter(p=>p[0]&&(!zh||hasCJK(p[0]))).map(p=>zh?{zh:p[0],py:numToMarks(p[1]),fr:p[2]||''}:{zh:p[0],py:'',fr:p[1]||''});
+  if(!title||!lines.length){toast('Il faut un titre et au moins une ligne');return}
   const t={id:'t'+Date.now().toString(36),titre:s?`Session ${s} — ${title}`:title,session:s,lines};
   state.texts.push(t);save();lx.open=t.id;renderRead();toast('Texte ajouté');
 }
 
 /* ---------- Mots ---------- */
-function renderWords(){
-  const q=norm(mx.q),raw=mx.q.trim(),all=state.words;
-  const list=all.filter(w=>{const a=isAcq(w);if(mx.f==='cours'&&a)return false;if(mx.f==='acquis'&&!a)return false;if(mx.f==='coriaces'&&!isLeech(w))return false;if(!q)return true;return w.h.includes(raw)||norm(w.py).replace(/\s/g,'').includes(q.replace(/\s/g,''))||norm(w.sens).includes(q)});
-  $('#wcount').textContent=`${plural(list.length,'mot')} sur ${all.length}`;
-  $$('#wf .chip').forEach(c=>c.classList.toggle('on',c.dataset.f===mx.f));
-  $('#wlist').innerHTML=list.length?list.map(w=>{const a=isAcq(w);return `<div class="wrow"><span class="wh">${colorHz(w.h,w.py)}</span><div><p class="wpy">${colorPy(w.py)} <span class="badge${a?' acq':''}">${a?'acquis':'en cours'}</span>${isLeech(w)?' <span class="badge lee">coriace</span>':''}${w.session?` <span class="badge">session ${w.session}</span>`:''}</p><p class="wsens">${esc(w.sens)}</p></div><div class="acts">${playBtn(w.h)}<button class="lnk" data-act="w-edit" data-h="${esc(w.h)}">Modifier</button><button class="lnk" data-act="w-del" data-h="${esc(w.h)}">Supprimer</button></div></div>`}).join(''):`<p class="mut" style="padding:14px 4px">${mx.f==='coriaces'?'Aucun mot coriace : un mot le devient après 4 échecs en révision.':'Aucun mot ne correspond.'}</p>`;
-  $('#names').innerHTML=state.names.length?`<h3 class="h3">Noms propres</h3><p class="mut" style="margin-bottom:10px">Pas révisés en cartes, juste pour mémoire.</p><div class="nlist">${state.names.map(n=>`<span class="nm"><span class="hzs">${esc(n.h)}</span> ${colorPy(n.py)} : ${esc(n.sens)}</span>`).join('')}</div>`:'';
-  const W=new Set(all.map(w=>w.h)),nx=(HSK['1']||[]).filter(r=>!W.has(r[0])).slice(0,10);
-  $('#hsknext').innerHTML=nx.length?`<h3 class="h3">Prochains mots du HSK 1, par fréquence</h3><p class="mut" style="margin-bottom:10px">Ils arriveront dans tes prochaines sessions. Sens en anglais, à titre indicatif.</p><div class="hskn">${nx.map(r=>`<span><b>${colorHz(r[0],r[1])}</b>${colorPy(r[1])}<small class="mut">${esc(r[2])}</small></span>`).join('')}</div>`:'';
+function formUI(){
+  const zh=isZh();
+  $('#lb-h span').textContent=LG.wordLabel;
+  $('#lb-py').hidden=!LG.pyLabel;$('#lb-py span').textContent=LG.pyLabel;$('#wf-py').placeholder=LG.pyPh;$('#wf-py').required=zh;
+  $('#lb-expy').hidden=!zh;$$('.zh-only').forEach(e=>{e.hidden=!zh});
+  $('#wq').placeholder=zh?'Chercher : caractère, pinyin ou sens':'Chercher un mot ou un sens';
+  if(!mx.edit)$('#wform-s').textContent=LG.code==='en'?'Ajouter une expression':'Ajouter un mot';
 }
-const WF={h:'h',py:'py',sens:'sens',ex:'ex',expy:'exPy',exfr:'exFr',astuce:'astuce',session:'session',statut:'statut'};
-function editWord(h){const w=findWord(h);if(!w)return;mx.edit=h;for(const k in WF)$('#wf-'+k).value=(k==='session'?(w.session||''):k==='statut'?(w.statut||'en cours'):(w[WF[k]]||''));$('#wform-s').textContent=`Modifier « ${w.h} »`;const d=$('#wform-d');d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'})}
-function resetForm(){mx.edit=null;$('#wform').reset();$('#wform-s').textContent='Ajouter un mot'}
+function renderWords(){
+  formUI();
+  const zh=isZh(),q=norm(mx.q),raw=mx.q.trim(),all=state.words;
+  const list=all.filter(w=>{const a=isAcq(w);if(mx.f==='cours'&&a)return false;if(mx.f==='acquis'&&!a)return false;if(mx.f==='coriaces'&&!isLeech(w))return false;if(!q)return true;return w.h.includes(raw)||norm(w.h).includes(q)||norm(w.py).replace(/\s/g,'').includes(q.replace(/\s/g,''))||norm(w.sens).includes(q)});
+  $('#wcount').textContent=`${list.length} sur ${all.length}`;
+  $$('#wf .chip').forEach(c=>c.classList.toggle('on',c.dataset.f===mx.f));
+  $('#wlist').innerHTML=list.length?list.map(w=>{const a=isAcq(w);const badges=`<span class="badge${a?' acq':''}">${a?'acquis':'en cours'}</span>${isLeech(w)?' <span class="badge lee">coriace</span>':''}${w.session?` <span class="badge">session ${w.session}</span>`:''}`;
+    const acts=`<div class="acts">${playBtn(w.h)}<button class="lnk" data-act="w-edit" data-h="${esc(w.h)}">Modifier</button><button class="lnk" data-act="w-del" data-h="${esc(w.h)}">Supprimer</button></div>`;
+    return zh?`<div class="wrow"><span class="wh">${colorHz(w.h,w.py)}</span><div><p class="wpy">${colorPy(w.py)} ${badges}</p><p class="wsens">${esc(w.sens)}</p></div>${acts}</div>`
+      :`<div class="wrow lat"><span class="wh lat">${wordHtml(w.h)}</span><div><p class="wpy">${w.pl?`<span class="mut">${esc(w.pl)}</span> `:''}${badges}</p><p class="wsens">${esc(w.sens)}</p></div>${acts}</div>`}).join('')
+    :`<p class="mut" style="padding:14px 4px">${mx.f==='coriaces'?'Aucun mot coriace : un mot le devient après 4 échecs en révision.':'Rien ne correspond.'}</p>`;
+  $('#names').innerHTML=state.names.length?`<h3 class="h3">Noms propres</h3><p class="mut" style="margin-bottom:10px">Pas révisés en cartes, juste pour mémoire.</p><div class="nlist">${state.names.map(n=>`<span class="nm">${zh?`<span class="hzs">${esc(n.h)}</span> ${colorPy(n.py)}`:`<b>${esc(n.h)}</b>`} : ${esc(n.sens)}</span>`).join('')}</div>`:'';
+  if(zh){const W=new Set(all.map(w=>w.h)),nx=(HSK['1']||[]).filter(r=>!W.has(r[0])).slice(0,10);
+    $('#hsknext').innerHTML=nx.length?`<h3 class="h3">Prochains mots du HSK 1, par fréquence</h3><p class="mut" style="margin-bottom:10px">Ils arriveront dans tes prochaines sessions. Sens en anglais, à titre indicatif.</p><div class="hskn">${nx.map(r=>`<span><b>${colorHz(r[0],r[1])}</b>${colorPy(r[1])}<small class="mut">${esc(r[2])}</small></span>`).join('')}</div>`:''}
+  else if(LG.code==='de'){const nx=coreNext(10);
+    $('#hsknext').innerHTML=nx.length?`<h3 class="h3">Prochains mots fréquents</h3><p class="mut" style="margin-bottom:10px">Ils arriveront dans tes prochaines sessions, dans cet ordre.</p><div class="hskn">${nx.map(r=>`<span><b class="lat">${wordHtml(r[0])}</b>${r[1]?`<small class="mut">${esc(r[1])}</small>`:''}<small>${esc(r[2])}</small></span>`).join('')}</div>`:''}
+  else $('#hsknext').innerHTML='';
+}
+function editWord(h){
+  const w=findWord(h);if(!w)return;mx.edit=h;const zh=isZh();
+  const v={h:w.h,py:zh?w.py:w.pl,sens:w.sens,ex:w.ex,expy:w.exPy,exfr:w.exFr,astuce:w.astuce,session:w.session||'',statut:w.statut||'en cours'};
+  for(const k in v)$('#wf-'+k).value=v[k]||'';
+  $('#wform-s').textContent=`Modifier « ${w.h} »`;const d=$('#wform-d');d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function resetForm(){mx.edit=null;$('#wform').reset();formUI()}
 function saveWord(){
-  const g=k=>$('#wf-'+k).value.trim();const h=g('h').replace(/\s/g,'');
-  if(!hasCJK(h)){toast('Le mot doit être écrit en caractères chinois');return}
-  const data={h,py:numToMarks(g('py')),sens:g('sens'),ex:g('ex'),exPy:numToMarks(g('expy')),exFr:g('exfr'),astuce:g('astuce'),session:toInt(g('session')),statut:$('#wf-statut').value};
+  const zh=isZh(),g=k=>$('#wf-'+k).value.trim();const h=zh?g('h').replace(/\s/g,''):g('h').replace(/\s+/g,' ');
+  if(!h||(zh&&!hasCJK(h))){toast(zh?'Le mot doit être écrit en caractères chinois':'Il manque le mot');return}
+  const data={h,py:zh?numToMarks(g('py')):'',pl:zh?'':g('py'),sens:g('sens'),ex:g('ex'),exPy:zh?numToMarks(g('expy')):'',exFr:g('exfr'),astuce:g('astuce'),session:toInt(g('session')),statut:$('#wf-statut').value};
   if(mx.edit){
     const w=findWord(mx.edit);if(!w){resetForm();return}
     if(h!==mx.edit&&findWord(h)){toast('Ce mot existe déjà');return}
     if(h!==mx.edit)for(const d of DIRS){const k=mx.edit+'|'+d;if(state.cards[k]){state.cards[h+'|'+d]=state.cards[k];delete state.cards[k]}}
-    Object.assign(w,data);toast('Mot modifié');
-  }else{if(findWord(h)){toast('Ce mot existe déjà : modifie-le dans la liste');return}state.words.push(data);toast('Mot ajouté')}
+    Object.assign(w,data);toast('Modifié');
+  }else{if(findWord(h)){toast('Il existe déjà : modifie-le dans la liste');return}state.words.push(data);toast('Ajouté')}
   save();rs=null;resetForm();$('#wform-d').open=false;renderWords();
 }
-function delWord(h){state.words=state.words.filter(w=>w.h!==h);for(const d of DIRS)delete state.cards[h+'|'+d];save();rs=null;renderWords();toast('Mot supprimé')}
+function delWord(h){state.words=state.words.filter(w=>w.h!==h);for(const d of DIRS)delete state.cards[h+'|'+d];save();rs=null;renderWords();toast('Supprimé')}
 
 /* ---------- Règles ---------- */
+const DE_SOUNDS=[['ei','« aï »','nein, drei'],['ie','« i » long','wie, vier'],['eu / äu','« oï »','heute, neu'],['u','« ou »','du, gut'],['ü','« u » français','für, fünf'],['ö','« eu »','schön, hören'],['ä','« è »','spät, Männer'],['st / sp','en début de mot : « cht » / « chp »','Student, sprechen'],['sch','« ch »','Schule, schön'],['ch (après i, e, ä, ö, ü)','souffle doux, comme un chat qui feule','ich, nicht'],['ch (après a, o, u)','raclé au fond de la gorge','acht, Buch'],['w','« v »','was, wie'],['v','« f » (le plus souvent)','vier, Vater'],['z','« ts »','zehn, Zeit'],['h (début de syllabe)','expiré, comme en anglais','hallo, haben'],['j','« y »','ja, Jahr'],['ß','« ss »','groß, heißen'],['-er (fin de mot)','« a » léger','aber, Lehrer'],['-e (fin de mot)','se prononce, « e » léger','bitte, Schule']];
+const DE_GENDER=[['die','-ung, -heit, -keit, -schaft, -ion, -tät, -ik, et la plupart des noms en -e','die Zeitung, die Freiheit, die Frage'],['das','-chen, -lein, -um, -ment, et les verbes employés comme noms','das Mädchen, das Studium, das Essen'],['der','-er (la personne qui fait), -ling, -ismus, les jours, mois et saisons','der Lehrer, der Montag, der Winter'],['Règle d\'or','apprends toujours le nom AVEC son article : « der Tisch », jamais « Tisch » seul','der Tisch, die Tür, das Haus']];
+const EN_SOUNDS=[['th','langue entre les dents','think, this'],['h','se prononce : souffle expiré','have, hire, hello'],['-ed','« t » après un son sourd, « d » sinon, « id » après t / d','worked, called, wanted'],['i court / i long','ship ≠ sheep, live ≠ leave','ship, sheep'],['accent tonique','une syllabe plus forte que les autres','economy, develop, determine'],['w','lèvres arrondies, jamais « v »','work, wait'],['-tion','« chn »','information, transaction']];
+function guideHtml(title,rows,third){return `<h3 class="h3">${title}</h3><div class="guide">${rows.map(([a,b,c])=>`<div class="gi"><div><b class="${GCLS[a]||''}">${esc(a)}</b> <span>${esc(b)}</span><small>${esc(c)}</small></div>${third?playBtn(c.split(',')[0]):''}</div>`).join('')}</div>`}
 function renderRules(){
-  const G=state.grammar.filter(g=>g.type!=='prononciation'),P=state.grammar.filter(g=>g.type==='prononciation');
+  const zh=isZh(),G=state.grammar.filter(g=>g.type!=='prononciation'),P=state.grammar.filter(g=>g.type==='prononciation');
   const card=g=>`<article class="rule"><div class="rhead"><h3>${esc(g.titre)}</h3>${g.session?`<span class="badge">session ${g.session}</span>`:''}</div><p>${esc(g.explication)}</p>${exHtml(g)}</article>`;
-  const TN=[[1,'mā','妈','haut et plat, comme une note tenue'],[2,'má','麻','montant, comme « hein ? »'],[3,'mǎ','马','descend bas puis remonte'],[4,'mà','骂','descend sec, comme « Non ! »'],[5,'ma','吗','neutre : court et léger']];
-  $('#v-regles').innerHTML=`<h2 class="vt">Grammaire et prononciation</h2>${G.length?`<h3 class="h3">Structures</h3><div class="rules">${G.map(card).join('')}</div>`:''}${P.length?`<h3 class="h3">Prononciation</h3><div class="rules">${P.map(card).join('')}</div>`:''}<h3 class="h3">Les tons</h3><div class="tones">${TN.map(([t,p,z,d])=>`<div class="tone"><span class="tp t${t}">${p}</span><span>${d}</span>${playBtn(z)}</div>`).join('')}</div>`;
+  let extra='';
+  if(zh){const TN=[[1,'mā','妈','haut et plat, comme une note tenue'],[2,'má','麻','montant, comme « hein ? »'],[3,'mǎ','马','descend bas puis remonte'],[4,'mà','骂','descend sec, comme « Non ! »'],[5,'ma','吗','neutre : court et léger']];
+    extra=`<h3 class="h3">Les tons</h3><div class="tones">${TN.map(([t,p,z,d])=>`<div class="tone"><span class="tp t${t}">${p}</span><span>${d}</span>${playBtn(z)}</div>`).join('')}</div>`}
+  else if(LG.code==='de')extra=guideHtml('Prononciation : les pièges pour un francophone',DE_SOUNDS,true)+guideHtml('Le genre des noms : les indices',DE_GENDER,false);
+  else extra=guideHtml('Prononciation : les pièges pour un francophone',EN_SOUNDS,true);
+  const err=state.erreurs.length?`<h3 class="h3">Erreurs fréquentes</h3><ul class="errs">${state.erreurs.map(e=>`<li>${esc(e)}</li>`).join('')}</ul>`:'';
+  $('#v-regles').innerHTML=`<h2 class="vt">${zh?'Grammaire et prononciation':LG.code==='de'?'Grammaire, genre et prononciation':'Erreurs et prononciation'}</h2>${err}${G.length?`<h3 class="h3">Structures</h3><div class="rules">${G.map(card).join('')}</div>`:''}${P.length?`<h3 class="h3">Prononciation</h3><div class="rules">${P.map(card).join('')}</div>`:''}${extra}`;
 }
 
 /* ---------- Données ---------- */
+function backupAll(){
+  const o={v:2,current:LG.code,langs:{}};
+  for(const c in LANGS){try{const raw=localStorage.getItem(LANGS[c].key);if(raw)o.langs[c]=JSON.parse(raw)}catch(e){}}
+  o.langs[LG.code]=state;return JSON.stringify(o);
+}
 function renderData(){
-  $('#exp').value=exportMd();$('#prm').value=buildPrompt();$('#bk').value=JSON.stringify(state);
+  const zh=isZh();
+  $('#exp').value=exportMd();$('#prm').value=buildPrompt();$('#bk').value=backupAll();
+  $('#dl-exp').dataset.name=`vocabulaire-${LG.code}.md`;
+  $('#prm-hint').textContent=LG.code==='en'?"Ce message transforme n'importe quel chatbot en coach d'oral. Le mieux : le mode vocal (Claude ou ChatGPT sur téléphone), puis demande le récap écrit à la fin et importe-le ci-dessus.":"Ce message contient tes consignes de tuteur et ton fichier de suivi. Colle-le dans n'importe quel chatbot (DeepSeek, version gratuite de Claude…), fais la session, puis importe le récap ci-dessus.";
+  $$('.zh-only').forEach(e=>{e.hidden=!zh});
+  $('#lang-now').textContent=LG.name.toLowerCase();
   const s=S();$('#s-new').value=s.newPerDay;$('#s-rate').value=s.rate;$('#rateval').textContent=(+s.rate).toFixed(1).replace('.',',');$('#s-py').checked=!!s.pyFront;$('#s-aud').checked=!!s.audioCards;$('#s-ctx').checked=s.ctxCards!==false;$('#s-col').checked=s.toneColors!==false;renderVoice();
 }
 function renderVoice(){
   const v=pickVoice();
   $('#s-voice').innerHTML='<option value="">Automatique</option>'+voices.map(x=>`<option value="${esc(x.name)}"${x.name===S().voice?' selected':''}>${esc(x.name)} (${esc(x.lang)})</option>`).join('');
-  $('#vstat').textContent=!hasTTS?'Ce navigateur ne propose pas de synthèse vocale.':voices.length?`Voix utilisée : ${v?v.name:'voix par défaut'}.`:"Aucune voix chinoise détectée pour l'instant. Si l'audio reste muet, installe une voix chinoise dans les réglages de synthèse vocale de ton système.";
+  $('#vstat').textContent=!hasTTS?'Ce navigateur ne propose pas de synthèse vocale.':voices.length?`Voix utilisée : ${v?v.name:'voix par défaut'}.`:`Aucune voix ${LG.name.toLowerCase()} détectée pour l'instant. Si l'audio reste muet, installe une voix dans les réglages de synthèse vocale de ton système.`;
 }
 function analyse(){
   const txt=$('#imp').value,out=$('#impres');pending=null;
   if(!txt.trim()){out.innerHTML='';return}
   const p=parseMd(txt),r=merge(p,true),parts=[];
-  if(p.words.length)parts.push(`${plural(p.words.length,'mot')} (${r.nw} ${r.nw>1?'nouveaux':'nouveau'}, ${r.up} ${r.up>1?'mis à jour':'mis à jour'})`);
-  if(r.gr)parts.push(plural(r.gr,'règle'));if(r.tx)parts.push(plural(r.tx,'texte'));if(r.nm)parts.push(plural(r.nm,'nom propre','noms propres'));if(r.se)parts.push(plural(r.se,'session'));if(p.revoir&&p.revoir.length)parts.push(plural(p.revoir.length,'mot à revoir','mots à revoir'));
-  if(!parts.length){out.innerHTML='<p class="fb ko">Rien de reconnu. Le texte doit contenir des sections comme « Nouveaux mots » ou « Mots en cours » suivies de tableaux avec les colonnes Mot, Pinyin, Sens…</p>';return}
-  pending=p;out.innerHTML=`<p>Trouvé : ${esc(parts.join(', '))}.</p><button class="btn" data-act="imp-apply">Importer</button>`;
+  if(p.words.length)parts.push(`${p.words.length} ${LG.unit} (${r.nw} ${r.nw>1?'nouveaux':'nouveau'}, ${r.up} mis à jour)`);
+  if(r.gr)parts.push(plural(r.gr,'règle'));if(r.tx)parts.push(plural(r.tx,'texte'));if(r.nm)parts.push(plural(r.nm,'nom propre','noms propres'));if(r.se)parts.push(plural(r.se,'session'));if(p.revoir&&p.revoir.length)parts.push(plural(p.revoir.length,'élément à revoir','éléments à revoir'));if(p.erreurs&&p.erreurs.length)parts.push(plural(p.erreurs.length,'erreur fréquente','erreurs fréquentes'));
+  if(!parts.length){out.innerHTML=`<p class="fb ko">Rien de reconnu. Le texte doit contenir des sections comme « Nouveaux mots » ou « Nouvelles expressions », suivies de tableaux avec leurs colonnes. Vérifie aussi que tu es bien dans la bonne langue (${esc(LG.name)}).</p>`;return}
+  pending=p;out.innerHTML=`<p>Trouvé (${esc(LG.name)}) : ${esc(parts.join(', '))}.</p><button class="btn" data-act="imp-apply">Importer</button>`;
 }
-function applyImport(){if(!pending)return;const r=merge(pending);save();pending=null;$('#imp').value='';$('#impres').innerHTML='';rs=null;qz=null;lx.init=false;lx.open=null;toast(`Import fait : ${r.nw} ${r.nw>1?'nouveaux mots':'nouveau mot'}, ${r.up} mis à jour`);renderData();updStreak()}
+function applyImport(){if(!pending)return;const r=merge(pending);save();pending=null;$('#imp').value='';$('#impres').innerHTML='';rs=null;qz=null;lx.init=false;lx.open=null;toast(`Import fait : ${r.nw} ${r.nw>1?'nouveaux':'nouveau'}, ${r.up} mis à jour`);renderData();updStreak()}
 function restore(){
   let d;try{d=JSON.parse($('#bkin').value)}catch(e){toast('Sauvegarde illisible');return}
-  if(!d||!Array.isArray(d.words)||typeof d.cards!=='object'){toast('Ce texte ne ressemble pas à une sauvegarde');return}
-  state=fix(d);save();rs=null;qz=null;lx={open:null,pm:'auto',fr:false,init:false};$('#bkin').value='';toast('Sauvegarde restaurée');renderData();updStreak();
+  if(d&&d.langs&&typeof d.langs==='object'){
+    let n=0;for(const c in LANGS){const x=d.langs[c];if(x&&Array.isArray(x.words)){n++;try{localStorage.setItem(LANGS[c].key,JSON.stringify(fix(x)))}catch(e){}}}
+    if(!n){toast('Ce texte ne ressemble pas à une sauvegarde');return}
+    const cur=d.langs[LG.code];if(cur&&Array.isArray(cur.words))state=fix(cur);
+  }else if(d&&Array.isArray(d.words)&&typeof d.cards==='object'){
+    try{localStorage.setItem(LANGS.zh.key,JSON.stringify(fix(d)))}catch(e){}
+    if(isZh())state=fix(d);
+    toast('Ancienne sauvegarde : restaurée dans Mandarin');
+  }else{toast('Ce texte ne ressemble pas à une sauvegarde');return}
+  rs=null;qz=null;lx={open:null,pm:'auto',fr:false,init:false};$('#bkin').value='';toast('Sauvegarde restaurée');renderData();updStreak();
+}
+
+/* ---------- langue courante ---------- */
+function setLang(code){
+  if(!LANGS[code])code='de';
+  if(state)save();
+  if(recActive){try{recActive.abort()}catch(e){}recActive=null}
+  LG=LANGS[code];
+  let st=null;try{const raw=localStorage.getItem(LG.key);if(raw)st=JSON.parse(raw)}catch(e){storageOk=false}
+  if(st&&Array.isArray(st.words))state=fix(st);
+  else{state=blank();if(!isZh())state.settings.newPerDay=5;const sd=$('#seed-'+LG.code);if(sd)merge(parseMd(sd.textContent));save()}
+  try{localStorage.setItem(LKEY,code)}catch(e){}
+  rs=null;qz=null;pending=null;lx={open:null,pm:'auto',fr:false,init:false};mx={q:'',f:'tous',edit:null};
+  loadVoices();
+  $('#seal').textContent=LG.seal;$('#langsel').value=LG.code;document.title='Révision '+LG.name.toLowerCase();
+  $('#imp').value='';$('#impres').innerHTML='';
 }
 
 /* ---------- navigation & events ---------- */
@@ -942,6 +1371,10 @@ window.addEventListener('hashchange',()=>{const t=hashTab();if(t!==cur){show(t);
 document.addEventListener('click',e=>{
   const pk=$('#peek');if(pk&&!pk.hidden&&!e.target.closest('#peek')&&!e.target.closest('[data-tap]'))hidePeek();
   const say=e.target.closest('[data-say]');if(say){e.preventDefault();speak(say.dataset.say);return}
+  const mic=e.target.closest('[data-mic]');if(mic){e.preventDefault();const id=mic.dataset.mic;
+    if(id==='ex'){const k=rs&&rs.q[rs.i];const w=k&&findWord(k.split('|')[0]);if(w)listen(w.ex,$('#sp-ex'))}
+    else{const t=state.texts.find(x=>x.id===lx.open);const l=t&&t.lines[+id];if(l)listen(l.zh,$('#sp-'+id))}
+    return}
   const tap=e.target.closest('[data-tap]');if(tap){showPeek(tap.dataset.tap,tap.dataset.py);speak(tap.dataset.tap);return}
   const tb=e.target.closest('[data-tab]');if(tb){e.preventDefault();go(tb.dataset.tab);return}
   const b=e.target.closest('[data-act]');if(!b)return;
@@ -952,7 +1385,7 @@ document.addEventListener('click',e=>{
   else if(a==='quiz-pick')pick(+b.dataset.i);
   else if(a==='quiz-next'){qz.i++;renderQuiz()}
   else if(a==='quiz-new'){startQuiz(qz?qz.type:'mix');renderQuiz()}
-  else if(a==='quiz-requeue'){const n=flagWords(uniq(qz.missed).join(' '));save();rs=null;toast(n?`${plural(n,'carte')} remise${n>1?'s':''} en révision aujourd'hui`:'Ces mots sont déjà dans ta révision du jour ou pas encore vus')}
+  else if(a==='quiz-requeue'){const n=flagWords(uniq(qz.missed).map(h=>isZh()?h:baseOf(h)).join(' '));save();rs=null;toast(n?`${plural(n,'carte')} remise${n>1?'s':''} en révision aujourd'hui`:'Ces mots sont déjà dans ta révision du jour ou pas encore vus')}
   else if(a==='text-open'){lx.open=b.dataset.id;renderRead();window.scrollTo(0,0)}
   else if(a==='text-back'){stopAudio();lx.open=null;renderRead()}
   else if(a==='pm'){lx.pm=b.dataset.m;renderRead()}
@@ -969,8 +1402,8 @@ document.addEventListener('click',e=>{
   else if(a==='copy'){const ta=$('#'+b.dataset.src);copyText(ta.value,ta)}
   else if(a==='dl')download(b.dataset.name,$('#'+b.dataset.src).value);
   else if(a==='bk-restore')restore();
-  else if(a==='simple'){Object.assign(S(),{newPerDay:5,pyFront:true,ctxCards:false,audioCards:false});save();rs=null;renderData();toast('Mode simple activé')}
-  else if(a==='reset')confirmBtn(b,'Confirmer : tout effacer',()=>{state=blank();save();rs=null;qz=null;lx={open:null,pm:'auto',fr:false,init:false};toast('Tout est effacé');renderData();updStreak()});
+  else if(a==='simple'){Object.assign(S(),{newPerDay:5,pyFront:isZh()?true:S().pyFront,ctxCards:false,audioCards:false});save();rs=null;renderData();toast('Mode simple activé')}
+  else if(a==='reset')confirmBtn(b,`Confirmer : effacer ${LG.name.toLowerCase()}`,()=>{state=blank();save();rs=null;qz=null;lx={open:null,pm:'auto',fr:false,init:false};toast(`${LG.name} : tout est effacé`);renderData();updStreak()});
 });
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'){hidePeek();return}
@@ -989,27 +1422,28 @@ document.addEventListener('keydown',e=>{
 });
 document.addEventListener('change',e=>{
   const t=e.target;
+  if(t.id==='langsel'){setLang(t.value);show(cur);window.scrollTo(0,0);toast(`Langue : ${LG.name}`);return}
   if(t.dataset.set){const k=t.dataset.set;let v=t.type==='checkbox'?t.checked:(t.type==='number'||t.type==='range')?+t.value:t.value;if(k==='newPerDay')v=Math.max(0,Math.min(50,Math.round(v)||0));S()[k]=v;save();if(k==='newPerDay'||k==='audioCards'||k==='ctxCards')rs=null;if(k==='voice')renderVoice();toast('Réglage enregistré');return}
   if(t.id==='impf'||t.id==='bkf'){const f=t.files&&t.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$(t.id==='impf'?'#imp':'#bkin').value=String(r.result||'');if(t.id==='impf')analyse()};r.readAsText(f);t.value=''}
 });
 document.addEventListener('input',e=>{if(e.target.id==='wq'){mx.q=e.target.value;renderWords()}else if(e.target.id==='s-rate')$('#rateval').textContent=(+e.target.value).toFixed(1).replace('.',',')});
 document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='wform')saveWord();else if(e.target.id==='tform')addText()});
-if(hasTTS){loadVoices();try{speechSynthesis.addEventListener('voiceschanged',()=>{loadVoices();if(cur==='donnees'&&state)renderVoice()})}catch(e){}}
+if(hasTTS){try{speechSynthesis.addEventListener('voiceschanged',()=>{loadVoices();if(cur==='donnees'&&state)renderVoice()})}catch(e){}}
 
 /* ---------- start ---------- */
 function start(data){
-  let st=data&&Array.isArray(data.words)?data:null;
-  if(!st){try{const raw=localStorage.getItem(KEY);if(raw)st=JSON.parse(raw)}catch(e){storageOk=false}}
-  if(st&&Array.isArray(st.words))state=fix(st);
-  else{state=blank();merge(parseMd($('#seed').textContent));save()}
-  try{localStorage.setItem(KEY+'-t','1');localStorage.removeItem(KEY+'-t')}catch(e){storageOk=false}
+  let code=data&&data.lang;
+  if(!code){try{code=localStorage.getItem(LKEY)}catch(e){}}
+  setLang(code||'de');
+  if(data&&data.lang===LG.code&&data.state&&Array.isArray(data.state.words))state=fix(data.state);
+  try{localStorage.setItem('revision-t','1');localStorage.removeItem('revision-t')}catch(e){storageOk=false}
   if(!storageOk)$('#warn').hidden=false;
-  try{window.claude&&window.claude.hot&&window.claude.hot.snapshot&&window.claude.hot.snapshot(()=>state)}catch(e){}
+  try{window.claude&&window.claude.hot&&window.claude.hot.snapshot&&window.claude.hot.snapshot(()=>({lang:LG.code,state}))}catch(e){}
   if('serviceWorker' in navigator&&window.isSecureContext&&/^https?:$/.test(location.protocol)&&!inViewer){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
   try{if(navigator.storage&&navigator.storage.persist&&!inViewer)navigator.storage.persist().catch(()=>{})}catch(e){}
   show(hashTab());
 }
-window.__mandarin={parseMd,exportMd,sylls,toneVariants,checkAnswer,merge,numToMarks,schedule,rubyHtml,segment,dict,hskStats,makeEarQ,dueKeys,newKeys,get state(){return state}};
+window.__rev={parseMd,exportMd,sylls,toneVariants,checkAnswer,merge,numToMarks,schedule,rubyHtml,latinHtml,latinIndex,coreStats,coreNext,hskStats,makeEarQ,dueKeys,newKeys,startQuiz,setLang,backupAll,scoreHtml,lcsMask,ctxOk,formsOf,get state(){return state},get qz(){return qz},get lang(){return LG.code}};
 const H=window.claude&&window.claude.hot;
 if(H&&H.ready)H.ready(start);else start((H&&H.data)||{});
 }

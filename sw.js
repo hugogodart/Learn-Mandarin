@@ -1,7 +1,7 @@
-// Révision mandarin : fonctionnement hors ligne.
+// Révision langues : fonctionnement hors ligne.
 // Pages : réseau d'abord (les mises à jour arrivent dès qu'on est en ligne), cache si hors ligne.
 // Autres fichiers et polices : cache d'abord.
-const V = 'mandarin-v1';
+const V = 'langues-v2';
 const FONTS = 'mandarin-fonts';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
